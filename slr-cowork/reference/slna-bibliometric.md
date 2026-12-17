@@ -1,6 +1,6 @@
 # Jalur Opsional: Bibliometric Analysis / SLNA (VOSviewer)
 
-Dipakai **hanya** bila review diperluas menjadi Systematic Literature Network Analysis —
+Dipakai **hanya** bila review diperluas menjadi Systematic Literature Network Analysis,
 kombinasi SLR dan analisis bibliometrik. Untuk SLR biasa, lewati seluruh jalur ini.
 
 Rujukan metodologis: Aria & Cuccurullo (2017) bibliometrix; Donthu et al. (2021)
@@ -8,7 +8,7 @@ panduan bibliometric review.
 
 ## Posisi dalam alur
 
-Berjalan paralel dengan Tahap 8, memakai **export Scopus mentah dari Tahap 4** —
+Berjalan paralel dengan Tahap 8, memakai **export Scopus mentah dari Tahap 4**,
 bukan korpus final pasca-screening, karena analisis jaringan memerlukan cakupan luas
 untuk memetakan struktur intelektual bidang.
 
@@ -33,7 +33,7 @@ versus bentuk panjang, nama penulis yang tidak konsisten. Thesaurus yang buruk
 menghasilkan cluster yang terpecah palsu.
 
 **2. Analisis VOSviewer + justifikasi parameter.** Eksekusi VOSviewer dijalankan user
-secara manual — Anda menyiapkan input, menjustifikasi parameter, dan menafsirkan output.
+secara manual; Anda menyiapkan input, menjustifikasi parameter, dan menafsirkan output.
 Setiap parameter berikut wajib dijustifikasi eksplisit di `vosviewer_parameters.md`,
 karena reviewer akan menanyakan mengapa cluster berbentuk seperti itu:
 
@@ -48,7 +48,7 @@ karena reviewer akan menanyakan mengapa cluster berbentuk seperti itu:
 - Parameter layout (attraction/repulsion)
 
 **3. Interpretasi cluster.** Setiap cluster diberi label berdasarkan kriteria kuantitatif
-bertingkat — bukan kesan visual: kekuatan total link, jumlah kemunculan, kepadatan
+bertingkat, bukan kesan visual: kekuatan total link, jumlah kemunculan, kepadatan
 internal, dan posisi temporal. Beri nama tematik pada tiap cluster, lengkapi dengan
 istilah paling representatif dan interpretasi substantifnya.
 
@@ -59,12 +59,12 @@ yang kuat), di mana **berbeda** (cluster ramai tetapi bukti primernya lemah, ata
 kuat yang jaringannya tipis), dan apa makna perbedaan itu bagi agenda riset lanjutan.
 
 Overlay temporal berguna untuk memperlihatkan tema yang sedang menguat versus yang
-memudar — ini bahan langsung untuk section Future Research.
+memudar; ini bahan langsung untuk section Future Research.
 
 ## Pelaporan di manuskrip
 
 Jelaskan metode bibliometrik di Methods sebagai komponen terpisah dari sintesis
 sistematis, dengan korpus dan tujuannya sendiri yang dinyatakan jelas. Jangan
-menampilkan cluster bibliometrik seolah-olah temuan sintesis bukti — keduanya menjawab
+menampilkan cluster bibliometrik seolah-olah temuan sintesis bukti; keduanya menjawab
 pertanyaan berbeda: yang satu memetakan struktur perhatian bidang, yang lain menilai
 kekuatan bukti.

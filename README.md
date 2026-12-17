@@ -22,7 +22,7 @@ paper.
 | [`polish-manuscript`](polish-manuscript/) | is the prose clear, the argument sound, the claims calibrated? | 1.6.0 |
 | [`submit`](submit/) | will this survive the editor's first ten minutes, or come back before review? | 1.6.0 |
 | [`revisi`](revisi/) | is every reviewer comment answered, and can the editor *find* each change? | 1.4.0 |
-| [`slr-cowork`](slr-cowork/) | do the numbers reconcile and will the method hold up? | 1.5.0 |
+| [`slr-cowork`](slr-cowork/) | do the numbers reconcile and will the method hold up? | 1.6.0 |
 
 ## What each one does
 
@@ -104,7 +104,7 @@ that fails to execute is reported as a skipped step, never as "a problem with th
    | `polish-manuscript` | prose & mechanics | [polish-manuscript-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.6.0.zip) |
    | `submit` | pre-submission gate | [submit-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/submit-1.6.0.zip) |
    | `revisi` | after the editor's decision | [revisi-1.4.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.4.0.zip) |
-   | `slr-cowork` | systematic review | [slr-cowork-1.5.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/slr-cowork-1.5.0.zip) |
+   | `slr-cowork` | systematic review | [slr-cowork-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/slr-cowork-1.6.0.zip) |
 
    Do not unzip it. Claude Desktop wants the `.zip` as it is.
 

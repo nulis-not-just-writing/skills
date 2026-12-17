@@ -1,30 +1,30 @@
-# SWiM Checklist — pedoman pelaporan Jalur A
+# SWiM Checklist: pedoman pelaporan Jalur A
 
 > **Catatan pemakaian (Indonesia).** Dibaca saat **Tahap 8 memutuskan Jalur A**, dan dipakai lagi
-> di Tahap 9 saat menulis Methods dan Results. Isinya dibiarkan berbahasa Inggris asli — salinan
+> di Tahap 9 saat menulis Methods dan Results. Isinya dibiarkan berbahasa Inggris asli; salinan
 > verbatim di bawah lisensi CC BY 4.0.
 >
 > **Ini pedoman yang hilang selama ini.** Jalur A adalah **default** skill ini, tetapi PRISMA 2020
-> tidak memberi rincian cara melaporkan sintesis yang tidak memakai meta-analisis — item 13d hanya
+> tidak memberi rincian cara melaporkan sintesis yang tidak memakai meta-analisis; item 13d hanya
 > meminta metodenya dijelaskan dan dijustifikasi. SWiM mengisi persis kekosongan itu dengan
 > **9 item**, dan dipakai **bersama** PRISMA 2020, bukan menggantikannya.
 >
 > **Tiga item yang paling menentukan bagi Jalur A** dan paling sering kosong:
 >
-> - **Item 1** — pengelompokan studi untuk sintesis **beserta alasannya**, plus setiap perubahan
+> - **Item 1**: pengelompokan studi untuk sintesis **beserta alasannya**, plus setiap perubahan
 >   dari protokol. Ini yang membedakan sintesis tematik yang dirancang dari pengelompokan yang
 >   muncul begitu saja saat menulis.
-> - **Item 3** — metode sintesis **dijelaskan dan dijustifikasi**. Di sinilah **vote counting
+> - **Item 3**: metode sintesis **dijelaskan dan dijustifikasi**. Di sinilah **vote counting
 >   berdasarkan arah efek** disebut sebagai metode alternatif; aturan slr-cowork bahwa vote counting
 >   hanya boleh dengan kualifikasi bersandar di item ini. Menyebut "narrative synthesis" tanpa
 >   menjelaskan prosedurnya tidak memenuhi item 3.
-> - **Item 4** — kriteria untuk memprioritaskan hasil mana yang menjadi sintesis utama, **beserta
+> - **Item 4**: kriteria untuk memprioritaskan hasil mana yang menjadi sintesis utama, **beserta
 >   justifikasinya**. Tanpa ini, pilihan studi mana yang menonjol tampak arbitrer.
 >
-> **Item 7** (metode penyajian) menyebut *harvest plot* — perkakas visual untuk sintesis tanpa
+> **Item 7** (metode penyajian) menyebut *harvest plot*, perkakas visual untuk sintesis tanpa
 > penggabungan statistik yang jarang dipakai penulis Indonesia dan sering menguatkan Results.
 >
-> Untuk sintesis studi kualitatif, SWiM **bukan** instrumen yang tepat — gunakan metode QES bernama
+> Untuk sintesis studi kualitatif, SWiM **bukan** instrumen yang tepat; gunakan metode QES bernama
 > dan GRADE-CERQual (`sintesis-kualitatif.md`). SWiM mengatur sintesis efek tanpa penggabungan
 > statistik, bukan sintesis tafsiran.
 
@@ -33,10 +33,10 @@ Version: SWiM 2020
 Source: Campbell M et al. BMJ 2020;368:l6890. doi: 10.1136/bmj.l6890
 Website: https://swim.sphsu.gla.ac.uk/
 
-Licence: CC BY 4.0 — confirmed via Crossref.
+Licence: CC BY 4.0, confirmed via Crossref.
 Verification: all 9 items were compared against Table 1 of the published statement (Europe PMC
 full text, PMC7190266). The nine labels matched; **six descriptions did not** and have been
-replaced with the published text — item 5 previously stated a different requirement altogether,
+replaced with the published text; item 5 previously stated a different requirement altogether,
 item 7 dropped its second element, and items 2, 4 and 8 dropped required elements (rationale for
 the metric, justification for the prioritisation criteria, certainty of the findings).
 
@@ -57,14 +57,14 @@ the metric, justification for the prioritisation criteria, certainty of the find
 | 9 | Limitations of the synthesis | Report the limitations of the synthesis methods used and/or the groupings used in the synthesis and how these affect the conclusions that can be drawn in relation to the original review question. |
 
 The synthesis methods item 3 refers to include vote counting based on direction of effect,
-combining P values, calculating the median effect size, and combining confidence intervals — the
+combining P values, calculating the median effect size, and combining confidence intervals; the
 statement's Table 2 maps which of these can answer which question, given the available data.
 
 ---
 
 ## Notes for Assessors
 
-- SWiM complements PRISMA 2020 — it provides additional guidance for reporting when meta-analysis is not performed
+- SWiM complements PRISMA 2020; it provides additional guidance for reporting when meta-analysis is not performed
 - We estimate that 35% of health-related systematic reviews do not do meta-analysis
 - Items currently available in PRISMA (Items 13, 14, and 21) and RAMESES (Items 15 and 19) also apply
 - SWiM items should accompany PRISMA items, not replace them

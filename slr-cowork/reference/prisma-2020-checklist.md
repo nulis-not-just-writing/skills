@@ -1,7 +1,7 @@
 # PRISMA 2020 Checklist Reference
 
 > **Catatan pemakaian (Indonesia).** Isi checklist di bawah sengaja dibiarkan dalam **bahasa Inggris
-> asli** — ini salinan verbatim di bawah lisensi CC BY 4.0, dan menerjemahkannya akan menghilangkan
+> asli**; ini salinan verbatim di bawah lisensi CC BY 4.0, dan menerjemahkannya akan menghilangkan
 > sifat verbatim itu. Untuk lampiran submisi, unduh berkas resminya dari prisma-statement.org.
 >
 > **27 item, 42 baris.** Jumlah item PRISMA 2020 adalah **27**, dan itu angka yang disebut di
@@ -25,7 +25,7 @@ Source: Page MJ, McKenzie JE, Bossuyt PM, Boutron I, Hoffmann TC, Mulrow CD, et 
 ## ABSTRACT
 | # | Item | Checklist |
 |---|------|-----------|
-| 2 | Abstract | See the PRISMA 2020 for Abstracts checklist (structured abstract covering background, objectives, data sources, study eligibility, participants, interventions, appraisal/synthesis, results, limitations, conclusions, registration). |
+| 2 | Abstract | See the PRISMA 2020 for Abstracts checklist. |
 
 ## INTRODUCTION
 | # | Item | Checklist |

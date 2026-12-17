@@ -22,7 +22,7 @@ bukan hukum alam, dan naskah matematika tidak dipaksa mengikuti pola naskah biol
 | [`polish-manuscript`](polish-manuscript/) | apakah kalimatnya jelas, argumennya kokoh, klaimnya terkalibrasi? | 1.6.0 |
 | [`submit`](submit/) | apakah naskah lolos sepuluh menit pertama editor, atau dipulangkan sebelum direview? | 1.6.0 |
 | [`revisi`](revisi/) | apakah tiap butir komentar reviewer terjawab, dan bisakah editor menemukan perubahannya? | 1.4.0 |
-| [`slr-cowork`](slr-cowork/) | apakah tinjauan sistematisnya dapat direkonsiliasi angkanya dan dipertahankan metodenya? | 1.5.0 |
+| [`slr-cowork`](slr-cowork/) | apakah tinjauan sistematisnya dapat direkonsiliasi angkanya dan dipertahankan metodenya? | 1.6.0 |
 
 ## Apa yang dikerjakan masing-masing
 
@@ -105,7 +105,7 @@ Code**.
    | `polish-manuscript` | prosa & mekanik | [polish-manuscript-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.6.0.zip) |
    | `submit` | gerbang pra-submisi | [submit-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/submit-1.6.0.zip) |
    | `revisi` | setelah keputusan editor | [revisi-1.4.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.4.0.zip) |
-   | `slr-cowork` | tinjauan sistematis | [slr-cowork-1.5.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/slr-cowork-1.5.0.zip) |
+   | `slr-cowork` | tinjauan sistematis | [slr-cowork-1.6.0.zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/slr-cowork-1.6.0.zip) |
 
    Jangan di-*unzip*. Claude Desktop meminta berkas `.zip`-nya apa adanya.
 
