@@ -4,17 +4,17 @@
 
 ## Lisensi repo
 
-**CC BY-NC 4.0** — Creative Commons Attribution-NonCommercial 4.0 International.
+**CC BY-NC 4.0**: Creative Commons Attribution-NonCommercial 4.0 International.
 
 Boleh dipakai, disalin, diubah, dan disebarkan **untuk keperluan non-komersial**, dengan
-mencantumkan atribusi. Pemakaian komersial — termasuk pelatihan berbayar dan produk berbayar —
+mencantumkan atribusi. Pemakaian komersial, termasuk pelatihan berbayar dan produk berbayar,
 memerlukan izin terpisah dari pemegang hak.
 
 **Peneliti, mahasiswa, dosen, dan lembaga pendidikan** yang memakainya untuk riset dan pengajaran
 tidak perlu meminta izin apa pun. Cukup cantumkan sumbernya.
 
 > Sidebar GitHub menampilkan "Other" karena pengenal lisensi otomatis GitHub hanya mengenali
-> CC0-1.0 dari keluarga Creative Commons. Itu batasan GitHub, bukan status lisensinya — teks resmi
+> CC0-1.0 dari keluarga Creative Commons. Itu batasan GitHub, bukan status lisensinya; teks resmi
 > lengkap ada di berkas `LICENSE`.
 
 ## Karya pihak ketiga
@@ -36,9 +36,9 @@ di dalam setiap skill**, dan keduanya wajib ikut bila Anda menyebarkan ulang.
 
 Lisensinya diverifikasi lewat field `license` metadata CrossRef, bukan dari indeks pihak ketiga:
 
-- **PRISMA 2020** + checklist Abstract — Page MJ dkk. *BMJ* 2021;372:n71
-- **SWiM** — Campbell M dkk. *BMJ* 2020;368:l6890
-- Kutipan **pernyataan sikap RAISE** — Flemyng E dkk. *Campbell Systematic Reviews* 2025;21(4)
+- **PRISMA 2020** + checklist Abstract, Page MJ dkk. *BMJ* 2021;372:n71
+- **SWiM**: Campbell M dkk. *BMJ* 2020;368:l6890
+- Kutipan **pernyataan sikap RAISE**, Flemyng E dkk. *Campbell Systematic Reviews* 2025;21(4)
 
 ## Instrumen yang sengaja TIDAK disalin
 

@@ -4,10 +4,10 @@
 
 ## Repository licence
 
-**CC BY-NC 4.0** — Creative Commons Attribution-NonCommercial 4.0 International.
+**CC BY-NC 4.0**: Creative Commons Attribution-NonCommercial 4.0 International.
 
 Free to use, copy, adapt, and share **for non-commercial purposes**, with attribution. Commercial
-use — including paid training and paid products — requires separate permission from the rights
+use (including paid training and paid products) requires separate permission from the rights
 holder.
 
 **Researchers, students, lecturers, and educational institutions** using these for research and
@@ -15,7 +15,7 @@ teaching need no permission at all. Just credit the source.
 
 > The GitHub sidebar shows "Other" because GitHub's automatic licence detector recognises only
 > CC0-1.0 from the Creative Commons family. That is a GitHub limitation, not a statement about the
-> licence — the full official text is in the `LICENSE` file.
+> licence; the full official text is in the `LICENSE` file.
 
 ## Third-party work
 
@@ -37,9 +37,9 @@ repository root and inside every skill**, and both must travel with any redistri
 Licences were verified through the CrossRef metadata `license` field, not through third-party
 indexes:
 
-- **PRISMA 2020** + Abstract checklist — Page MJ et al. *BMJ* 2021;372:n71
-- **SWiM** — Campbell M et al. *BMJ* 2020;368:l6890
-- Quotations from the **RAISE position statement** — Flemyng E et al. *Campbell Systematic
+- **PRISMA 2020** + Abstract checklist, Page MJ et al. *BMJ* 2021;372:n71
+- **SWiM**: Campbell M et al. *BMJ* 2020;368:l6890
+- Quotations from the **RAISE position statement**, Flemyng E et al. *Campbell Systematic
   Reviews* 2025;21(4)
 
 ## Instruments deliberately NOT copied

@@ -1,8 +1,8 @@
-# NOTICE — karya pihak ketiga di dalam repo ini
+# NOTICE: karya pihak ketiga di dalam repo ini
 
 Repo ini memuat karya pihak ketiga. Pemberitahuan wajib ikut pada setiap salinan dan distribusi
-ulang. **Tiap skill juga punya `NOTICE.md` sendiri** yang dilingkupi pada apa yang skill itu bawa
-— berkas ini ringkasannya.
+ulang. **Tiap skill juga punya `NOTICE.md` sendiri** yang dilingkupi pada apa yang skill itu bawa;
+berkas ini ringkasannya.
 
 ## Ringkasan per skill
 
@@ -13,25 +13,25 @@ ulang. **Tiap skill juga punya `NOTICE.md` sendiri** yang dilingkupi pada apa ya
 | `slr-cowork` | 3 checklist verbatim, 1 skrip, 1 pola desain, kutipan pernyataan sikap | CC BY 4.0 + MIT |
 | `nulis` | konsep kerangka analisis tematik; ringkasan kata sendiri COREQ/SRQR/CROSS | MIT (konsep) |
 | `revisi` | **konsep dari sumber non-komersial** | **CC BY-NC 4.0** ⚠ |
-| `visualisasi-data` | tidak ada | — |
+| `visualisasi-data` | tidak ada | - |
 
 ## Sumber
 
-**`Aperivue/medsci-skills`** — https://github.com/Aperivue/medsci-skills — Aperivue, 2026, **MIT**.
+**`Aperivue/medsci-skills`**: https://github.com/Aperivue/medsci-skills, Aperivue, 2026, **MIT**.
 Skrip di `submit/scripts/hulu/` disalin apa adanya supaya pembaruan hulu dapat ditarik bersih;
 skrip di `polish-manuscript/scripts/` diadaptasi (keluaran bahasa Indonesia, dukungan LaTeX,
 pemeriksaan khas penulis Indonesia). Sejumlah aturan metodologis di `slr-cowork` diserap sebagai
 konsep, bukan teks.
 
-**`keemanxp/slr-prisma`** — **MIT**, plus PRISMA 2020 (CC BY 4.0). Struktur panduan diagram alir.
+**`keemanxp/slr-prisma`**: **MIT**, plus PRISMA 2020 (CC BY 4.0). Struktur panduan diagram alir.
 
-**`keemanxp/thematic-analysis-skill`** — **MIT**. Kerangka analisis tematik, ditulis ulang dan
+**`keemanxp/thematic-analysis-skill`**: **MIT**. Kerangka analisis tematik, ditulis ulang dan
 dipecah ke dua rumah: data primer di `nulis`, sintesis literatur di `slr-cowork`.
 
-**`aipoch/medical-research-skills`** — **MIT**. Hanya **polanya** yang diambil (satu instrumen per
+**`aipoch/medical-research-skills`**: **MIT**. Hanya **polanya** yang diambil (satu instrumen per
 desain studi, NOS dipisah kohort/kasus-kontrol); tidak ada teks yang disalin.
 
-**⚠ `Imbad0202/academic-research-skills`** — Cheng-I Wu, 2026, **CC BY-NC 4.0 (non-komersial)**.
+**⚠ `Imbad0202/academic-research-skills`**: Cheng-I Wu, 2026, **CC BY-NC 4.0 (non-komersial)**.
 Tiga prinsip keputusan editorial di `revisi/SKILL.md` Tahap 3, ditulis ulang sepenuhnya dengan
 kata sendiri. **Batasan NC diperlakukan konservatif**: materi yang diturunkan dari sumber itu tidak
 boleh masuk ke produk atau pelatihan berbayar tanpa izin pemegang hak. Rinciannya di
@@ -39,18 +39,18 @@ boleh masuk ke produk atau pelatihan berbayar tanpa izin pemegang hak. Rincianny
 
 **`visualisasi-data` tidak memuat karya pihak ketiga**, jadi ia tidak punya `NOTICE.md` sendiri.
 
-## Salinan verbatim — CC BY 4.0
+## Salinan verbatim: CC BY 4.0
 
 Lisensi diverifikasi lewat field `license` metadata CrossRef, bukan dari indeks pihak ketiga.
 
 | Berkas | Sumber | DOI |
 |---|---|---|
 | `slr-cowork/reference/prisma-2020-checklist.md` | Page MJ dkk. *BMJ* 2021;372:n71 | [10.1136/bmj.n71](https://doi.org/10.1136/bmj.n71) |
-| `slr-cowork/reference/checklist-abstrak.md` | idem — PRISMA 2020 for Abstracts | idem |
+| `slr-cowork/reference/checklist-abstrak.md` | idem; PRISMA 2020 for Abstracts | idem |
 | `slr-cowork/reference/swim-jalur-a.md` | Campbell M dkk. *BMJ* 2020;368:l6890 | [10.1136/bmj.l6890](https://doi.org/10.1136/bmj.l6890) |
 
 Kutipan beratribusi: pernyataan sikap RAISE (Flemyng E dkk. *Campbell Systematic Reviews*
-2025;21(4), [10.1002/cl2.70074](https://doi.org/10.1002/cl2.70074)) — CC BY 4.0.
+2025;21(4), [10.1002/cl2.70074](https://doi.org/10.1002/cl2.70074)), CC BY 4.0.
 
 ## Instrumen yang sengaja TIDAK disalin
 

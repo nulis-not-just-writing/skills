@@ -4,7 +4,7 @@
 
 Dua cara, tergantung Anda memakai Claude yang mana.
 
-## Claude Desktop — paling mudah, tanpa git
+## Claude Desktop: paling mudah, tanpa git
 
 **Belum yakin punya Claude yang mana?** Kalau Anda memakai Claude lewat peramban atau aplikasi
 desktop, bagian inilah yang Anda butuhkan. Kalau Anda mengetik `claude` di terminal, langsung ke
@@ -27,14 +27,14 @@ desktop, bagian inilah yang Anda butuhkan. Kalau Anda mengetik `claude` di termi
 3. Klik **Upload**
 4. Pilih berkas `.zip` yang barusan Anda unduh
 
-Selesai. **Anda tidak perlu memanggil skill-nya** — ia aktif sendiri ketika Anda menyebut hal yang
+Selesai. **Anda tidak perlu memanggil skill-nya**; ia aktif sendiri ketika Anda menyebut hal yang
 relevan. Coba *"saya mau mulai menulis artikel dari data survei ini"*, dan `nulis` semestinya
 menyala.
 
-> Nama zip memuat versi. Kalau nanti ada pembaruan, nama berkasnya berbeda — jadi Anda selalu
+> Nama zip memuat versi. Kalau nanti ada pembaruan, nama berkasnya berbeda, jadi Anda selalu
 > tahu versi mana yang terpasang.
 
-## Claude Code — salin atau symlink
+## Claude Code: salin atau symlink
 
 ```bash
 git clone https://github.com/nulis-not-just-writing/skills.git
@@ -55,7 +55,7 @@ for s in nulis visualisasi-data polish-manuscript submit revisi slr-cowork; do
 done
 ```
 
-Pasang yang Anda perlukan saja — keenamnya berdiri sendiri.
+Pasang yang Anda perlukan saja, keenamnya berdiri sendiri.
 
 > `visualisasi-data` satu-satunya skill yang perlu paket terpasang untuk bisa menggambar:
 > `pip install matplotlib numpy`. Panduan rancangannya tetap jalan tanpa itu. Lihat
@@ -70,7 +70,7 @@ ls -la ~/.claude/skills/
 ```
 
 Lalu coba pancing dengan kalimat biasa, misalnya *"saya mau mulai menulis artikel dari data
-survei ini"* — `nulis` semestinya aktif tanpa Anda menyebut namanya.
+survei ini"*; `nulis` semestinya aktif tanpa Anda menyebut namanya.
 
 ## Memperbarui
 

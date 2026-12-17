@@ -2,7 +2,7 @@
 
 *[Read this in English](../Workflow.md)*
 
-Keenam skill menjawab pertanyaan yang berbeda. Urutannya bukan aturan kaku — tapi melompatinya
+Keenam skill menjawab pertanyaan yang berbeda. Urutannya bukan aturan kaku, tapi melompatinya
 biasanya berarti mengerjakan ulang.
 
 ```
@@ -33,7 +33,7 @@ yang akan dibuang. Perbaiki kerangkanya dulu.
 
 **Figur juga sebelum prosa.** `nulis` menentukan hasil mana yang layak jadi figur; menggambarnya
 kemudian menetapkan apa yang sebenarnya harus dinarasikan section Results. Menulis prosanya dulu
-baru menggambar menghasilkan paragraf yang menjelaskan figur yang belum pernah dilihat siapa pun —
+baru menggambar menghasilkan paragraf yang menjelaskan figur yang belum pernah dilihat siapa pun,
 dan caption yang ditulis untuk memaklumi figur, bukan menjelaskannya.
 
 **Gerbang setelah prosa, sebelum kirim.** Naskah dengan struktur sempurna dan prosa mulus tetap
@@ -41,11 +41,11 @@ dipulangkan editor bila scope-nya salah jurnal, pernyataan etiknya kosong, atau 
 terlampaui. Tiga hal itu tidak diperiksa dua skill sebelumnya.
 
 **`submit` berhenti di temuan fatal.** Ia gerbang bertahap, bukan sapuan menyeluruh. Percuma
-memoles tanda hubung pada naskah yang scope-nya meleset — satu temuan fatal membuat sisanya tidak
+memoles tanda hubung pada naskah yang scope-nya meleset; satu temuan fatal membuat sisanya tidak
 relevan.
 
 **Revisi bisa memantul balik ke `nulis`.** Bila reviewer menuntut research question atau klaim
-kontribusi berubah, itu pekerjaan struktur — kembali ke `nulis` sebelum surat tanggapan ditulis.
+kontribusi berubah, itu pekerjaan struktur; kembali ke `nulis` sebelum surat tanggapan ditulis.
 
 ## Bila hanya satu yang terpasang
 

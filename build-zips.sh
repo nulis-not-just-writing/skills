@@ -35,9 +35,9 @@ for s in "${SKILLS[@]}"; do
   #
   # Kewajiban atribusi mengikuti apa yang dibawa, bukan diberlakukan rata. Skill
   # yang seluruhnya karya sendiri tidak perlu NOTICE kosong yang hanya mengatakan
-  # "tidak ada apa-apa di sini" — dan bila suatu saat ia mulai membawa sesuatu,
+  # "tidak ada apa-apa di sini", dan bila suatu saat ia mulai membawa sesuatu,
   # namanya ditambahkan ke daftar ini supaya gerbangnya kembali menjaga.
-  # Daftar isi diambil SEKALI ke variabel — `grep -q` di dalam pipeline akan
+  # Daftar isi diambil SEKALI ke variabel; `grep -q` di dalam pipeline akan
   # membuat `unzip` kena SIGPIPE dan `pipefail` salah membacanya sebagai gagal.
   listing=$(unzip -l "$out")
 
@@ -45,7 +45,7 @@ for s in "${SKILLS[@]}"; do
     *" $s "*)
       case "$listing" in
         *"$s/NOTICE.md"*) ;;
-        *) echo "  ✗ $out: NOTICE.md tidak ikut — $s membawa karya pihak ketiga"; exit 1 ;;
+        *) echo "  ✗ $out: NOTICE.md tidak ikut; $s membawa karya pihak ketiga"; exit 1 ;;
       esac
       ;;
   esac
@@ -87,10 +87,31 @@ for s in "${SKILLS[@]}"; do
 done
 if [ "$gagal" -ne 0 ]; then
   echo
-  echo "  Dokumentasi tidak sinkron dengan versi skill — perbaiki sebelum commit."
+  echo "  Dokumentasi tidak sinkron dengan versi skill, perbaiki sebelum commit."
   exit 1
 fi
 echo "  ✓ docs/, docs/id/, dan kedua README menautkan zip versi terkini"
+
+# ── Gerbang: pasangan Inggris/Indonesia punya struktur bagian yang sama ──
+# Paritas dihitung dari jumlah judul bagian (## dan ###) per pasangan. Menyunting
+# satu sisi tanpa sisi lainnya pernah membuat kedua README berbeda isi.
+gagal=0
+for pair in README.md:README.id.md \
+            docs/README.md:docs/id/README.md docs/Installation.md:docs/id/Pemasangan.md \
+            docs/Workflow.md:docs/id/Alur-kerja.md docs/Requirements.md:docs/id/Prasyarat.md \
+            docs/FAQ.md:docs/id/Tanya-jawab.md docs/Licence.md:docs/id/Lisensi.md \
+            docs/nulis.md:docs/id/nulis.md docs/polish-manuscript.md:docs/id/polish-manuscript.md \
+            docs/submit.md:docs/id/submit.md docs/revisi.md:docs/id/revisi.md \
+            docs/slr-cowork.md:docs/id/slr-cowork.md docs/visualisasi-data.md:docs/id/visualisasi-data.md; do
+  en=${pair%%:*}; id=${pair##*:}
+  a=$(grep -cE '^#{2,3} ' "$en" || true); b=$(grep -cE '^#{2,3} ' "$id" || true)
+  if [ "$a" != "$b" ]; then
+    echo "  ✗ $en ($a bagian) tidak sejajar dengan $id ($b bagian)"
+    gagal=1
+  fi
+done
+[ "$gagal" -eq 0 ] || { echo; echo "  Sunting kedua bahasa bersamaan sebelum commit."; exit 1; }
+echo "  ✓ README dan docs/ sejajar dengan padanan Indonesianya"
 
 echo
 echo "  Selesai. Commit isi dist/ agar pengguna bisa mengunduh langsung."

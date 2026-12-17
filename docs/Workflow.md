@@ -2,7 +2,7 @@
 
 *[Baca dalam bahasa Indonesia](id/Alur-kerja.md)*
 
-The six skills answer different questions. The order is not a rigid rule — but skipping it
+The six skills answer different questions. The order is not a rigid rule, but skipping it
 usually means doing the work twice.
 
 ```
@@ -33,7 +33,7 @@ will be discarded. Fix the frame first.
 
 **Figures before prose, too.** `nulis` decides which results deserve to be figures; drawing them
 then fixes what the Results section actually has to narrate. Writing the prose first and drawing
-afterwards produces paragraphs that describe a figure nobody has seen yet — and captions written to
+afterwards produces paragraphs that describe a figure nobody has seen yet, and captions written to
 excuse a figure instead of explaining it.
 
 **The gate after prose, before sending.** A manuscript with perfect structure and smooth prose is
@@ -41,11 +41,11 @@ still returned by the editor if the scope missed, an ethics statement is blank, 
 is exceeded. None of those three are checked by the two skills before it.
 
 **`submit` stops at a fatal finding.** It is a staged gate, not an exhaustive sweep. No point
-polishing hyphens in a manuscript whose scope has missed — one fatal finding makes the rest
+polishing hyphens in a manuscript whose scope has missed; one fatal finding makes the rest
 irrelevant.
 
 **Revision can bounce back to `nulis`.** If a reviewer demands that the research question or the
-contribution claim change, that is structural work — go back to `nulis` before the response letter
+contribution claim change, that is structural work; go back to `nulis` before the response letter
 is written.
 
 ## If only one is installed

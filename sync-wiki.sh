@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cerminkan docs/ ke GitHub Wiki, dua bahasa.
 #
-# docs/ adalah SUMBER KANONIK — ia ikut versi bersama skill yang dijelaskannya.
+# docs/ adalah SUMBER KANONIK: ia ikut versi bersama skill yang dijelaskannya.
 # Wiki hanyalah cerminan. Jangan pernah menyunting wiki langsung: perubahannya
 # akan tertimpa saat sinkronisasi berikutnya.
 #
@@ -24,7 +24,7 @@
 #
 # Prasyarat sekali seumur repo: wiki harus sudah punya minimal satu halaman.
 # GitHub baru membuat repo wiki setelah halaman pertama dibuat lewat antarmuka
-# web — tidak ada API-nya.
+# web: tidak ada API-nya.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -117,18 +117,18 @@ cat > "$W/_Sidebar.md" <<EOF
 EOF
 
 # Footer muncul di SETIAP halaman wiki, jadi kata penutupnya cukup ditulis
-# sekali di sini — tidak perlu disalin ke tiap halaman.
+# sekali di sini: tidak perlu disalin ke tiap halaman.
 cat > "$W/_Footer.md" <<EOF
 ---
 
 > **Knowledge unshared dies. Knowledge shared keeps living.**
 >
-> It grows in hands you will never meet and is carried on in work you will never read — and what
+> It grows in hands you will never meet and is carried on in work you will never read, and what
 > never stops living never stops returning to you.
 
 **Mubaroq ADB** · Akademi Digital Bandung | RPI Institute · <mubaroq@digitalbdg.ac.id>
 
-<sub>Mirror of \`docs/\` — do not edit here; edit in the [repository]($TREE/docs). ·
+<sub>Mirror of \`docs/\`; do not edit here; edit in the [repository]($TREE/docs). ·
 Cerminan \`docs/\`, jangan disunting di sini. · CC BY-NC 4.0</sub>
 EOF
 
@@ -145,7 +145,7 @@ fi
 
 cd "$W"
 if [ -z "$(git status --porcelain)" ]; then
-  echo "  Tidak ada perubahan — wiki sudah sama dengan docs/."
+  echo "  Tidak ada perubahan, wiki sudah sama dengan docs/."
   exit 0
 fi
 
