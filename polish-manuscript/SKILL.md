@@ -3,7 +3,7 @@ name: polish-manuscript
 description: Polish draft artikel jurnal ilmiah untuk jurnal bereputasi (Scopus Q1/WoS), berlaku lintas bidang. Bertindak sebagai Asisten Peneliti Senior, Pakar Metodologi, Pakar Logika Akademik, dan Editor Jurnal Internasional. Gunakan saat user meminta polishing/penyuntingan/perbaikan naskah jurnal, manuskrip, atau paper (.tex/.md/.docx) — audit 10 dimensi: clarity & style, konstruksi argumen, konsistensi antar-section, struktur IMRaD/CARS, istilah kanonik, eliminasi penanda generatif AI, konvensi mekanis (tense/akronim/SI), pelaporan statistik & validasi angka, figur/tabel & section wajib, dan kalibrasi klaim — plus mode changelog. Untuk struktur move per section gunakan nulis; untuk gerbang pra-submisi (desk rejection) gunakan submit.
 metadata:
   author: Mubaroq ADB | RPI
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Polishing Draft Artikel Jurnal Bereputasi
@@ -38,6 +38,7 @@ Bertindaklah sebagai **Asisten Peneliti Senior, Pakar Metodologi, Pakar Logika A
    # milik skill ini — selalu tersedia
    python ~/.claude/skills/polish-manuscript/scripts/lint-mekanis.py NASKAH.tex
    python ~/.claude/skills/polish-manuscript/scripts/cek-variasi-kalimat.py NASKAH.tex
+   python ~/.claude/skills/polish-manuscript/scripts/cek-redundansi-section.py NASKAH.tex
 
    # OPSIONAL — hanya bila skill `submit` terpasang; lewati bila tidak ada
    python ~/.claude/skills/submit/scripts/sweep.py NASKAH.tex --bib refs.bib
@@ -45,6 +46,7 @@ Bertindaklah sebagai **Asisten Peneliti Senior, Pakar Metodologi, Pakar Logika A
 
    - `lint-mekanis.py` mengerjakan **dimensi 7** hampir seluruhnya: akronim, ejaan US/UK, rentang angka, nilai p, varian tanda hubung, angka kecil, satuan, pemisah ribuan, dan desimal koma. Baca hasilnya sebagai daftar kandidat, bukan vonis — konvensi jurnal target menang bila berbeda.
    - `cek-variasi-kalimat.py` mengukur burstiness untuk **dimensi 6**, menggantikan instruksi "baca keras, dengarkan ritmenya" dengan angka.
+   - `cek-redundansi-section.py` menutup dua celah yang selama ini tidak dipikul siapa pun: **rujukan maju** antar-section (dimensi 6 — over-signposting) dan **redundansi tingkat argumen** antar-section (dimensi 1 — conciseness di atas tingkat frasa). Lihat catatan celahnya di dimensi 1 dan 6 di bawah.
    - `sweep.py` (milik `submit`) memberi bahan untuk **dimensi 8** (angka abstrak vs badan naskah) dan **dimensi 9** (caption yatim, rujukan menggantung, section wajib yang hilang, sitasi yang tak nyambung ke daftar pustaka). Bila skill `submit` tidak terpasang, kerjakan kedua dimensi itu manual dan katakan pada user bahwa sapuan mekanisnya dilewati.
 
    Ketiganya menghitung, tidak memutuskan. Jangan pernah melaporkan temuan skrip sebagai kesimpulan tanpa membacanya lebih dulu — beberapa kategori (mis. angka kecil, ejaan minoritas) sengaja bernada longgar dan bisa keliru pada konteks tertentu.
@@ -83,6 +85,7 @@ Bertindaklah sebagai **Asisten Peneliti Senior, Pakar Metodologi, Pakar Logika A
 - **Kosakata akademik vs. sehari-hari:** Gunakan kosakata ilmiah baku; eliminasi ekspresi kasual/colloquialisms.
 - **Nada objektif & konsisten:** Pertahankan nada netral, tidak bias, konsisten dari awal hingga akhir.
 - **Conciseness:** Buang frasa repetitif & filler words; hasilkan kalimat padat dan efisien.
+- **Redundansi tingkat argumen (bukan hanya frasa):** satu argumen yang dinyatakan penuh di satu section lalu diulang penuh di section lain. Ini **bukan** soal kata yang diboroskan melainkan soal pembagian peran: Methods membenarkan keputusan, Results menyajikan buktinya, Discussion menafsirkannya — bila dua di antaranya memikul argumen yang sama, salah satu harus melepas. `cek-redundansi-section.py` menandainya lewat vonis `FRASA_LINTAS_SECTION`; Abstract dikecualikan karena abstrak memang wajib menyatakan ulang temuan. Pengulangan **di dalam** satu section tidak dihakimi — frasa tematik yang diulang untuk penekanan adalah kekuatan retoris, bukan cacat.
 - **Signposting:** Tempatkan frasa transisi secara efektif untuk menghubungkan ide & meningkatkan flow (lihat batasan di Bagian 6 agar tidak klise/AI-like).
 
 ## 2. Konstruksi Argumen Logis dan Persuasif
@@ -134,6 +137,8 @@ Bertindaklah sebagai **Asisten Peneliti Senior, Pakar Metodologi, Pakar Logika A
 - "This/These" menggantung tanpa nomina ringkasan
 - Curly quotes, karakter elipsis (…), emoji, dan bold di tengah kalimat
 
+**Rujukan silang antar-section.** `ai-stylometry-flags.md` §3 menyebut over-signposting sebagai penanda lalu menunjuk `coherence.md` untuk batasannya — tetapi `coherence.md` §3 justru menganjurkan kalimat transisi yang merujuk section sebelumnya, dan tidak pernah menetapkan batas atas. Rujukan itu melingkar, dan naskah bisa memuat belasan "lihat Section N" tanpa satu pun gerbang menyala. `cek-redundansi-section.py` memutus lingkaran itu dengan menghakimi **arah**, bukan jumlah: rujukan MUNDUR adalah navigasi wajar dan hanya dilaporkan, sedangkan rujukan MAJU — Methods yang harus menunjuk Results untuk membenarkan keputusannya sendiri — adalah section yang tidak berdiri sendiri, dan berstatus Mayor. Jumlah totalnya dilaporkan tanpa vonis, karena batas atas yang jujur tidak diketahui dan mengarangnya lebih buruk daripada diam.
+
 **Yang khas dimensi ini** (di luar daftar kanonik): penanda AI paling sering **masuk lewat penyuntingan**, bukan penulisan. Saat Anda sendiri menyunting naskah ini, jangan menambahkan em-dash, tidak mengubah prosa jadi bullet, dan tidak menyeragamkan ritme kalimat penulis — lihat prinsip "pertahankan suara penulis".
 
 Dua gerbang menopang dimensi ini, keduanya dijalankan pada langkah 4 dan 6:
@@ -142,6 +147,7 @@ Dua gerbang menopang dimensi ini, keduanya dijalankan pada langkah 4 dan 6:
 |---|---|---|
 | `scripts/cek-variasi-kalimat.py` | burstiness (§4 "keseragaman ritme") | `KALIMAT_SERAGAM` bila satu band panjang kalimat kosong; `KALIMAT_KEPANJANGAN` di atas 70 kata |
 | `scripts/cek-fidelitas-suntingan.py` | "pertahankan suara penulis" + larangan mengubah angka | `ANGKA_BERGESER`, `SITASI_HILANG` (Mayor); `JEJAK_SUNTING_BESAR` (penasihat) |
+| `scripts/cek-redundansi-section.py` | §3 "over-signposting" + kemandirian section | `RUJUKAN_MAJU` (Mayor); `FRASA_LINTAS_SECTION`, `ANGKA_RESULTS_DI_DISCUSSION` (Minor) |
 
 Perhatikan arah kerja gerbang pertama: sapuan anti-AI cenderung **meratakan** ritme alih-alih memulihkannya — model memendekkan kalimat panjang dan memanjangkan yang pendek sampai semuanya berkumpul di tengah. Karena itu jalankan `cek-variasi-kalimat.py` **sesudah** menyunting juga, bukan hanya sebelum.
 

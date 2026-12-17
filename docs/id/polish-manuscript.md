@@ -2,7 +2,7 @@
 
 *[Read this in English](../polish-manuscript.md)*
 
-**v1.4.0** · [unduh zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.4.0.zip)
+**v1.5.0** · [unduh zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.5.0.zip)
 
 Audit sepuluh dimensi atas draf yang strukturnya sudah benar. Bertindak sebagai Asisten Peneliti
 Senior, Pakar Metodologi, Pakar Logika Akademik, dan Editor Jurnal Internasional sekaligus.
@@ -32,6 +32,18 @@ seharusnya `0.05` — galat khas penulis Indonesia yang menulis dalam bahasa Ing
 diperiksa terpisah.
 
 `lint-mekanis.py` menyapu semua itu secara deterministik. Jalankan ulang kapan pun, hasilnya sama.
+
+### 4. Section tidak bisa berdiri sendiri
+
+Methods menunjuk ke Results untuk membenarkan keputusan analitiknya sendiri. Argumen yang sama
+ditulis penuh dua kali, sekali di Methods dan sekali di Results. Keduanya bukan soal kata yang
+diboroskan melainkan soal pembagian peran, dan keduanya lolos dari setiap pemeriksaan lain di
+rantai ini sampai pembaca menangkapnya dengan mata.
+
+`cek-redundansi-section.py` menghakimi **arah** rujukan, bukan jumlahnya. Rujukan mundur adalah
+navigasi wajar dan hanya dihitung. Rujukan maju berarti section itu tidak berdiri sendiri, dan
+berstatus **Mayor**. Ia juga melaporkan klausa yang dipakai ulang antar-section serta angka yang
+sudah dinyatakan Results lalu dinyatakan lagi oleh Discussion.
 
 ### Gerbang yang paling menentukan
 
@@ -64,7 +76,7 @@ Ini langkah yang paling sering tidak ada di alat sejenis, dan yang paling mahal 
 9. Figur/tabel & section wajib
 10. Kalibrasi klaim
 
-## Tiga skrip
+## Empat skrip
 
 Semua **stdlib-only**, tanpa `pip install`.
 
@@ -73,6 +85,7 @@ Semua **stdlib-only**, tanpa `pip install`.
 | `lint-mekanis.py` | dimensi 7 hampir seluruhnya — akronim, ejaan US/UK, nilai p, satuan, **desimal koma** |
 | `cek-variasi-kalimat.py` | mengukur *burstiness* untuk dimensi 6 — mengganti "baca keras, dengarkan ritmenya" dengan angka |
 | `cek-fidelitas-suntingan.py` | **gerbang**: tiap angka dan sitasi yang ada sebelum penyuntingan wajib masih ada sesudahnya |
+| `cek-redundansi-section.py` | dimensi 1 dan 6 — rujukan maju antar-section, klausa yang dipakai ulang, angka Results yang diulang Discussion |
 
 Cek desimal koma sengaja ditambahkan: itu galat khas penulis Indonesia yang menulis naskah
 berbahasa Inggris — `0,05` yang seharusnya `0.05`.

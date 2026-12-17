@@ -2,7 +2,7 @@
 
 *[Baca dalam bahasa Indonesia](id/polish-manuscript.md)*
 
-**v1.4.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.4.0.zip)
+**v1.5.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/polish-manuscript-1.5.0.zip)
 
 A ten-dimension audit of a draft whose structure is already sound. It acts as Senior Research
 Assistant, Methodology Expert, Academic Logic Expert, and International Journal Editor at once.
@@ -32,6 +32,18 @@ The abstract says 340 respondents, Methods says 342. An acronym gets defined twi
 separately for exactly that reason.
 
 `lint-mekanis.py` sweeps all of it deterministically. Re-run it any time and get the same result.
+
+### 4. A section cannot stand on its own
+
+Methods points forward to Results to justify its own analytic choice. The same argument is written
+out in full twice, once in Methods and once in Results. Neither is a wasted-words problem; both are
+a division-of-labour problem, and both survived every other check in this chain until a reader
+caught them by eye.
+
+`cek-redundansi-section.py` judges the **direction** of a cross-reference rather than the count.
+Backward references are ordinary navigation and are only counted. A forward reference is a section
+that cannot stand on its own, and is **Major**. It also reports clauses reused across sections and
+numbers that Results states and Discussion states again.
 
 ### The gate that matters most
 
@@ -65,7 +77,7 @@ without.
 9. Figures/tables & required sections
 10. Claim calibration
 
-## Three scripts
+## Four scripts
 
 All **stdlib-only**, no `pip install`.
 
@@ -74,6 +86,7 @@ All **stdlib-only**, no `pip install`.
 | `lint-mekanis.py` | almost all of dimension 7 — acronyms, US/UK spelling, p-values, units, **decimal commas** |
 | `cek-variasi-kalimat.py` | measures burstiness for dimension 6 — replaces "read it aloud and listen" with a number |
 | `cek-fidelitas-suntingan.py` | **the gate**: every number and citation present before editing must still be present after |
+| `cek-redundansi-section.py` | dimensions 1 and 6 — forward cross-references, clauses reused across sections, Results numbers restated in Discussion |
 
 The decimal-comma check was added deliberately: it is the signature error of Indonesian authors
 writing English manuscripts — `0,05` where `0.05` was meant.
