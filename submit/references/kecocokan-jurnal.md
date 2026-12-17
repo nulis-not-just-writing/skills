@@ -1,11 +1,11 @@
-# Kecocokan Scope (G1) — Pemicu Desk Reject Nomor Satu
+# Kecocokan Scope (G1): Pemicu Desk Reject Nomor Satu
 
 Naskah bermutu tinggi rutin dipulangkan karena satu kalimat di halaman *aims & scope*.
 Editor tidak menilainya sebagai kegagalan naskah, melainkan sebagai kesalahan alamat.
 
 ## Cara menilai, bukan menebak
 
-Urutan yang benar — jangan berhenti di langkah 1:
+Urutan yang benar; jangan berhenti di langkah 1:
 
 1. **Baca *aims & scope*** jurnal (WebFetch). Catat kata kunci yang mereka pakai untuk
    mendefinisikan diri, dan yang mereka **kecualikan** secara eksplisit.
@@ -13,7 +13,7 @@ Urutan yang benar — jangan berhenti di langkah 1:
    informatif daripada halaman scope, yang sering ditulis longgar demi menjaring naskah.
    Yang dicari: apakah ada artikel yang *bentuknya* seperti naskah user?
 3. **Cari jurnal itu di daftar pustaka naskah.** Kalau naskah user tidak menyitir satu
-   pun artikel dari jurnal yang dituju, itu sinyal kuat scope-nya meleset — dan editor
+   pun artikel dari jurnal yang dituju, itu sinyal kuat scope-nya meleset, dan editor
    memperhatikan hal ini.
 4. **Cek angle, bukan cuma topik.** Jurnal pendidikan kedokteran menolak naskah
    kedokteran; jurnal *computers in education* menolak naskah *educational psychology*
@@ -43,7 +43,7 @@ masing-masing dengan:
 |---|---|---|---|---|
 
 Cara mencari kandidat:
-- Jurnal yang paling sering muncul di daftar pustaka naskah sendiri — sinyal terkuat
+- Jurnal yang paling sering muncul di daftar pustaka naskah sendiri; sinyal terkuat
 - Journal finder penerbit (Elsevier Journal Finder, Springer Journal Suggester, Wiley)
 - Lacak di mana artikel-artikel yang paling mirip dengan naskah ini terbit
 
@@ -58,7 +58,7 @@ slot review article ditolak tanpa dibaca isinya.
 
 Yang harus dicek dari guidelines dan dibandingkan dengan hasil `scripts/sweep.py`:
 
-- jumlah kata total — apakah termasuk abstrak, referensi, caption?
+- jumlah kata total: apakah termasuk abstrak, referensi, caption?
 - panjang abstrak, dan apakah harus terstruktur
 - jumlah maksimum figur + tabel (sering digabung)
 - jumlah maksimum referensi

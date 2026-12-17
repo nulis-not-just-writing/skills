@@ -14,18 +14,18 @@ adalah estimasi dengan ketidakpastian yang lebih baik dilihat daripada dibaca.
 | Perbandingan beberapa spesifikasi model | Specification curve | Menjawab tuduhan p-hacking |
 | Model persamaan struktural | Diagram jalur berlabel β dan p | Bukan tabel matriks |
 | Struktur faktor | Heatmap loading + cut-off | Loading rendah disembunyikan, ambang disebut |
-| Unit lintas waktu (panel) | Spaghetti + rerata kelompok | Bukan bar rerata per gelombang |
+| Unit lintas waktu (panel) | Spaghetti + rata-rata kelompok | Bukan bar rata-rata per gelombang |
 | Efek moderasi | Plot marginal effect / johnson-neyman | Bukan sekadar p interaksi |
-| Distribusi pendapatan/ketimpangan | Kurva Lorenz, kepadatan | Bukan bar rerata |
+| Distribusi pendapatan/ketimpangan | Kurva Lorenz, kepadatan | Bukan bar rata-rata |
 | Sebaran demografi sampel | Piramida penduduk / dot | Untuk menilai keterwakilan |
 | Kesenjangan antar kelompok | Slope/dumbbell plot | Menampilkan dua titik dan jaraknya |
 | Bobot survei dan desain | Estimasi tertimbang + CI desain | CI naif menyesatkan |
 
 ## Aturan wajib domain ini
 
-**Likert digambar sebagai proporsi, bukan rerata.** "Rerata 3,4 dari 5"
+**Likert digambar sebagai proporsi, bukan rata-rata.** "Rata-rata 3,4 dari 5"
 menyembunyikan apakah distribusinya menumpuk di tengah atau terbelah di dua
-kutub — dan dua pola itu punya arti substantif yang berlawanan. Gunakan
+kutub, dan dua pola itu punya arti substantif yang berlawanan. Gunakan
 `likert_diverging`: setuju ke kanan, tidak setuju ke kiri, netral dibelah atau
 disisihkan sebagai kolom terpisah (katakan yang mana).
 
@@ -37,14 +37,14 @@ standardisasi tidak bermakna. Nyatakan bila terstandardisasi.
 Nyatakan tingkat CI, dan untuk data survei kompleks gunakan galat baku yang
 memperhitungkan desain (strata, klaster, bobot).
 
-**Kategori referensi dinyatakan** pada setiap prediktor kategorikal —
+**Kategori referensi dinyatakan** pada setiap prediktor kategorikal;
 koefisien tanpa kategori acuan tidak dapat dibaca.
 
 **Ukuran sel kecil ditandai.** Estimasi dari 9 responden dan 900 responden tidak
 boleh digambar dengan bobot visual sama. Tampilkan n per kelompok di label
 sumbu.
 
-**Non-respons dan hilang data dilaporkan** — sebagai kategori terpisah atau di
+**Non-respons dan hilang data dilaporkan**: sebagai kategori terpisah atau di
 caption. Grafik yang diam-diam listwise-deletion menampilkan sampel yang bukan
 sampel yang dijelaskan di Methods.
 
@@ -54,7 +54,7 @@ kecocokan model (CFI, TLI, RMSEA, SRMR) di catatan panel.
 
 ## Jebakan yang sering lolos
 
-- Bar rerata Likert dengan sumbu 1–5 dan error bar SEM yang sangat kecil karena
+- Bar rata-rata Likert dengan sumbu 1–5 dan error bar SEM yang sangat kecil karena
   n besar, menyiratkan presisi yang tidak relevan untuk data ordinal.
 - Diverging bar yang tidak menyebut apakah netral diikutkan.
 - Dumbbell plot tanpa arah waktu yang jelas (mana titik awal?).

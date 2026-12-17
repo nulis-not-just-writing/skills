@@ -1,4 +1,4 @@
-# SRQR — 21 item, semua desain kualitatif
+# SRQR: 21 item, semua desain kualitatif
 
 **Sumber:** O'Brien BC, Harris IB, Beckman TJ, Reed DA, Cook DA. *Standards for Reporting
 Qualitative Research: a synthesis of recommendations.* Academic Medicine.
@@ -10,13 +10,13 @@ DOI [10.1097/ACM.0000000000000388](https://doi.org/10.1097/ACM.0000000000000388)
 > rumusan resminya tidak disalin. Untuk lampiran submisi, unduh checklist resmi dari
 > penerbit atau equator-network.org.
 
-**Kapan dipakai:** desain kualitatif **apa pun** — grounded theory, fenomenologi, etnografi,
+**Kapan dipakai:** desain kualitatif **apa pun**: grounded theory, fenomenologi, etnografi,
 studi kasus, analisis dokumen, analisis wacana. Bila datanya wawancara atau FGD, [COREQ](coreq.md)
 lebih rinci dan biasanya lebih diminta jurnal; keduanya boleh dipakai bersama.
 
 **Beda watak dengan COREQ.** COREQ adalah daftar hal yang harus **disebutkan**; SRQR adalah
 daftar hal yang harus **dijustifikasi**. SRQR berulang kali menuntut alasan, bukan sekadar
-label — itulah sebabnya ia berlaku lintas desain sementara COREQ terkunci pada wawancara.
+label. Itulah sebabnya ia berlaku lintas desain sementara COREQ terkunci pada wawancara.
 
 ---
 
@@ -25,7 +25,7 @@ label — itulah sebabnya ia berlaku lintas desain sementara COREQ terkunci pada
 | # | Yang harus terjawab |
 |---|---|
 | 1 | Judul mengenali studi ini sebagai kualitatif dan menyebut pendekatannya, bila memungkinkan |
-| 2 | Abstrak merangkum komponen inti: masalah, pertanyaan, pendekatan, konteks, partisipan, temuan utama, implikasi — sesuai format abstrak jurnal target |
+| 2 | Abstrak merangkum komponen inti: masalah, pertanyaan, pendekatan, konteks, partisipan, temuan utama, implikasi, sesuai format abstrak jurnal target |
 
 ## Pendahuluan (3–4)
 
@@ -35,7 +35,7 @@ label — itulah sebabnya ia berlaku lintas desain sementara COREQ terkunci pada
 | 4 | Tujuan atau pertanyaan riset yang eksplisit |
 
 Item 3 bertemu langsung dengan CARS Move 2 di `sections/introduction.md`. Yang khas SRQR:
-Anda tidak cukup menunjukkan ada gap — Anda harus menunjukkan **gap itu berbentuk kualitatif**.
+Anda tidak cukup menunjukkan ada gap; Anda harus menunjukkan **gap itu berbentuk kualitatif**.
 
 ## Metode (5–15)
 
@@ -53,7 +53,7 @@ Bagian terbesar, dan sebelas item ini yang membedakan naskah yang lolos dari yan
 | 12 | Unit kajian: jumlah dan ciri partisipan, dokumen, atau kejadian yang dianalisis |
 | 13 | Pemrosesan data: transkripsi, anonimisasi, pengelolaan berkas, penyiapan data untuk analisis |
 | 14 | Analisis data: proses menurunkan tema dan kategori, siapa yang terlibat, serta perangkat lunaknya |
-| 15 | Teknik menjaga trustworthiness: triangulasi, member checking, audit trail, peer debriefing — **berikut alasan memilih teknik itu** |
+| 15 | Teknik menjaga trustworthiness: triangulasi, member checking, audit trail, peer debriefing, **berikut alasan memilih teknik itu** |
 
 > Item 5, 8, dan 15 adalah tiga tempat SRQR paling sering menjatuhkan naskah. Ketiganya
 > menuntut kata "karena". Menulis "kami memakai pendekatan fenomenologis" tanpa menjelaskan
@@ -64,7 +64,7 @@ Bagian terbesar, dan sebelas item ini yang membedakan naskah yang lolos dari yan
 | # | Yang harus terjawab |
 |---|---|
 | 16 | Sintesis dan interpretasi: tema, temuan, teori, atau model yang dihasilkan |
-| 17 | Kaitan ke data empiris: bukti yang menopang tiap temuan — kutipan, catatan lapangan, potongan dokumen |
+| 17 | Kaitan ke data empiris: bukti yang menopang tiap temuan (kutipan, catatan lapangan, potongan dokumen) |
 
 ## Diskusi (18–19)
 
@@ -73,7 +73,7 @@ Bagian terbesar, dan sebelas item ini yang membedakan naskah yang lolos dari yan
 | 18 | Integrasi dengan karya terdahulu, implikasi, **transferability**, dan sumbangan pada pengetahuan |
 | 19 | Limitasi: keterbatasan yang jujur, terkait desain dan konteks |
 
-Perhatikan kata **transferability** — bukan generalisasi. Ini konsisten dengan aturan bahasa
+Perhatikan kata **transferability**, bukan generalisasi. Ini konsisten dengan aturan bahasa
 di `research-types/qualitative.md`.
 
 ## Informasi lain (20–21)
@@ -83,7 +83,7 @@ di `research-types/qualitative.md`.
 | 20 | Konflik kepentingan, dan bagaimana dikelola |
 | 21 | Sumber pendanaan, serta perannya (bila ada) dalam pelaksanaan dan pelaporan studi |
 
-Kedua item ini juga diperiksa `submit` sebagai gerbang G3 — di sana kosongnya bisa berarti
+Kedua item ini juga diperiksa `submit` sebagai gerbang G3; di sana kosongnya bisa berarti
 desk rejection.
 
 ---

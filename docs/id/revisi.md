@@ -1,8 +1,8 @@
-# revisi — setelah keputusan editor
+# revisi: setelah keputusan editor
 
 *[Read this in English](../revisi.md)*
 
-**v1.3.0** · [unduh zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.3.0.zip)
+**v1.4.0** · [unduh zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.4.0.zip)
 
 Mengerjakan revisi setelah keputusan editor: membongkar komentar reviewer jadi butir yang bisa
 dilacak, memutuskan mana yang dikerjakan dan mana yang ditolak, menulis surat tanggapan, dan
@@ -14,7 +14,7 @@ memeriksa kelengkapannya sebelum dikirim balik.
 
 > *"Ini keputusan editor dan komentar dua reviewer. Bantu saya menyusun revisinya."*
 
-Komentar dibongkar jadi butir yang bisa dilacak satu per satu — bukan dibaca sebagai gumpalan
+Komentar dibongkar jadi butir yang bisa dilacak satu per satu, bukan dibaca sebagai gumpalan
 paragraf. Tiap butir diputuskan: dikerjakan, atau ditolak dengan alasan. Lalu surat tanggapannya
 disusun mengikuti keputusan itu.
 
@@ -31,7 +31,7 @@ mengalahkan satu reviewer yang argumennya lebih kuat. Yang dinilai argumennya.
 **Simetri beban bukti** berlaku: beban untuk menolak sama besar dengan beban untuk menerima.
 Menolak karena repot bukan alasan; menerima karena segan juga bukan.
 
-Dan **register bahasa independen dari severity** — menolak permintaan besar tidak menuntut bahasa
+Dan **register bahasa independen dari severity**: menolak permintaan besar tidak menuntut bahasa
 yang lebih memelas, menerima permintaan kecil tidak membolehkan bahasa yang meremehkan.
 
 ### Kegagalan yang paling mahal di tahap ini
@@ -40,7 +40,15 @@ yang lebih memelas, menerima permintaan kecil tidak membolehkan bahasa yang mere
 mencarinya di naskah, dan tidak menemukannya. Klaim hanya ditulis untuk perubahan yang sudah ada.
 
 Aturan pendampingnya sama pentingnya: editor harus bisa **menemukan** perubahan itu. Sebutkan
-halaman, baris, atau nama section — bukan "sudah diperbaiki".
+halaman, baris, atau nama section, bukan "sudah diperbaiki".
+
+**Yang berubah di 1.4.0.** Revisi hanya mengerjakan yang diminta. Setiap tindakan terlacak ke kutipan
+verbatim reviewer; bila reviewer menawarkan pilihan, yang lebih ringan yang diambil; teks baseline yang
+tidak dikomentari tidak diverifikasi ulang atau dipoles; dan kerangka submisi sebelumnya ditiru persis.
+Tiap putaran tinggal di foldernya sendiri (`Review_R2/`), putaran lama hanya dibaca. Tenggat dan
+kapasitas tim adalah urusan penulis, jadi skill tidak lagi mengusulkan perpanjangan. Dua fase baru
+tercakup: setelah diterima (hanya yang diminta surat penerimaan) dan proof (koreksi substantif saja,
+setiap composition query dijawab).
 
 ## Kapan dipakai
 
@@ -64,4 +72,4 @@ lebih memelas, dan menerima permintaan kecil tidak membolehkan bahasa yang merem
 ## Bila reviewer menuntut RQ berubah
 
 Itu pekerjaan **struktur**, bukan revisi teks. Kembali ke `nulis` mode audit sebelum surat
-tanggapan ditulis — menjawab komentar struktural dengan tambalan paragraf akan terlihat.
+tanggapan ditulis; menjawab komentar struktural dengan tambalan paragraf akan terlihat.

@@ -12,7 +12,7 @@ peta bukti adalah bagian dari metode, bukan ilustrasi.
 | Cakupan bukti (scoping) | Peta bukti gelembung (populasi × intervensi) | Ukuran = jumlah studi, warna = kualitas |
 | Sebaran karakteristik studi | Panel ringkas: tahun, negara, desain, n | Bukan tabel karakteristik panjang |
 | Risiko bias per studi | Traffic-light plot (RoB 2 / ROBINS-I) | Plus bar ringkasan per domain |
-| Efek gabungan | Forest plot (lihat `klinis-epidemiologi.md`) | — |
+| Efek gabungan | Forest plot (lihat `klinis-epidemiologi.md`) | - |
 | Bias publikasi | Funnel plot + uji Egger | Hanya bila k ≥ 10 |
 | Ketahanan hasil | Leave-one-out / analisis sensitivitas | Menjawab kekhawatiran reviewer |
 | Perkembangan bidang per tahun | Deret publikasi + penanda peristiwa | Tandai tahun potong pencarian |
@@ -30,7 +30,7 @@ eksklusi teks lengkap beserta jumlahnya, bukan hanya total.
 Tanpa itu, review tidak dapat diperbarui oleh orang lain.
 
 **Peta bukti: sel kosong ditandai eksplisit.** Justru kekosongan itulah
-kontribusi scoping review — beri arsir atau simbol "belum ada studi", jangan
+kontribusi scoping review; beri arsir atau simbol "belum ada studi", jangan
 biarkan kosong tanpa keterangan sehingga terbaca sebagai "tidak diperiksa".
 
 **Funnel plot hanya bila k ≥ 10.** Di bawah itu, uji asimetri tidak berdaya dan
@@ -55,7 +55,7 @@ menilai sendiri.
 - Peta jaringan VOSviewer diekspor sebagai tangkapan layar beresolusi rendah
   dengan label yang tidak terbaca setelah diperkecil ke lebar kolom. Ekspor
   vektor, atau gambar ulang dengan hanya simpul yang dibahas.
-- Word cloud kata kunci — sama dilarangnya seperti di riset kualitatif.
+- Word cloud kata kunci, sama dilarangnya seperti di riset kualitatif.
 - Bar jumlah publikasi per negara berdasarkan afiliasi penulis pertama saja,
   tanpa disebut aturan penghitungannya (full counting vs fractional).
 - Peta bukti yang ukuran gelembungnya sebanding jumlah studi tapi legendanya

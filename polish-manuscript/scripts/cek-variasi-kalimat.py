@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ukur variasi panjang kalimat (burstiness) — penopang dimensi 6.
+Ukur variasi panjang kalimat (burstiness), penopang dimensi 6.
 
 Diadaptasi dari check_sentence_variety.py milik medsci-skills (MIT, Aperivue).
 Lihat NOTICE.md di akar repo. Perubahan: keluaran bahasa Indonesia, dukungan .tex,
@@ -9,7 +9,7 @@ singkatan Indonesia ditambahkan, dan catatan provenance ambang di bawah.
 MENGAPA INI ADA
 `ai-stylometry-flags.md` §4 menyebut "keseragaman ritme" sebagai penanda AI, dan §1
 menjelaskan burstiness rendah sebagai sinyal yang dipakai detektor. Tapi instruksinya
-selama ini "baca keras, dengarkan ritmenya" — tidak ada yang mengukur. Padahal sapuan
+selama ini "baca keras, dengarkan ritmenya", tidak ada yang mengukur. Padahal sapuan
 anti-AI justru cenderung MERATAKAN ritme, bukan memulihkannya: model memendekkan
 kalimat panjang dan memanjangkan yang pendek sampai semuanya berkumpul di tengah,
 dan keseragaman itu sendiri adalah penanda.
@@ -18,7 +18,7 @@ AMBANG DAN ASALNYA (baca sebelum mengubah angkanya)
   --short-max 12 / --long-min 25  Bukan dari korpus mana pun. Ini spesifikasi skill itu
       sendiri: teks yang mensyaratkan campuran kalimat pendek dan panjang lalu tidak
       memuat salah satunya telah melanggar aturannya sendiri. Gerbang ini karena itu
-      hanya menyala pada kasus yang tak ambigu — SATU BAND KOSONG — dan untuk selain
+      hanya menyala pada kasus yang tak ambigu; SATU BAND KOSONG: dan untuk selain
       itu hanya melaporkan sebarannya alih-alih mengarang batas.
   --long-max 70   Diwarisi dari versi asal: 2 x 35, dua kali batas atas rentang
       "kalimat panjang" 25-35. Penulis asalnya menguji pada 6 naskah miliknya dan
@@ -29,13 +29,13 @@ AMBANG DAN ASALNYA (baca sebelum mengubah angkanya)
       masuk akal, bukan temuan empiris tentang tulisan Anda.
 
 Vonis:
-  KALIMAT_SERAGAM   (Minor) tidak ada kalimat pendek ATAU tidak ada yang panjang —
+  KALIMAT_SERAGAM   (Minor) tidak ada kalimat pendek ATAU tidak ada yang panjang;
                             semuanya berkumpul di band tengah.
   KALIMAT_KEPANJANGAN (Minor) ada kalimat melebihi --long-max; pembaca kehilangan
                             subjek sebelum predikatnya tiba. Pecah.
 
 Dibatasi agar positif palsunya rendah:
-  * Heading, butir daftar, baris tabel, blok kode, dan front matter dikecualikan —
+  * Heading, butir daftar, baris tabel, blok kode, dan front matter dikecualikan;
     panjangnya tidak mengatakan apa pun tentang ritme prosa.
   * Diam bila kalimatnya di bawah --min-sentences (default 15): abstrak atau catatan
     pendek terlalu sedikit untuk membuat ritme bermakna.
@@ -136,7 +136,7 @@ def hitung_kata(kalimat: str) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Ukur variasi panjang kalimat (burstiness) — penopang dimensi 6.")
+        description="Ukur variasi panjang kalimat (burstiness), penopang dimensi 6.")
     ap.add_argument("path", help="Naskah (.tex/.md/.txt/.docx/...)")
     ap.add_argument("--out", type=Path, help="tulis JSON ke berkas ini")
     ap.add_argument("--short-max", type=int, default=12, help="kalimat pendek = <= sekian kata")
@@ -181,7 +181,7 @@ def main(argv=None) -> int:
                 "vonis": "KALIMAT_SERAGAM", "tingkat": "Minor", "band_hilang": hilang,
                 "pesan": (f"Tidak ada kalimat {hilang} ({band}) dari {len(panjang)} kalimat "
                           f"(median {stat['median_kata']}, rentang {stat['min_kata']}-{stat['max_kata']}). "
-                          "Keseragaman panjang itu sendiri penanda AI — lihat ai-stylometry-flags.md §4."),
+                          "Keseragaman panjang itu sendiri penanda AI; lihat ai-stylometry-flags.md §4."),
             })
         if kepanjangan:
             vonis.append({
@@ -190,7 +190,7 @@ def main(argv=None) -> int:
                 "pesan": (f"{len(kepanjangan)} kalimat melebihi {args.long_max} kata "
                           f"({', '.join(str(n) for n in kepanjangan)}). Band panjang adalah 25-35 kata; "
                           f"{args.long_max} dua kali batas atasnya, jadi ini bukan 'kalimat yang lebih "
-                          "panjang' dalam arti yang dimaksud — pembaca kehilangan subjek sebelum "
+                          "panjang' dalam arti yang dimaksud, pembaca kehilangan subjek sebelum "
                           "predikatnya tiba. Pecah."),
             })
     else:
@@ -208,11 +208,11 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(amplop, indent=2, ensure_ascii=False))
     else:
-        print(f"\nVARIASI KALIMAT — {path.name}")
+        print(f"\nVARIASI KALIMAT: {path.name}")
         print("=" * 62)
         print(f"  sumber: {sumber}")
         if "dilewati" in stat:
-            print(f"  DILEWATI — {stat['dilewati']}")
+            print(f"  DILEWATI: {stat['dilewati']}")
         else:
             print(f"  {stat['jumlah_kalimat']} kalimat | median {stat['median_kata']} kata | "
                   f"rentang {stat['min_kata']}-{stat['max_kata']} | simpangan {stat['simpangan_baku']}")

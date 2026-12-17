@@ -20,7 +20,7 @@ direproduksi dan angkanya dijamin sama dengan tabel.
 | `"smartpls"` | Lingkaran biru + persegi indikator kuning | Bila pembaca/penguji terbiasa dengan tampilan SmartPLS dan ingin mengenalinya seketika |
 
 Keduanya digambar ulang dari angka estimasi, jadi resolusi, ukuran font, dan
-reproduktibilitasnya sama-sama benar — `"smartpls"` **bukan** tangkapan layar,
+reproduktibilitasnya sama-sama benar; `"smartpls"` **bukan** tangkapan layar,
 hanya meniru bahasa visualnya.
 
 Satu peringatan untuk `"smartpls"`: kuning indikator berkontras rendah terhadap
@@ -30,7 +30,7 @@ atau mengenakan biaya untuk figur berwarna, pakai `"journal"`.
 Pada gaya `"smartpls"` diameter lingkaran **diukur dari label terpanjang**
 (termasuk baris R²), lalu jarak antar kolom dan posisi tepi disesuaikan supaya
 tidak ada lingkaran yang bersentuhan atau terpotong. Nama konstruk yang panjang
-karena itu memperbesar seluruh diagram — pertimbangkan singkatan dengan
+karena itu memperbesar seluruh diagram, pertimbangkan singkatan dengan
 kepanjangan di caption.
 
 ## Reflektif vs formatif
@@ -47,7 +47,7 @@ pls_path_diagram(ax, konstruk, jalur, indicators=ind,
 Model reflektif: konstruk menyebabkan indikatornya (panah keluar dari
 konstruk), indikator saling berkorelasi dan dapat dipertukarkan. Model
 formatif: indikator membentuk konstruk (panah masuk ke konstruk), dan
-kriteria evaluasinya berbeda — bukan loading dan AVE, melainkan bobot luar,
+kriteria evaluasinya berbeda, bukan loading dan AVE, melainkan bobot luar,
 VIF, dan signifikansi bobot. Menggambar arah yang salah berarti menyajikan
 model yang salah.
 
@@ -64,12 +64,12 @@ model yang salah.
 | Efek moderasi | Simple slope plot (garis per level moderator) | Wajib; β interaksi saja tidak cukup |
 | Efek mediasi | Diagram jalur + tabel efek langsung/tak langsung | Sebutkan jenis mediasi (VAF/Zhao) |
 | Analisis multigrup (MGA) | Dot-whisker berpasangan per kelompok | Beda antar-kelompok beserta p |
-| IPMA (importance-performance) | Scatter kepentingan × kinerja + garis rerata | Kuadran diberi label |
+| IPMA (importance-performance) | Scatter kepentingan × kinerja + garis rata-rata | Kuadran diberi label |
 | Prediksi out-of-sample | PLSpredict: Q², RMSE vs benchmark LM | Semakin diminta reviewer |
 
 ## Aturan wajib domain ini
 
-**Jalur tidak signifikan tetap digambar** — putus-putus, tipis, berlabel "n.s.".
+**Jalur tidak signifikan tetap digambar**: putus-putus, tipis, berlabel "n.s.".
 Hipotesis yang tidak didukung adalah hasil. `pls_path_diagram` menggambarnya
 demikian dan mengembalikan daftar `tidak_signifikan` supaya tidak lolos tanpa
 disadari.
@@ -83,21 +83,21 @@ kepercayaannya (percentile / BCa)? Ini bagian dari metode, dan reviewer
 PLS-SEM hampir selalu menanyakannya.
 
 **PLS-SEM tidak punya uji kecocokan model klasik.** Jangan mencantumkan CFI,
-TLI, atau RMSEA pada diagram PLS — itu milik CB-SEM. Untuk PLS laporkan SRMR
+TLI, atau RMSEA pada diagram PLS; itu milik CB-SEM. Untuk PLS laporkan SRMR
 (dengan hati-hati), R², f², Q², dan bila relevan hasil PLSpredict. Untuk
 CB-SEM barulah indeks kecocokan disertakan, lengkap dengan χ²/df.
 
 **Indikator hanya digambar bila modelnya kecil.** Model dengan 6 konstruk × 5
 indikator menghasilkan 30 kotak yang tidak terbaca pada lebar kolom. Gambarkan
-model strukturalnya saja dan pindahkan loading ke tabel pengukuran — itu yang
+model strukturalnya saja dan pindahkan loading ke tabel pengukuran; itu yang
 lazim di jurnal, dan lebih terbaca.
 
 **Ukuran sampel dan metode estimasi disebutkan** di caption: n, algoritma
 (PLS path weighting), skema pembobotan, dan penanganan data hilang.
 
 **Moderasi butuh simple slope plot.** Koefisien interaksi yang signifikan tidak
-memberi tahu pembaca *bentuk* moderasinya — apakah memperkuat, melemahkan, atau
-membalik arah. Gambarkan garis hubungan pada −1 SD, rerata, dan +1 SD moderator.
+memberi tahu pembaca *bentuk* moderasinya: apakah memperkuat, melemahkan, atau
+membalik arah. Gambarkan garis hubungan pada −1 SD, rata-rata, dan +1 SD moderator.
 
 **Arah panah adalah klaim teoretis, bukan hasil.** Model reflektif dan formatif
 digambar berbeda (panah dari konstruk ke indikator vs sebaliknya). Nyatakan
@@ -108,12 +108,12 @@ jenis pengukuran tiap konstruk; salah gambar berarti salah model.
 - Tangkapan layar SmartPLS dengan latar abu-abu dan font bawaan yang buram.
 - Diagram yang menampilkan nilai t di panah tapi caption menyebut β.
 - Panah dua arah antar konstruk pada model PLS rekursif (PLS standar tidak
-  mengestimasi model non-rekursif) — `pls_path_diagram` menolak model bersiklus.
+  mengestimasi model non-rekursif), `pls_path_diagram` menolak model bersiklus.
 - HTMT dilaporkan hanya sebagai "semua < 0,85" tanpa matriksnya.
 - Mediasi diklaim dari signifikansi jalur a dan b saja, tanpa menguji efek tak
   langsung a×b beserta CI bootstrap-nya.
 - R² tinggi ditonjolkan pada model dengan konstruk endogen berindikator tunggal.
-- Diagram yang kotaknya berbeda ukuran tanpa alasan — ukuran kotak tidak
+- Diagram yang kotaknya berbeda ukuran tanpa alasan; ukuran kotak tidak
   mengkodekan apa pun; jangan biarkan pembaca menyangka demikian.
 
 ## Resep
@@ -161,7 +161,7 @@ pls_path_diagram(ax, konstruk, jalur, indicators=indikator, r2=r2,
 
 ## Memindahkan angka dari SmartPLS
 
-Jangan mengetik ulang angka dari layar — itu sumber ketidakcocokan figur-tabel
+Jangan mengetik ulang angka dari layar; itu sumber ketidakcocokan figur-tabel
 yang paling sering lolos. Ekspor hasilnya, lalu baca berkasnya:
 
 ```python
@@ -173,7 +173,7 @@ jalur = {(r["from"], r["to"]): {"beta": r["beta"], "p": r["p"]}
 ```
 
 Nama sheet dan kolom berbeda antar versi SmartPLS, jadi **cetak dulu
-`pd.ExcelFile(path).sheet_names` dan `df.columns`** sebelum menulis pemetaan —
+`pd.ExcelFile(path).sheet_names` dan `df.columns`** sebelum menulis pemetaan;
 jangan mengasumsikan nama kolom. Setelah itu, angka di figur dan di tabel
 berasal dari berkas yang sama dan tidak mungkin berbeda (aturan 1.8).
 

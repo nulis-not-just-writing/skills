@@ -11,7 +11,7 @@ Rumah IMRaD paling murni. Acuan utama: Glasman-Deal, *Science Research Writing* 
 
 ## Yang dinarasikan per section
 - **Introduction**: corong dari fenomena luas ke pertanyaan spesifik; hipotesis/objektif di akhir; sitasi padat.
-- **Methods**: reproducible — reagen/organisme/alat dengan spesifikasi (katalog, galur, versi), prosedur, analisis statistik; pernyataan etik & persetujuan.
+- **Methods**: reproducible; reagen/organisme/alat dengan spesifikasi (katalog, galur, versi), prosedur, analisis statistik; pernyataan etik & persetujuan.
 - **Results**: temuan mengikuti urutan logis (sering = urutan figur); teks menyoroti, figur/tabel membawa data; statistik + effect size.
 - **Discussion**: interpretasi, bandingkan literatur, mekanisme kandidat, limitasi, implikasi; jaga agar tidak overclaim (korelasi ≠ kausalitas).
 

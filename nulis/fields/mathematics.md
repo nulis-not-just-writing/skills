@@ -8,7 +8,7 @@ Struktur **BUKAN** IMRaD dan **bukan** urutan logis ketat ala Bourbaki/Hilbert. 
 3. **Spiral plan** (Halmos) untuk paper ekspositori/panjang: tiap section = satu konsep dengan pola *motivate → define → examples → counterexamples*; section baru mereview section sebelumnya dari sudut pandang konsep baru.
 
 ## Menyatakan teorema (aturan konkret)
-- Teorema dinyatakan **duluan**, sebelum buktinya — jangan "hanging theorem" yang muncul setelah pengembaraan.
+- Teorema dinyatakan **duluan**, sebelum buktinya; jangan "hanging theorem" yang muncul setelah pengembaraan.
 - Panjang statement ≤10 baris, idealnya ≤5, sebisanya 1 kalimat. Capai dengan **mendefinisikan istilah pengikat** ("regular", "amenable", "admissible") sebelum teorema sehingga banyak hipotesis mengerut. Tidak pernah perlu menyatakan teorema dengan 25 hipotesis bernomor.
 - Statement **self-contained**: tidak bergantung asumsi di teks sebelumnya.
 - Bebas chit-chat ("Without loss of generality we may assume...").
@@ -22,10 +22,10 @@ Struktur **BUKAN** IMRaD dan **bukan** urutan logis ketat ala Bourbaki/Hilbert. 
 - Simbol dari dua formula berbeda dipisahkan kata: ~~"Consider Sq, q < p"~~ → "Consider Sq, where q < p".
 - Jangan awali kalimat dengan simbol: ~~"xⁿ − a has..."~~ → "The polynomial xⁿ − a has...".
 - Kalimat tepat sebelum teorema/algoritma = kalimat lengkap atau diakhiri titik dua.
-- **Blah test**: kalimat harus tetap mengalir bila semua formula (kecuali paling sederhana) diganti "blah". Jangan gaya PR — jangan sekadar mendaftar formula; ikat dengan *running commentary*.
+- **Blah test**: kalimat harus tetap mengalir bila semua formula (kecuali paling sederhana) diganti "blah". Jangan gaya PR, jangan sekadar mendaftar formula; ikat dengan *running commentary*.
 - "we" = penulis+pembaca bersama (dialog), bukan pengganti formal "I"; "I" dihindari kecuali persona penulis relevan.
 - **Rendah hati**: tanpa superlatif pujian untuk karya sendiri, eksplisit maupun implisit.
-- "The best notation is no notation" — minimalkan notasi; utamakan prosa.
+- "The best notation is no notation": minimalkan notasi; utamakan prosa.
 - Organisasikan di sekitar **contoh & counterexample konkret**, bukan generalitas maksimal ("big general theories are afterthoughts of small profound insights").
 
 ## Abstract

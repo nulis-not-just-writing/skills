@@ -1,20 +1,20 @@
-# Phrase Bank — Frasa Template per Move
+# Phrase Bank: Frasa Template per Move
 
-Sumber: model CARS (USC/Swales), Glasman-Deal, Knuth. Frasa Inggris (bahasa naskah); pakai sebagai kerangka, sesuaikan dengan substansi. Jangan tempel mentah — variasikan agar tidak terbaca generik/AI.
+Sumber: model CARS (USC/Swales), Glasman-Deal, Knuth. Frasa Inggris (bahasa naskah); pakai sebagai kerangka, sesuaikan dengan substansi. Jangan tempel mentah. Variasikan agar tidak terbaca generik/AI.
 
-## Introduction — Move 1 (Establishing a Territory)
+## Introduction: Move 1 (Establishing a Territory)
 - Claiming centrality: "X has attracted considerable attention in recent years." · "Understanding X is critical to..."
 - Topic generalization: "It is well established that..." · "Previous studies have consistently shown that..."
 - Reviewing research: "Several authors [1]–[3] have reported..." · "Building on the work of A (2020), B (2022) demonstrated..."
 
-## Introduction — Move 2 (Establishing a Niche)
+## Introduction: Move 2 (Establishing a Niche)
 - Indicating a gap: "However, little is known about..." · "Nevertheless, few studies have examined..." · "To date, no study has addressed..."
 - Counter-claiming: "This assumption, however, may not hold when..." · "Contrary to this view,..."
 - Question-raising: "It remains unclear whether..." · "An important question that has not been fully answered is..."
 - Neutral contrast (tanpa merendahkan): "Prior research has focused primarily on A, rather than on B." · "Although considerable research has been devoted to A, less attention has been paid to B."
 - Sinyal leksikal: kontras (however, although, yet, nevertheless) · kuantor negatif (few, little, no, none) · verba evaluatif (fail to, lack, overlook, neglect, ignore) · adjektiva (inadequate, incomplete, inconclusive, unclear, unconvincing)
 
-## Introduction — Move 3 (Occupying the Niche)
+## Introduction: Move 3 (Occupying the Niche)
 - Announcing: "This study aims to..." · "In this paper, we propose..." · "The present work investigates..."
 - Principal findings: "We show that..." · "Our results indicate that..."
 - Roadmap: "The remainder of this paper is organized as follows. Section 2..."

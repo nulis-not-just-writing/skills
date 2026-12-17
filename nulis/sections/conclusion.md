@@ -1,12 +1,12 @@
 # Conclusion
 
-Section yang paling sering ditulis asal-asalan (secara empiris move Conclusion paling sering dilewatkan/diringkas) — justru peluang membedakan naskah. Beberapa jurnal menggabungkannya ke Discussion; ikuti konvensi jurnal target.
+Section yang paling sering ditulis asal-asalan (secara empiris move Conclusion paling sering dilewatkan/diringkas), padahal justru peluang membedakan naskah. Beberapa jurnal menggabungkannya ke Discussion; ikuti konvensi jurnal target.
 
 ## Fungsi: jawab "so what?", bukan ringkasan ulang
-1. **Kontribusi** — satu-dua kalimat: apa yang kini diketahui yang sebelumnya tidak; hubungkan eksplisit ke gap di Introduction.
-2. **Takeaway utama** — pesan tunggal yang Anda ingin pembaca bawa pulang (bukan daftar semua temuan).
-3. **Signifikansi terukur** — untuk siapa dan dalam lingkup apa temuan berlaku; jaga kalibrasi (jangan tiba-tiba berani di kalimat terakhir).
-4. **Agenda** — langkah lanjut paling penting (opsional bila sudah di Discussion; jangan duplikat).
+1. **Kontribusi**: satu-dua kalimat: apa yang kini diketahui yang sebelumnya tidak; hubungkan eksplisit ke gap di Introduction.
+2. **Takeaway utama**: pesan tunggal yang Anda ingin pembaca bawa pulang (bukan daftar semua temuan).
+3. **Signifikansi terukur**: untuk siapa dan dalam lingkup apa temuan berlaku; jaga kalibrasi (jangan tiba-tiba berani di kalimat terakhir).
+4. **Agenda**: langkah lanjut paling penting (opsional bila sudah di Discussion; jangan duplikat).
 
 ## Aturan bentuk
 - Ringkas: 1–3 paragraf.

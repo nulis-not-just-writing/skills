@@ -1,4 +1,4 @@
-# COREQ — 32 item, wawancara & focus group
+# COREQ: 32 item, wawancara & focus group
 
 **Sumber:** Tong A, Sainsbury P, Craig J. *Consolidated criteria for reporting qualitative
 research (COREQ): a 32-item checklist for interviews and focus groups.* International
@@ -30,18 +30,18 @@ dalam riset kualitatif penelitilah instrumennya.
 
 | # | Yang harus terjawab |
 |---|---|
-| 1 | Siapa yang melakukan wawancara atau memfasilitasi FGD — sebut orangnya, bukan "tim peneliti" |
+| 1 | Siapa yang melakukan wawancara atau memfasilitasi FGD; sebut orangnya, bukan "tim peneliti" |
 | 2 | Kredensial akademiknya saat studi berjalan (mis. S.Pd., M.Pd., Ph.D.) |
-| 3 | Pekerjaan/jabatannya saat itu — dosen, mahasiswa doktoral, guru, praktisi |
+| 3 | Pekerjaan/jabatannya saat itu: dosen, mahasiswa doktoral, guru, praktisi |
 | 4 | Gender peneliti |
-| 5 | Pengalaman dan pelatihannya dalam riset kualitatif — bukan pengalaman di bidang topiknya, melainkan kompetensi metodologisnya |
+| 5 | Pengalaman dan pelatihannya dalam riset kualitatif, bukan pengalaman di bidang topiknya, melainkan kompetensi metodologisnya |
 
 **Hubungan dengan partisipan (6–8)**
 
 | # | Yang harus terjawab |
 |---|---|
 | 6 | Apakah peneliti dan partisipan sudah saling mengenal **sebelum** studi dimulai |
-| 7 | Apa yang partisipan ketahui tentang peneliti dan tujuan risetnya — apa yang Anda katakan saat meminta persetujuan |
+| 7 | Apa yang partisipan ketahui tentang peneliti dan tujuan risetnya, yaitu apa yang Anda katakan saat meminta persetujuan |
 | 8 | Ciri peneliti yang berpotensi memengaruhi data: asumsi yang dibawa, alasan tertarik pada topik ini, kepentingan yang melekat |
 
 > **Peringatan konteks Indonesia.** Item 6 dan 8 menjadi kritis bila peneliti adalah dosen
@@ -57,7 +57,7 @@ dalam riset kualitatif penelitilah instrumennya.
 
 | # | Yang harus terjawab |
 |---|---|
-| 9 | Orientasi metodologis yang menuntun studi — grounded theory, fenomenologi, analisis tematik, analisis isi — dan teori yang menaunginya |
+| 9 | Orientasi metodologis yang menuntun studi (grounded theory, fenomenologi, analisis tematik, analisis isi) dan teori yang menaunginya |
 
 **Pemilihan partisipan (10–13)**
 
@@ -66,13 +66,13 @@ dalam riset kualitatif penelitilah instrumennya.
 | 10 | Cara memilih partisipan: purposif, snowball, kuota, atau berurutan |
 | 11 | Cara menghubungi mereka: tatap muka, telepon, surel, lewat perantara |
 | 12 | Berapa orang yang akhirnya ikut |
-| 13 | Berapa yang menolak atau mundur, **dan alasannya** — bagian kedua ini yang paling sering hilang |
+| 13 | Berapa yang menolak atau mundur, **dan alasannya**; bagian kedua ini yang paling sering hilang |
 
 **Latar (14–16)**
 
 | # | Yang harus terjawab |
 |---|---|
-| 14 | Di mana data dikumpulkan — rumah, kantor, sekolah, daring |
+| 14 | Di mana data dikumpulkan: rumah, kantor, sekolah, daring |
 | 15 | Adakah orang lain hadir selain peneliti dan partisipan |
 | 16 | Deskripsi sampel: data demografis yang relevan dengan pertanyaan riset (usia, masa kerja, jenjang, latar) |
 
@@ -83,9 +83,9 @@ dalam riset kualitatif penelitilah instrumennya.
 | 17 | Panduan wawancara: pertanyaan, probe, dan apakah sudah diuji coba lebih dulu |
 | 18 | Adakah wawancara ulang pada partisipan yang sama, dan berapa kali |
 | 19 | Apakah direkam audio/video |
-| 20 | Apakah dibuat catatan lapangan — saat wawancara atau sesudahnya |
+| 20 | Apakah dibuat catatan lapangan, saat wawancara atau sesudahnya |
 | 21 | Durasi tiap wawancara atau sesi FGD |
-| 22 | Apakah saturasi data tercapai, **dan bagaimana Anda tahu** — klaim saturasi tanpa penjelasan cara menentukannya adalah red flag di `research-types/qualitative.md` |
+| 22 | Apakah saturasi data tercapai, **dan bagaimana Anda tahu**; klaim saturasi tanpa penjelasan cara menentukannya adalah red flag di `research-types/qualitative.md` |
 | 23 | Apakah transkrip dikembalikan ke partisipan untuk dikoreksi |
 
 ---
@@ -99,7 +99,7 @@ dalam riset kualitatif penelitilah instrumennya.
 | 24 | Berapa orang yang melakukan coding |
 | 25 | Deskripsi pohon kode (coding tree) |
 | 26 | Bagaimana tema diturunkan: sudah ditentukan di muka (deduktif) atau muncul dari data (induktif) |
-| 27 | Perangkat lunak yang dipakai — NVivo, ATLAS.ti, MAXQDA, atau manual |
+| 27 | Perangkat lunak yang dipakai: NVivo, ATLAS.ti, MAXQDA, atau manual |
 | 28 | Apakah partisipan memberi umpan balik atas temuan (member checking) |
 
 **Pelaporan (29–32)**
@@ -109,7 +109,7 @@ dalam riset kualitatif penelitilah instrumennya.
 | 29 | Kutipan partisipan disajikan untuk menopang tiap tema, **dengan pengenal** (P1, G3, dst.) |
 | 30 | Data yang disajikan konsisten dengan temuan yang diklaim |
 | 31 | Tema-tema utama tersaji jelas dalam temuan |
-| 32 | Keragaman kasus dan tema minor ikut dibahas — bukan hanya yang mendukung |
+| 32 | Keragaman kasus dan tema minor ikut dibahas, bukan hanya yang mendukung |
 
 Item 32 bertemu langsung dengan red flag "kutipan hanya yang mendukung" di
 `research-types/qualitative.md`: **kasus negatif dan variasi wajib muncul.**

@@ -11,7 +11,7 @@ Baca file ini bila figurnya lebih dari satu panel. Untuk figur panel tunggal,
 ## 1. Klaim dulu, panel kemudian
 
 Tulis **satu kalimat** yang harus dibuat benar oleh figur ini bagi pembaca yang
-tidak membaca apa pun selain figur itu. Bukan judul, bukan topik — kalimat yang
+tidak membaca apa pun selain figur itu. Bukan judul, bukan topik, tetapi kalimat yang
 bisa salah.
 
 - Buruk: "Hasil eksperimen dekoding" (topik, tidak bisa salah)
@@ -20,7 +20,7 @@ bisa salah.
   dan keunggulannya bertahan lintas subjek."
 
 Kalimat itu menentukan panel mana yang ada. Panel yang tidak menyatakan,
-mendukung, atau membatasi kalimat itu **pindah ke suplemen** — bukan diperkecil.
+mendukung, atau membatasi kalimat itu **pindah ke suplemen**, bukan diperkecil.
 
 ## 2. Kerangka panel
 
@@ -64,7 +64,7 @@ fig, ax = panel_grid(specs, width="double", row_heights_mm=[32, 60, 56])
 
 Panel dengan proyeksi khusus: `{"letter": "b", ..., "projection": "3d"}`.
 
-## 3. Verifikasi berlapis — geometris, tata letak, perseptual
+## 3. Verifikasi berlapis: geometris, tata letak, perseptual
 
 Tiga pemeriksaan berbeda menangkap tiga jenis cacat berbeda. Jalankan
 ketiganya, dalam urutan ini:
@@ -73,13 +73,13 @@ ketiganya, dalam urutan ini:
 check_layout(fig, "fig2")      # 1. tata letak: axes menciut? (galat, bukan warning)
 check_overlaps(fig, "fig2")    # 2. geometris: teks bertumpang, menabrak spine
 paths = save_figure(fig, "fig2_hasil_utama")
-for huruf, box in panel_crops(fig).items():
-    host.view_image(paths[-1], crop=box)      # 3. perseptual: LIHAT tiap panel
+for crop in save_panel_crops(fig, paths[-1]):
+    print(crop)                               # 3. perseptual: buka tiap PNG (tool Read) dan LIHAT
 ```
 
 **Mengapa `check_layout` terpisah.** Bila tinggi baris tidak cukup untuk label
 dan judul panelnya, matplotlib menciutkan axes ke nol dan hanya memberi
-`UserWarning` — mudah terlewat, padahal figurnya rusak. `check_layout` mengubah
+`UserWarning`, mudah terlewat, padahal figurnya rusak. `check_layout` mengubah
 itu jadi galat yang menyebut baris tersempit. Panggil **setelah** semua panel
 digambar: sebelum diisi, panel kosong selalu "muat".
 
@@ -118,7 +118,7 @@ tanpa label.
 
 **4.6 Isi kotaknya (aturan 3.5).** Selubung data tiap panel menempati ≥75%
 persegi panjangnya. Bila aspek alami panel menyisakan pita kosong, **ubah
-gridnya** (rowspan, panel komplementer bertumpuk) — jangan memberi padding.
+gridnya** (rowspan, panel komplementer bertumpuk); jangan memberi padding.
 Panel skema adalah pengecualian yang sah, tapi tetap harus terisi teks/glif,
 bukan kosong.
 
@@ -129,7 +129,7 @@ bermusuhan**: cari cacat, bukan konfirmasi. Yang paling sering ditemukan:
 
 - Judul panel yang mengklaim lebih dari yang ditunjukkan datanya (aturan 1.4).
   Uji setiap judul terhadap **setiap** kategori di sumbunya, dengan assertion
-  bila memungkinkan — bukan dengan membaca sekilas.
+  bila memungkinkan, bukan dengan membaca sekilas.
 - Label yang redundan bagi pembaca yang punya konteks bidang → hapus.
 - Panel yang tidak menopang kalimat klaim → pindah ke suplemen.
 
@@ -146,7 +146,7 @@ berlebih, bukan ketelitian.
 ## 6. Bila figur ini bagian dari satu naskah
 
 Urutan figur punya busurnya sendiri (aturan 7.5): Figur 1 mewujudkan pitch satu
-kalimat naskah sebagai data — cakupan, bukan arsitektur perangkat lunak.
+kalimat naskah sebagai data (cakupan), bukan arsitektur perangkat lunak.
 Berikutnya: mekanisme → bukti → robustness → aplikasi. Satu panel dinilai
 terhadap pitch naskah, bukan hanya terhadap klaim figurnya sendiri; isi boleh
 berpindah antar figur bila di situ tempat ceritanya.

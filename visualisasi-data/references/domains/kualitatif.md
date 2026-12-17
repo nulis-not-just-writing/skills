@@ -1,4 +1,4 @@
-# Kualitatif — wawancara, etnografi, studi kasus, analisis tematik
+# Kualitatif: wawancara, etnografi, studi kasus, analisis tematik
 
 Riset kualitatif sering tidak divisualisasikan sama sekali, atau justru
 divisualisasikan dengan cara yang mengkhianati epistemologinya: word cloud dan
@@ -32,13 +32,13 @@ konteks dan negasi, dan tata letaknya acak sehingga posisi tidak bermakna. Tidak
 ada pertanyaan penelitian kualitatif yang dijawabnya.
 
 **Matriks tema × partisipan harus jujur soal ketidakhadiran.** Sel kosong
-berarti tema itu tidak muncul pada partisipan tersebut — bukan berarti tidak
+berarti tema itu tidak muncul pada partisipan tersebut, bukan berarti tidak
 ditanyakan. Bedakan keduanya dengan simbol berbeda.
 
 **Kutipan diberi atribusi kode partisipan yang konsisten** (P03, bukan "seorang
 guru"), dan konteks minimal (peran, lama pengalaman) yang tidak
 mengidentifikasi. Semua nama, institusi, dan lokasi yang bisa
-mengidentifikasi dihapus dari figur — termasuk dari tangkapan layar perangkat
+mengidentifikasi dihapus dari figur, termasuk dari tangkapan layar perangkat
 lunak analisis.
 
 **Diagram model menyebut sumber setiap kotak.** Kotak yang berasal dari data
@@ -49,7 +49,7 @@ memberi kesan generalisasi yang tidak diklaim desainnya. Tulis "7 dari 12".
 
 ## Jebakan yang sering lolos
 
-- Tangkapan layar NVivo/Atlas.ti mentah sebagai figur — tidak terbaca setelah
+- Tangkapan layar NVivo/Atlas.ti mentah sebagai figur, tidak terbaca setelah
   diperkecil dan sering membocorkan nama file berisi identitas.
 - Network kode otomatis dengan 80 simpul yang tidak bisa dibaca dan tidak
   dijelaskan aturan penariknya.
@@ -88,5 +88,5 @@ save_figure(fig, "fig1_matriks_tema")
 ```
 
 Kurva saturasi: sumbu-x urutan wawancara, sumbu-y jumlah kode baru kumulatif dan
-kode baru per wawancara — dataran yang mendatar adalah bukti saturasi yang bisa
+kode baru per wawancara; dataran yang mendatar adalah bukti saturasi yang bisa
 dilihat reviewer, bukan sekadar diklaim.

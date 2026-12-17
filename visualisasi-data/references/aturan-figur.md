@@ -1,8 +1,8 @@
 # Aturan Kebenaran Figur
 
 Baca sebelum render final, apa pun domainnya. Bagian 1–3 dan 8–9 adalah
-**kebenaran** — berlaku mutlak, tidak ada isi estetikanya. Bagian 4–7 adalah
-**panduan** — default yang menghasilkan figur bersih, boleh ditimpa oleh
+**kebenaran**: berlaku mutlak, tidak ada isi estetikanya. Bagian 4–7 adalah
+**panduan**: default yang menghasilkan figur bersih, boleh ditimpa oleh
 keputusan sadar, kecuali butir yang menyatakan fakta perseptual (4.4, 4.5, 6.9).
 
 ---
@@ -37,35 +37,35 @@ atau topologi yang digambar sebagai **konteks** memakai sumber standar, bukan
 hasil inferensi dari data yang sedang digambar. Inferensi hanya sah bila
 strukturnya memang *hasil* penelitian.
 
-**1.7 Satu klaim satu angka.** Akurasi, runtime, prevalensi — satu nilai kanonik
+**1.7 Satu klaim satu angka.** Akurasi, runtime, prevalensi: satu nilai kanonik
 yang sama di setiap panel, caption, tabel, dan abstrak. Tentukan definisinya
 lalu pakai angka itu di mana-mana.
 
 **1.8 Figur dan tabel membaca sumber yang sama.** Ambil angka dari berkas
 agregat yang sama dengan yang dibaca tabel naskah. Kesalahan paling umum yang
 lolos ke proofread: figur masih menampilkan hasil satu kali jalan sementara
-tabel sudah pindah ke rerata multi-seed.
+tabel sudah pindah ke rata-rata multi-seed.
 
 ---
 
-## 2. Ketidakpastian — lapis yang paling sering hilang
+## 2. Ketidakpastian: lapis yang paling sering hilang
 
-**2.1 Bar rerata polos dilarang** bila kuantitasnya punya ulangan. Pilih sesuai
-n: n < 25 → titik individual dengan tanda median/rerata; n besar → box atau
-violin; bila rerata memang pesan utamanya → bar + selang kepercayaan. Error bar
+**2.1 Bar rata-rata polos dilarang** bila kuantitasnya punya ulangan. Pilih sesuai
+n: n < 25 → titik individual dengan tanda median/rata-rata; n besar → box atau
+violin; bila rata-rata memang pesan utamanya → bar + selang kepercayaan. Error bar
 dan overlay titik mentah adalah alternatif, bukan pasangan.
 
 **2.2 Sebutkan konvensinya.** "Mean ± SD", "mean ± SEM", "median (IQR)", "CI
-95%" — tulis yang mana, di caption. SD, SEM, dan CI 95% berbeda faktor besar;
+95%"; tulis yang mana, di caption. SD, SEM, dan CI 95% berbeda faktor besar;
 pembaca tidak boleh menebak.
 
 **2.3 Multi-seed / multi-fold digambar, bukan diklaim.** Bila kuantitas dihitung
-ulang lintas seed, gambar tiap seed sebagai garis tipis di belakang rerata
+ulang lintas seed, gambar tiap seed sebagai garis tipis di belakang rata-rata
 (`spread_lines` lalu `mean_line`). Jangan menyatakan "stabil lintas seed" dalam
 prosa untuk hal yang bisa ditunjukkan figur.
 
 **2.4 Hasil tak signifikan tetap dilaporkan.** `sig_stars(p)` mengembalikan
-`"n.s."` — itu hasil. Bila satu panel membandingkan lengan yang tidak lolos
+`"n.s."`; itu hasil. Bila satu panel membandingkan lengan yang tidak lolos
 koreksi (FDR/Bonferroni), **judul panel harus mengatakannya**.
 
 **2.5 Sebutkan koreksi perbandingan ganda.** Bila ada banyak uji (per elektroda,
@@ -81,23 +81,23 @@ di semua sisi. `ax.margins(0.04)` setelah plotting.
 
 **3.2 Rentang terbuang.** Bila data menempati <40% rentang sumbu, potong sumbu
 atau mulai dari lantai data dengan tick non-nol yang jelas. **Jangan pernah**
-menggambar garis referensi atau anotasi di dalam celah potongan — celah itu
+menggambar garis referensi atau anotasi di dalam celah potongan, celah itu
 tidak punya koordinat.
 
 **3.3 Sumbu log.** Tick terbaca manusia (`10²`, `1k`), bukan eksponen mentah.
-**Jangan pernah** bar terisi pada sumbu nilai berskala log — panjang bar
+**Jangan pernah** bar terisi pada sumbu nilai berskala log; panjang bar
 mengkodekan rasio terhadap lantai sembarang. Pakai titik + tanda median.
 
 **3.4 Sumbu bersama.** Sederet small multiples menampilkan label tick sekali
 (panel paling kiri/bawah); panel dalam tetap punya tick tanpa label.
 
 **3.5 Isi kotaknya.** Selubung data menempati ≥75% persegi panjang panelnya.
-Bila aspek alaminya menyisakan pita kosong, ubah gridnya — jangan memberi
+Bila aspek alaminya menyisakan pita kosong, ubah gridnya; jangan memberi
 padding pada panel.
 
 **3.6 Arah "lebih baik".** Bila tidak jelas dari label sumbu apakah tinggi atau
 rendah yang lebih baik, beri isyarat kecil tegak ("lebih tinggi = lebih baik")
-sekali per baris panel — bukan hanya di caption.
+sekali per baris panel, bukan hanya di caption.
 
 **3.7 Lebar fisik.** Figur dirancang pada lebar kolom jurnal target. Menambah
 skema atau label tidak boleh membuat panel data lebih sempit dari sebelumnya.
@@ -108,7 +108,7 @@ skema atau label tidak boleh membuat panel data lebih sempit dari sebelumnya.
 
 **4.1 Pengikatan.** Sekali sebuah warna terikat pada satu entitas (metode,
 kondisi, kelompok), warna persis itu dipakai untuk setiap tanda yang mewakili
-entitas tersebut di seluruh figur dan seluruh naskah — garis, isian, marker,
+entitas tersebut di seluruh figur dan seluruh naskah, garis, isian, marker,
 teks, baris heatmap. Warna **adalah** rujukan silang; pembaca tidak boleh perlu
 membuka legenda dua kali.
 
@@ -122,13 +122,13 @@ keluarga hue, tingkat dalam mengambil sampel di dalamnya (`ramp(hue, n)`).
 
 **4.4 Kontinu dan divergen.** Sekuensial perseptual-uniform (`viridis`,
 `magma`) untuk besaran satu arah; ramp satu hue untuk peringkat ordinal;
-divergen (`RdBu_r`, `PuOr`) untuk kuantitas bertanda — **selalu** dipusatkan
+divergen (`RdBu_r`, `PuOr`) untuk kuantitas bertanda; **selalu** dipusatkan
 pada nol yang bermakna (0, 1.0, atau median rujukan), bukan titik tengah data.
 
 **4.5 Aman buta warna.** Jangan pernah kontras merah/hijau untuk dua hal yang
 diperlawankan. Sisakan satu hue alarm untuk penanda galat/anomali dan jangan
 pakai ulang sebagai warna deret data. Uji dengan `cvd_check()`. Jangan pakai
-`jet`/`rainbow` — gradasinya tidak perseptual-uniform dan menciptakan tepi palsu.
+`jet`/`rainbow`; gradasinya tidak perseptual-uniform dan menciptakan tepi palsu.
 
 **4.6 Dua palet, dua legenda.** Bila satu figur memakai dua sistem warna
 kategorikal, tiap legenda diletakkan berdampingan dengan panel pertama tempat
@@ -145,7 +145,7 @@ biasa, berat normal, rata kiri. Nama metrik ada di sumbu, bukan di judul.
 judul/label sumbu/identitas deret pada ukuran dasar; legenda/anotasi satu
 tingkat lebih kecil; label tick satu tingkat lagi. Huruf panel satu-satunya
 pengecualian (tebal, lebih besar). Bila label tidak muat, perbaiki tata letak
-atau perpendek teksnya — jangan mengambil ukuran antara.
+atau perpendek teksnya; jangan mengambil ukuran antara.
 `apply_style(sizes=(8,7,6))`.
 
 **5.3 Ukuran minimum pada ukuran cetak.** Setelah figur diperkecil ke lebar
@@ -168,19 +168,43 @@ bukan "baseline").
 **5.7 Huruf panel.** Tebal, kiri atas, di luar kotak sumbu. Huruf besar/kecil
 mengikuti konvensi jurnal target.
 
+**5.8 Teks dan gaya yang terbaca sebagai generatif.** Figur yang disusun dengan
+bantuan AI paling sering ketahuan dari gayanya, bukan dari datanya:
+
+- **Em-dash nol** di teks yang tergambar. Tulis `"(a) Case A: ecological awareness"`,
+  bukan versi ber-em-dash. Sapu string yang benar-benar dirender sebelum menyimpan,
+  mis. `grep -n '"[^"]*\u2014[^"]*"' scripts/build_fig*.py` (ganti `\u2014` dengan
+  karakternya); komentar dan docstring tidak dihitung. En-dash rentang angka tetap benar.
+- **Tanpa tanggal** di dalam figur.
+- **Keterangan di bawah caption.** Note, definisi simbol, n, dan pengecualian ditulis di
+  bawah caption naskah, bukan di dalam berkas figur, supaya editor bisa menyuntingnya
+  tanpa membangun ulang figur.
+- **Label kategori saling eksklusif** bila dibaca sendiri: "Aluminium only" vs "Aluminium
+  and iron, both tested", bukan "Al" vs "Al & Fe".
+- **Diagram bergaya gambar teknik jurnal.** Garis tipis hitam/abu, kotak bersudut tegas,
+  isian putih, jenis garis (utuh, putus-putus, titik) membedakan jenis aliran, warna hanya
+  untuk penanda yang bermakna. Dilarang: bayangan, kartu membulat, isian pastel, lingkaran
+  nomor berwarna, simbol emoji, label kapital monospace bernomor dengan titik tengah
+  ("03 · DATA"), pil tag kapital, dan rangkaian "A · B · C". Pakai judul sentence case
+  tanpa nomor dan keterangan berupa kalimat.
+- **Bentuk kanonik bidang.** Alur seleksi review memakai tata letak diagram alir PRISMA
+  2020: pita Identification/Screening/Included, alur vertikal, kotak eksklusi di kanan
+  dengan panah horizontal, studi dibedakan dari laporan. Diagram rancangan sendiri untuk
+  hal yang punya bentuk baku dibaca reviewer sebagai ketidaktahuan konvensi.
+
 ---
 
 ## 6. Bentuk grafik menurut bentuk data
 
 **6.1 Kategorikal × numerik.** Tampilkan sebarannya, bukan hanya ringkasannya
-(lihat 2.1). Kategori yang tidak ada di satu kelompok ditandai (`n.d.`, `—`,
-atau bayangan arsir) di slotnya — slot kosong terbaca sebagai nol. Bar bernilai
+(lihat 2.1). Kategori yang tidak ada di satu kelompok ditandai (`n.d.`, `n/a`,
+atau bayangan arsir) di slotnya, karena slot kosong terbaca sebagai nol. Bar bernilai
 nol diberi stub/titik yang terlihat di garis dasar.
 
 **6.2 Kategori dengan satu observasi.** Titik terisi dengan tangkai tipis ke nol
 semantik (lollipop), bukan bar.
 
-**6.3 Deret kontinu.** Rerata-per-x sebagai garis bermarker; run individual
+**6.3 Deret kontinu.** Rata-rata per x sebagai garis bermarker; run individual
 sebagai garis tipis transparan di belakangnya. Label tiap deret dengan teks
 langsung di ujung kanan garisnya, lebih baik daripada kotak legenda.
 
@@ -198,7 +222,7 @@ dengan garis penunjuk tipis ke teks di ruang kosong.
 **6.7 Prediksi vs observasi berpasangan.** Susun sebagai dua jalur bersebelahan
 dengan x dan warna identik; biarkan kesejajarannya yang membawa perbandingan.
 
-**6.8 Inset.** Hubungkan inset detail ke wilayah sumbernya secara terlihat —
+**6.8 Inset.** Hubungkan inset detail ke wilayah sumbernya secara terlihat,
 kotak pembatas dengan garis penghubung.
 
 **6.9 Labeli ekstremnya.** Pada scatter observasi bernama, labeli langsung
@@ -211,7 +235,7 @@ dinamainya.
 ## 7. Tata letak dan narasi
 
 **7.1 Tunjukkan apa yang diukur sebelum hasilnya.** Pembaca harus paham apa yang
-dibandingkan sebelum melihat perbandingannya — lewat judul bahasa biasa, skema
+dibandingkan sebelum melihat perbandingannya: lewat judul bahasa biasa, skema
 berlabel, atau urutan panel. Skema memakai kata dan glif yang sama dengan label
 panel data.
 
@@ -241,7 +265,7 @@ panel yang sudah benar tidak dibuat lebih ramai untuk memperbaiki apa pun.
 - Bar terisi pada sumbu nilai berskala log.
 - Colormap divergen yang pusatnya titik tengah data, bukan nol semantik.
 - Sumbu-y bar chart yang tidak mulai dari nol (memperbesar beda secara visual).
-- Bar rerata tanpa sebaran padahal ada ulangan.
+- Bar rata-rata tanpa sebaran padahal ada ulangan.
 - Pie chart untuk lebih dari tiga irisan, atau pie 3D dalam bentuk apa pun.
 - Sumbu-y ganda dengan skala berbeda pada satu panel (korelasi semu).
 - Judul sumbu yang hanya mengulang label tick.
@@ -272,6 +296,12 @@ panel per panel:
 - Adakah garis penunjuk yang menyilang?
 - Bisakah satu warna deret dikira warna deret lain?
 - Apakah legenda berada di dekat yang dijelaskannya?
+- Adakah teks bertumpang, teks keluar kotak, atau dua judul berdampingan yang terbaca
+  menyatu? Cek geometris otomatis tidak cukup untuk ini.
+- Apa yang bisa **dihapus** tanpa melemahkan klaim?
+
+Di Claude Code, `save_panel_crops(fig, png)` menulis satu PNG per panel; buka
+masing-masing dengan tool Read.
 
 **9.3 Cek cetak.**
 
@@ -281,6 +311,6 @@ python scripts/figcheck.py figures/fig2.png --kolom single
 
 Memeriksa: DPI, lebar fisik terhadap lebar kolom, dan keberadaan pasangan vektor.
 
-**9.4 Cek terakhir — di dokumen jadi.** Kompilasi naskah, lalu lihat figur di
+**9.4 Cek terakhir, di dokumen jadi.** Kompilasi naskah, lalu lihat figur di
 PDF akhir. Figur yang bagus di workspace bisa jadi buruk setelah LaTeX
 menskalanya.

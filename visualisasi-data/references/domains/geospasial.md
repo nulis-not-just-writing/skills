@@ -1,7 +1,7 @@
-# Geospasial — negara, provinsi, kabupaten, titik, raster
+# Geospasial: negara, provinsi, kabupaten, titik, raster
 
 Bila unit observasinya wilayah atau titik di permukaan bumi, substratnya
-**peta**. Bar chart 38 provinsi terurut membuang seluruh informasi keruangan —
+**peta**. Bar chart 38 provinsi terurut membuang seluruh informasi keruangan;
 padahal pola spasial (klaster, gradien barat-timur, kontras urban-rural) hampir
 selalu jadi temuan yang paling menarik.
 
@@ -28,12 +28,12 @@ proporsional (lingkaran), bukan pewarnaan wilayah.
 
 **Batas wilayah dari shapefile resmi, bukan digambar tangan.** Sumber: BPS,
 GADM, Natural Earth, atau geoBoundaries. Bila shapefile tidak tersedia di
-lingkungan, **jangan menggambar peta perkiraan** — gunakan `tile_map` yang jujur
+lingkungan, **jangan menggambar peta perkiraan**; gunakan `tile_map` yang jujur
 sebagai skema, atau minta user menyediakan filenya. `tile_map` sudah membawa tata
 letak 38 provinsi Indonesia (`ID_PROVINSI_TILES`).
 
 **Sebutkan proyeksinya**, dan jangan pakai Web Mercator untuk peta yang
-membandingkan luas — ia melebih-lebihkan lintang tinggi secara ekstrem. Untuk
+membandingkan luas, ia melebih-lebihkan lintang tinggi secara ekstrem. Untuk
 Indonesia (dekat khatulistiwa) distorsinya kecil, tapi tetap tulis proyeksinya.
 
 **Klasifikasi nilai adalah keputusan analitik, bukan default.** Quantile,
@@ -46,7 +46,7 @@ di semua peta.
 adalah keharusan etis, bukan hiasan.
 
 **Wilayah tanpa data ditandai eksplisit** (abu-abu dengan pola arsir + entri
-legenda "tidak ada data"), bukan dibiarkan putih — putih terbaca sebagai nilai
+legenda "tidak ada data"), bukan dibiarkan putih, putih terbaca sebagai nilai
 terendah.
 
 **Ketidakpastian estimasi wilayah kecil.** Kecamatan dengan 12 responden dan
@@ -57,14 +57,14 @@ presisi, dan katakan di caption.
 ## Jebakan yang sering lolos
 
 - Peta yang sebenarnya peta populasi (lihat normalisasi di atas).
-- Colormap pelangi pada choropleth — menciptakan batas kelas palsu.
-- Divergen dengan pusat pada rerata data padahal nol yang bermakna (perubahan
+- Colormap pelangi pada choropleth, menciptakan batas kelas palsu.
+- Divergen dengan pusat pada rata-rata data padahal nol yang bermakna (perubahan
   0%, rasio 1.0).
 - Inset Jakarta/pulau kecil yang tidak diberi keterangan skala berbeda.
 - Peta dunia yang membandingkan negara tanpa menyebut tahun data; negara sering
   punya tahun survei berbeda.
 - Kabupaten yang mekar/berubah nama antar periode dicocokkan berdasarkan nama
-  saja — cocokkan berdasarkan kode wilayah, dan catat pemekarannya.
+  saja; cocokkan berdasarkan kode wilayah, dan catat pemekarannya.
 
 ## Resep
 

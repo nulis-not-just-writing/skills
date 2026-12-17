@@ -187,7 +187,7 @@ def parse_reflist(body):
         return [], "kosong"
     if len(re.findall(r"\[\d+\]", body)) > 1:
         # Teks sebelum penanda pertama (catatan gaya sitasi, judul kolom) bukan
-        # entri — kalau ikut terhitung, seluruh penomoran entri bergeser satu.
+        # entri; kalau ikut terhitung, seluruh penomoran entri bergeser satu.
         parts = re.split(r"(?=\[\d+\])", body)
         if parts and not re.match(r"\s*\[\d+\]", parts[0]):
             parts = parts[1:]
@@ -204,7 +204,7 @@ def parse_reflist(body):
     # Satu blok tanpa penanda: pisahkan pada pola "tahun) " / "tahun. " antar entri.
     parts = re.split(r"(?<=\)\.)\s+(?=[A-Z])", body)
     return ([p.strip() for p in parts if p.strip()],
-            "heuristik akhir-entri (PERKIRAAN KASAR — verifikasi manual)")
+            "heuristik akhir-entri (PERKIRAAN KASAR: verifikasi manual)")
 
 
 def analyse_refs(entries, surnames, this_year):
@@ -268,7 +268,7 @@ def check_floats(md, body_text):
     akhir naskah sama-sama cocok dengan pola caption, sehingga penghitungan
     kemunculan menggelembung dan memunculkan tabel hantu.
 
-    Pola juga menerima "![Figure 1. ..." — pandoc menaruh caption gambar .docx
+    Pola juga menerima "![Figure 1. ...", pandoc menaruh caption gambar .docx
     di alt-text, bukan sebagai baris tersendiri.
     """
     fig_cap = re.compile(r"^\s*(?:!\[)?(?:\*\*)?(?:Figure|Fig\.?|Gambar)\s*(\d+)", re.I | re.M)
@@ -346,7 +346,7 @@ def check_citations(body_text, entries, entry_keys):
            "sitasi_tanpa_entri": [], "entri_tak_disitir": [],
            "penomoran_berurutan": None, "catatan": None}
     if not counts[style]:
-        out["catatan"] = ("tidak ada sitasi terdeteksi — periksa manual; sitasi mungkin "
+        out["catatan"] = ("tidak ada sitasi terdeteksi; periksa manual; sitasi mungkin "
                           "hilang saat konversi (mis. field code Mendeley/Zotero di .docx)")
         return out
 
@@ -364,7 +364,7 @@ def check_citations(body_text, entries, entry_keys):
         out["penomoran_berurutan"] = first_order == sorted(first_order)
         out["urutan_pertama_muncul"] = first_order[:20]
         if n_entries == 0:
-            out["catatan"] = "daftar pustaka tak terbaca — silang dua arah dilewati"
+            out["catatan"] = "daftar pustaka tak terbaca; silang dua arah dilewati"
     elif style == "kunci @key":
         uniq = sorted(set(keys))
         out["jumlah_sitasi"] = len(keys)
@@ -374,7 +374,7 @@ def check_citations(body_text, entries, entry_keys):
             out["sitasi_tanpa_entri"] = [k for k in uniq if k not in known]
             out["entri_tak_disitir"] = sorted(known - set(uniq))
         else:
-            out["catatan"] = "kunci sitasi ditemukan tapi tak ada file .bib — jalankan ulang dengan --bib"
+            out["catatan"] = "kunci sitasi ditemukan tapi tak ada file .bib; jalankan ulang dengan --bib"
     else:
         uniq = sorted(set(ay))
         out["jumlah_sitasi"] = len(ay)
@@ -393,7 +393,7 @@ def check_citations(body_text, entries, entry_keys):
         out["entri_tak_disitir"] = [
             snippet(entries[i][1], 0, min(70, len(entries[i][1])), pad=0)
             for i in range(n_entries) if i not in matched]
-        out["catatan"] = ("pencocokan penulis-tahun bersifat PERKIRAAN — nama dengan ejaan "
+        out["catatan"] = ("pencocokan penulis-tahun bersifat PERKIRAAN: nama dengan ejaan "
                           "berbeda atau et al. tanpa nama pertama bisa salah tanding")
     return out
 
@@ -464,7 +464,7 @@ def check_docx_traces(path):
                 return z.read(name).decode("utf-8", "replace") if name in z.namelist() else ""
             doc = part("word/document.xml")
             core = part("docProps/core.xml")
-            # Template default pandoc menyertakan comments.xml kosong — hitung isinya,
+            # Template default pandoc menyertakan comments.xml kosong, hitung isinya,
             # bukan keberadaan berkasnya.
             comments = len(re.findall(r"<w:comment[ >]", part("word/comments.xml")))
     except (zipfile.BadZipFile, KeyError, OSError) as e:
@@ -549,7 +549,7 @@ def build_report(args):
 
 
 def print_citations(c, line):
-    """Bagian 4 — silang sitasi dengan daftar pustaka."""
+    """Bagian 4: silang sitasi dengan daftar pustaka."""
     print("\n4. SITASI <-> DAFTAR PUSTAKA")
     line("gaya sitasi terdeteksi", c["gaya_terdeteksi"])
     if "jumlah_sitasi" in c:
@@ -566,7 +566,7 @@ def print_citations(c, line):
         if len(vals) > 10:
             print(f"      ... dan {len(vals) - 10} lagi")
     if not c["sitasi_tanpa_entri"] and not c["entri_tak_disitir"] and "jumlah_sitasi" in c:
-        print("  kedua arah cocok — tidak ada sitasi yatim maupun entri yatim")
+        print("  kedua arah cocok, tidak ada sitasi yatim maupun entri yatim")
     if c["penomoran_berurutan"] is False:
         line("PENOMORAN TIDAK BERURUTAN",
              " ".join(f"[{n}]" for n in c.get("urutan_pertama_muncul", [])))
@@ -576,10 +576,10 @@ def print_citations(c, line):
 
 
 def print_abstract_numbers(a, line):
-    """Bagian 7 — angka abstrak yang tak bertemu di badan naskah."""
+    """Bagian 7: angka abstrak yang tak bertemu di badan naskah."""
     print("\n7. ANGKA ABSTRAK <-> BADAN NASKAH")
     if a is None:
-        print("  dilewati — section abstrak tidak ditemukan")
+        print("  dilewati, section abstrak tidak ditemukan")
         return
     line("angka diperiksa", a["angka_diperiksa"])
     if not a["tidak_ditemukan_di_badan"]:
@@ -587,12 +587,12 @@ def print_abstract_numbers(a, line):
         return
     print(f"  {len(a['tidak_ditemukan_di_badan'])} angka tidak ditemukan di badan naskah:")
     for h in a["tidak_ditemukan_di_badan"][:12]:
-        print(f"    {h['angka']!r} — ...{h['kutipan']}...")
-    print("  CATATAN: pembulatan & satuan berbeda bisa memicu alarm palsu — verifikasi manual.")
+        print(f"    {h['angka']!r}: ...{h['kutipan']}...")
+    print("  CATATAN: pembulatan & satuan berbeda bisa memicu alarm palsu, verifikasi manual.")
 
 
 def print_residue(res, line):
-    """Bagian 8 — sisa proses penulisan."""
+    """Bagian 8: sisa proses penulisan."""
     print("\n8. SISA PROSES PENULISAN")
     hits = res["temuan"]
     if not hits:
@@ -606,7 +606,7 @@ def print_residue(res, line):
             print(f"    ... dan {len(hits) - 12} lagi")
     d = res["docx"]
     if d is None:
-        print("  (jejak .docx tidak diperiksa — berkas bukan .docx)")
+        print("  (jejak .docx tidak diperiksa, berkas bukan .docx)")
         return
     if "error" in d:
         print(f"  .docx tidak bisa dibuka: {d['error']}")
@@ -624,7 +624,7 @@ def print_report(r):
     def line(label, value):
         print(f"  {label:.<38} {value}")
 
-    print(f"\nSAPUAN MEKANIS — {Path(r['berkas']).name}")
+    print(f"\nSAPUAN MEKANIS: {Path(r['berkas']).name}")
     print("=" * 62)
 
     print("\n1. JUMLAH KATA")
@@ -669,7 +669,7 @@ def print_report(r):
     print("\n5. ANONIMITAS (double-blind)")
     a = r["anonimitas"]
     if a is None:
-        print("  dilewati — nama penulis tidak diberikan (--authors)")
+        print("  dilewati, nama penulis tidak diberikan (--authors)")
     elif not a:
         print("  tidak ada kebocoran terdeteksi di badan naskah")
     else:
@@ -680,7 +680,7 @@ def print_report(r):
         if len(a) > 15:
             print(f"    ... dan {len(a) - 15} lagi")
         print("  CATATAN: metadata file, acknowledgements, dan teks di dalam gambar")
-        print("           tidak terdeteksi script — periksa manual.")
+        print("           tidak terdeteksi script; periksa manual.")
 
     print("\n6. FIGUR & TABEL")
     f = r["figur_tabel"]
@@ -711,7 +711,7 @@ def main():
     p = argparse.ArgumentParser(
         description="Sapuan mekanis pra-submisi untuk risiko desk rejection")
     p.add_argument("path", help="Naskah (.docx/.tex/.md/...)")
-    p.add_argument("--authors", help='Nama penulis dipisah ";" — untuk sitasi-diri & anonimitas')
+    p.add_argument("--authors", help='Nama penulis dipisah ";", untuk sitasi-diri & anonimitas')
     p.add_argument("--bib", help="File .bib (lebih akurat daripada membaca daftar pustaka)")
     p.add_argument("--word-limit", type=int, help="Batas kata dari author guidelines")
     p.add_argument("--abstract-limit", type=int, help="Batas kata abstrak dari author guidelines")

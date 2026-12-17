@@ -17,7 +17,7 @@ PRISMA (review sistematis), STARD (diagnostik), TRIPOD (model prediksi).
 | Kalibrasi model prediksi | Kurva kalibrasi + histogram | Diskriminasi saja tidak cukup |
 | Kejadian per waktu (wabah) | Kurva epidemi (epicurve) | Batang per interval, bukan garis halus |
 | Karakteristik dasar dua kelompok | Love plot / SMD | Bukan tabel p-value keseimbangan |
-| Lintasan biomarker per pasien | Spaghetti + rerata model | Bukan bar rerata per kunjungan |
+| Lintasan biomarker per pasien | Spaghetti + rata-rata model | Bukan bar rata-rata per kunjungan |
 | Respons per pasien | Waterfall / swimmer plot | Standar onkologi |
 | Efek samping | Volcano/dot plot per organ | Bukan tabel panjang |
 
@@ -28,8 +28,8 @@ ditopang tiga pasien; pembaca harus bisa melihatnya. Tambahkan juga tanda
 sensor. Sebutkan uji log-rank dan HR (CI 95%) di dalam panel.
 
 **Forest plot: sumbu rasio berskala log.** Rasio (OR, RR, HR) simetris pada
-skala log — 0,5 dan 2,0 harus berjarak sama dari 1,0. Garis nol efek digambar
-(1,0 untuk rasio, 0 untuk beda rerata). Ukuran kotak sebanding bobot studi,
+skala log; 0,5 dan 2,0 harus berjarak sama dari 1,0. Garis nol efek digambar
+(1,0 untuk rasio, 0 untuk beda rata-rata). Ukuran kotak sebanding bobot studi,
 diamond untuk ringkasan, dan laporkan heterogenitas (I², τ², p).
 
 **Klaim kausal tidak boleh masuk judul figur observasional.** "Berhubungan
@@ -47,20 +47,20 @@ identitas, dan nyatakan apakah internal, internal-eksternal, atau eksternal
 validation.
 
 **Denominator selalu terlihat.** Persentase tanpa n adalah cacat. Untuk figur
-sebaran kelompok kecil, gambar titik individual — 4 dari 5 pasien tidak boleh
+sebaran kelompok kecil, gambar titik individual; 4 dari 5 pasien tidak boleh
 tampil sebagai "80%" tanpa konteks.
 
 ## Jebakan yang sering lolos
 
 - KM dengan sumbu-y dipotong 0,7–1,0 untuk membuat perbedaan terlihat besar;
   bila dilakukan, potongan harus terlihat jelas dan dinyatakan.
-- Analisis subkelompok dengan p per subkelompok tanpa uji interaksi — figur ini
+- Analisis subkelompok dengan p per subkelompok tanpa uji interaksi; figur ini
   hampir selalu memancing kritik reviewer.
 - Epicurve dengan lebar bin yang dipilih agar puncaknya terlihat rapi. Nyatakan
   lebar bin dan tanggal potong data.
 - Waterfall plot tanpa garis ambang respons (mis. −30% RECIST).
-- Bar rerata biomarker per kunjungan yang menyembunyikan drop-out; pasien yang
-  keluar studi membuat rerata naik seolah membaik.
+- Bar rata-rata biomarker per kunjungan yang menyembunyikan drop-out; pasien yang
+  keluar studi membuat rata-rata naik seolah membaik.
 
 ## Resep
 

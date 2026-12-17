@@ -1,7 +1,7 @@
 # Kimia dan Material
 
 Substrat bidang ini adalah **sumbu spektral**, **diagram fase/komposisi**, dan
-**struktur**. Konvensi sumbu di sini bukan selera — membalik arah sumbu
+**struktur**. Konvensi sumbu di sini bukan selera; membalik arah sumbu
 wavenumber atau ppm membuat spektrum tidak terbaca oleh pembaca bidang.
 
 ## Bentuk kanonik
@@ -17,7 +17,7 @@ wavenumber atau ppm membuat spektrum tidak terbaca oleh pembaca bidang.
 | Komposisi tiga komponen | Diagram ternary | Bukan tiga bar terpisah |
 | Fase vs suhu/komposisi | Diagram fase berlabel wilayah | Wilayah dinamai, bukan hanya garis |
 | Struktur molekul/kristal | Gambar struktur / sel satuan | Dari file struktur, bukan gambar tangan |
-| Distribusi ukuran partikel | Histogram + n partikel terukur | Rerata ± SD dan n wajib |
+| Distribusi ukuran partikel | Histogram + n partikel terukur | Rata-rata ± SD dan n wajib |
 | Sifat vs komposisi (paduan) | Scatter + tren + pita error | Bukan bar per komposisi |
 | Kinetika reaksi | Konsentrasi vs waktu + kurva model | Residual di panel bawah |
 | Citra mikroskop (SEM/TEM) | Panel citra + skala bar terbakar | Skala bar wajib, di dalam citra |

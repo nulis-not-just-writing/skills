@@ -21,7 +21,7 @@ Menerima .docx / .txt / .md / .pdf / .odt (apa pun yang bisa dibaca pandoc).
   - "we thank the reviewer" yang diulang di hampir tiap butir
 
 Script ini MENGHITUNG, tidak memutuskan. Atomisitas butir dan mutu jawaban tetap
-penilaian manusia — lihat SKILL.md.
+penilaian manusia; lihat SKILL.md.
 """
 
 import argparse
@@ -56,7 +56,7 @@ GROUP_RE = re.compile(
     r"^\s*(?:major|minor|general|specific|substantive)\s+"
     r"(?:comments?|points?|issues?|concerns?|revisions?)\s*[:.\-]?\s*$", re.I)
 
-# Sinyal permintaan. Dipakai untuk mendeteksi butir majemuk — satu paragraf
+# Sinyal permintaan. Dipakai untuk mendeteksi butir majemuk, satu paragraf
 # reviewer sering memuat tiga permintaan sekaligus, dan yang ketiga yang terlupa.
 REQUEST_CUES = [
     r"\bshould\b", r"\bmust\b", r"\bplease\b", r"\bneeds?\s+to\b", r"\bought\s+to\b",
@@ -131,7 +131,7 @@ def to_text(path):
 def detect_blocks(text):
     """Pecah surat menjadi [(label, judul, isi)] per reviewer/editor.
 
-    Bila tak ada pembuka blok yang dikenali, seluruh surat jadi satu blok R1 —
+    Bila tak ada pembuka blok yang dikenali, seluruh surat jadi satu blok R1;
     lebih baik salah label daripada kehilangan butir.
     """
     lines = text.splitlines()
@@ -151,7 +151,7 @@ def detect_blocks(text):
             break
 
     if not marks:
-        return [("R1", "(tanpa pembuka blok — seluruh surat dianggap satu reviewer)", text)]
+        return [("R1", "(tanpa pembuka blok, seluruh surat dianggap satu reviewer)", text)]
 
     blocks, seen_r = [], 0
     for j, (i, kind, num, title) in enumerate(marks):
@@ -171,7 +171,7 @@ def split_items(body):
     """Pecah isi blok menjadi butir kandidat.
 
     Kembalikan [(teks, metode, label_asli)]. `label_asli` adalah penomoran
-    reviewer sendiri ("Major 1", "3") — surat tanggapan harus memakai penomoran
+    reviewer sendiri ("Major 1", "3"); surat tanggapan harus memakai penomoran
     itu agar reviewer mengenali komentarnya, sementara ID internal tetap urut
     supaya tidak bentrok saat penomoran reviewer mengulang di tiap kelompok.
 
@@ -208,7 +208,7 @@ def split_items(body):
             chunk = strip_groups(list(enumerate(lines))[s:end])
             if not chunk:
                 continue
-            label = " ".join(x for x in (grp, num) if x) or "—"
+            label = " ".join(x for x in (grp, num) if x) or "-"
             items.append((chunk, "penomoran reviewer", label))
         return items
 
@@ -256,14 +256,14 @@ def cmd_pecah(args):
 
 
 def print_pecah(r):
-    print(f"\nPEMECAHAN SURAT KEPUTUSAN — {Path(r['berkas']).name}")
+    print(f"\nPEMECAHAN SURAT KEPUTUSAN: {Path(r['berkas']).name}")
     print("=" * 68)
     print("\nBLOK TERDETEKSI")
     for b in r["blok_terdeteksi"]:
         print(f"  [{b['label']:>3}] {b['judul']}")
     if len(r["blok_terdeteksi"]) == 1:
         print("  PERINGATAN: hanya satu blok. Bila surat memuat beberapa reviewer,")
-        print("              pembukanya tidak dikenali — pecah manual.")
+        print("              pembukanya tidak dikenali, pecah manual.")
 
     items = r["butir"]
     compound = [i for i in items if i["majemuk"]]
@@ -278,7 +278,7 @@ def print_pecah(r):
             print("     -> PERIKSA: tampaknya memuat lebih dari satu permintaan. "
                   "Pecah jadi a/b/c.")
         if it["tanpa_sinyal"]:
-            print("     -> tak ada kata perintah. Bisa jadi pujian — tapi bisa juga "
+            print("     -> tak ada kata perintah. Bisa jadi pujian, tapi bisa juga "
                   "keluhan yang dinyatakan sebagai pernyataan ('X is not reported'). "
                   "Baca sendiri.")
 
@@ -292,7 +292,7 @@ def print_pecah(r):
     print("\nJenis: mekanis · klarifikasi · analisis tambahan · data baru · "
           "beda pendapat · salah baca · di luar cakupan")
     print("Keputusan: LAKUKAN · SEBAGIAN · TOLAK")
-    print("\nButir di atas kandidat, bukan putusan. Baca surat aslinya sendiri —")
+    print("\nButir di atas kandidat, bukan putusan. Baca surat aslinya sendiri;")
     print("reviewer sering menyelipkan permintaan di tengah paragraf pujian.")
 
 
@@ -359,7 +359,7 @@ def print_cek(r):
               + ", ".join(r["TIDAK_DIJAWAB"]))
         print("     Ini penyebab ronde revisi kedua yang paling sering. "
               "Tidak ada butir yang boleh dilewat,")
-        print("     termasuk yang Anda tolak — penolakan tetap harus ditulis.")
+        print("     termasuk yang Anda tolak, penolakan tetap harus ditulis.")
     else:
         print("\n  semua butir docket punya jawaban")
 
@@ -371,13 +371,13 @@ def print_cek(r):
         print(f"\n  {len(r['jawaban_terlalu_pendek'])} jawaban sangat pendek "
               "(mungkin baru judul, belum isi):")
         for h in r["jawaban_terlalu_pendek"]:
-            print(f"    {h['id']} ({h['kata']} kata) — {h['kutipan']}")
+            print(f"    {h['id']} ({h['kata']} kata): {h['kutipan']}")
 
     if r["jawaban_tanpa_lokasi"]:
         print(f"\n  {len(r['jawaban_tanpa_lokasi'])} jawaban tanpa penunjuk lokasi "
               "perubahan (Section/hal./baris/Tabel):")
         for h in r["jawaban_tanpa_lokasi"][:12]:
-            print(f"    {h['id']} — {h['kutipan']}")
+            print(f"    {h['id']}: {h['kutipan']}")
         print("    Editor memverifikasi dengan membuka lokasi yang Anda sebut. "
               "Tanpa itu ia harus mencari sendiri.")
 
@@ -390,12 +390,12 @@ def print_cek(r):
 
     t = r["ucapan_terima_kasih"]
     if t > 3:
-        print(f"\n  ucapan terima kasih: {t} kali — cukup sekali di pembuka.")
+        print(f"\n  ucapan terima kasih: {t} kali, cukup sekali di pembuka.")
         print("    Pujian yang diulang tiap butir memanjangkan surat dan terbaca hampa.")
 
     print("\n" + "-" * 68)
     print("Script memeriksa kelengkapan, bukan mutu jawaban. Butir yang 'dijawab'")
-    print("belum tentu terjawab — baca sendiri butir yang Anda tolak.")
+    print("belum tentu terjawab; baca sendiri butir yang Anda tolak.")
 
 
 def main():

@@ -1,6 +1,6 @@
 # Literature Review / Related Work
 
-Bentuk dan posisinya **bergantung bidang** — tentukan dulu sebelum menulis:
+Bentuk dan posisinya **bergantung bidang**. Tentukan dulu sebelum menulis:
 
 | Bidang | Bentuk |
 |---|---|
@@ -13,7 +13,7 @@ Bentuk dan posisinya **bergantung bidang** — tentukan dulu sebelum menulis:
 ## Prinsip narasi
 1. **Organisasi tematik/konseptual**, bukan kronologis atau per-penulis. Tiap subtema = satu benang argumen.
 2. **Sintesis, bukan anotasi**: kelompokkan studi ("Several studies [A; B; C] converge on..."), pertentangkan bila ada ("In contrast, D found..."), lalu **nilai** ("However, these studies share a reliance on...").
-3. Setiap paragraf berakhir dengan **posisi penulis** terhadap kelompok literatur itu — kalimat evaluatif, bukan sekadar rangkuman.
+3. Setiap paragraf berakhir dengan **posisi penulis** terhadap kelompok literatur itu, berupa kalimat evaluatif, bukan sekadar rangkuman.
 4. Alur menyempit (corong): peta besar → subtema relevan → tepat ke gap yang dijawab paper. Paragraf terakhir harus bersambungan mulus dengan Move 2/RQ.
 5. Untuk Related Work ala CS: satu paragraf per keluarga pendekatan, tutup tiap paragraf dengan "berbeda dari itu, pendekatan kami..." (differentiation, bukan review).
 

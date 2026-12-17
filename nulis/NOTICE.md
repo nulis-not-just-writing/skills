@@ -1,10 +1,10 @@
-# NOTICE — karya pihak ketiga di dalam skill `nulis`
+# NOTICE: karya pihak ketiga di dalam skill `nulis`
 
 Skill ini **tidak memuat teks pihak ketiga yang disalin**. Yang ada adalah konsep yang diserap dan
 ringkasan yang ditulis dengan kata sendiri. Pemberitahuan di bawah tetap disertakan agar sumbernya
 dapat ditelusuri.
 
-## Konsep diserap — MIT
+## Konsep diserap: MIT
 
 `research-types/thematic-analysis.md` menyusun ulang kerangka enam fase analisis tematik dengan
 kata sendiri. Strukturnya diserap dari `keemanxp/thematic-analysis-skill`
@@ -16,9 +16,9 @@ Sumber metodenya sendiri, yang wajib disitir bila Anda memakai metode ini:
 
 Berkas itu **hanya untuk data primer**. Untuk sintesis temuan studi terbit dalam tinjauan
 sistematis, metodenya *thematic synthesis* (Thomas & Harden 2008, DOI
-[10.1186/1471-2288-8-45](https://doi.org/10.1186/1471-2288-8-45)) — bukan Braun & Clarke.
+[10.1186/1471-2288-8-45](https://doi.org/10.1186/1471-2288-8-45)), bukan Braun & Clarke.
 
-## Ringkasan kata sendiri — bukan salinan instrumen
+## Ringkasan kata sendiri: bukan salinan instrumen
 
 Berkas di `reporting-guidelines/` adalah **ringkasan maksud tiap butir dengan kata sendiri**,
 disusun karena status lisensi instrumen aslinya belum terselesaikan:

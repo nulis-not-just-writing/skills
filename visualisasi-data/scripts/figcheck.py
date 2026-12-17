@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""figcheck.py — QA mekanis figur sebelum disisipkan ke naskah.
+"""figcheck.py: QA mekanis figur sebelum disisipkan ke naskah.
 
     python figcheck.py figures/fig2.png --kolom single
     python figcheck.py figures/*.png --kolom double --json
 
-Yang diperiksa (yang bisa dihitung; sisanya butuh mata — lihat aturan 9.2):
+Yang diperiksa (yang bisa dihitung; sisanya butuh mata; lihat aturan 9.2):
   1. DPI tertanam dan resolusi piksel efektif pada lebar kolom target
   2. Lebar fisik terhadap lebar kolom jurnal
   3. Keberadaan pasangan vektor (.pdf/.eps/.svg) untuk setiap raster
@@ -34,7 +34,7 @@ def _cek_raster(path, lebar_mm, dpi_min):
     try:
         from PIL import Image
     except ImportError:
-        return ["Pillow tidak terpasang — pemeriksaan raster dilewati"], info
+        return ["Pillow tidak terpasang, pemeriksaan raster dilewati"], info
     with Image.open(path) as im:
         w, h = im.size
         dpi = im.info.get("dpi", (None, None))[0]
@@ -48,7 +48,7 @@ def _cek_raster(path, lebar_mm, dpi_min):
     if dpi and abs(dpi - dpi_efektif) / max(dpi, 1) > 0.12:
         arah = "lebih kecil" if dpi_efektif < dpi else "lebih besar"
         temuan.append(f"figur digambar untuk lebar lain: dpi tertanam {dpi:.0f} vs "
-                      f"{dpi_efektif:.0f} dpi pada {lebar_mm:.0f} mm — penerbit akan "
+                      f"{dpi_efektif:.0f} dpi pada {lebar_mm:.0f} mm, penerbit akan "
                       f"menskalanya {arah}, dan ukuran font ikut berubah")
     ar = h / w
     info["rasio_tinggi_lebar"] = round(ar, 3)
@@ -76,7 +76,7 @@ def _cek_margin(path, ambang=0.06):
     nama = ["kiri", "kanan", "atas", "bawah"]
     besar = [f"{n} {v*100:.0f}%" for n, v in zip(nama, m) if v > ambang]
     if besar:
-        return [f"ruang kosong tepi berlebih ({', '.join(besar)}) — "
+        return [f"ruang kosong tepi berlebih ({', '.join(besar)}), "
                 f"data tidak mengisi kotaknya (aturan 3.5)"]
     return []
 
@@ -100,7 +100,7 @@ def _cek_font_pdf(path):
         page = rd.pages[0]
         fonts = page.get("/Resources", {}).get("/Font", {})
         if not fonts:
-            return ["PDF tidak memuat font — teks kemungkinan dikonversi jadi "
+            return ["PDF tidak memuat font, teks kemungkinan dikonversi jadi "
                     "kurva; set rcParams['pdf.fonttype']=42 agar teks tetap teks"]
     except Exception as e:                       # noqa: BLE001
         return [f"PDF tidak terbaca ({e})"]
@@ -159,7 +159,7 @@ def main(argv=None):
             else:
                 print("  lolos pemeriksaan mekanis")
         print("\nPemeriksaan mekanis tidak menilai fidelitas data, kalibrasi "
-              "klaim, atau keterbacaan warna — lihat gambarnya (aturan 9.2).")
+              "klaim, atau keterbacaan warna; lihat gambarnya (aturan 9.2).")
     return 1 if any(h["temuan"] for h in out) else 0
 
 

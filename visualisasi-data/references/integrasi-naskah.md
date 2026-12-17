@@ -7,16 +7,16 @@ caption, penyisipan LaTeX/Word, dan pemeriksaan silang sebelum submit.
 
 Caption yang baik dibaca berdiri sendiri, tanpa badan naskah. Susunannya:
 
-1. **Judul singkat** — frasa, bukan kalimat, diakhiri titik. Ini yang muncul di
+1. **Judul singkat**: frasa, bukan kalimat, diakhiri titik. Ini yang muncul di
    daftar gambar.
-2. **Apa yang digambar per panel** — huruf panel disebut eksplisit: "(a) …,
+2. **Apa yang digambar per panel**: huruf panel disebut eksplisit: "(a) …,
    (b) …". Caption yang menjanjikan panel yang sudah dihapus adalah kesalahan
    yang sering bertahan berputaran-putaran revisi; **cocokkan caption dengan
    panel yang benar-benar ada** setiap kali figur diperbarui.
-3. **Konteks statistik** — n dan unit ulangan, konvensi sebaran (SD/SEM/CI 95%/
+3. **Konteks statistik**: n dan unit ulangan, konvensi sebaran (SD/SEM/CI 95%/
    IQR), uji yang dipakai dan koreksi perbandingan gandanya, ambang yang
    digambar.
-4. **Catatan sumber dan caveat** — asal data, kepanjangan akronim, baris yang
+4. **Catatan sumber dan caveat**: asal data, kepanjangan akronim, baris yang
    dieksklusi dan alasannya, penandaan panel ilustratif/skematik.
 
 Contoh:
@@ -26,7 +26,7 @@ Contoh:
 > 1-back, 2-back, dan 3-back. Skala warna sama untuk ketiga panel; nol dipusatkan
 > pada tidak-ada-perubahan. Lingkaran putih menandai elektroda yang lolos koreksi
 > FDR (q < 0,05; uji-t berpasangan, 14 perbandingan). n = 24 partisipan; nilai
-> adalah rerata antar-partisipan. Elektroda digambar pada posisi montase 10-20;
+> adalah rata-rata antar-partisipan. Elektroda digambar pada posisi montase 10-20;
 > dua partisipan dikeluarkan karena artefak > 40% epoch.
 
 ## Yang tidak boleh ada di caption
@@ -50,7 +50,7 @@ Contoh:
 
 - Sisipkan **PDF**, bukan PNG. PNG hanya untuk pratinjau cepat.
 - `width=\\linewidth` (satu kolom) atau `figure*` + `\\textwidth` (dua kolom).
-  **Jangan menskala dengan faktor sembarang** (`scale=0.8`) — itu mengubah
+  **Jangan menskala dengan faktor sembarang** (`scale=0.8`); itu mengubah
   ukuran font efektif dan bisa menembus batas 7 pt. Gambar ulang pada ukuran
   yang benar.
 - Setiap `\\label` harus dirujuk `\\ref` di badan naskah, dan sebaliknya.
@@ -79,7 +79,7 @@ Jalankan ini setiap kali figur atau angka berubah:
    LaTeX menskalanya, dan font 7 pt bisa jadi 5 pt tanpa peringatan.
 6. **Kepatuhan author guidelines**: format file, resolusi minimum, mode warna
    (RGB/CMYK), biaya figur berwarna, dan apakah figur harus dapat dibaca dalam
-   grayscale. Beberapa jurnal masih mencetak hitam-putih — bila demikian,
+   grayscale. Beberapa jurnal masih mencetak hitam-putih; bila demikian,
    pastikan setiap deret dibedakan juga oleh bentuk marker atau pola garis,
    bukan warna saja.
 

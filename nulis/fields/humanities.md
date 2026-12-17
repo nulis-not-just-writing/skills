@@ -5,14 +5,14 @@ Umumnya **essay-style argument**, bukan IMRaD. Struktur mengikuti logika argumen
 ## Ciri struktur
 - **Tesis di awal**: klaim/argumen utama dinyatakan lebih dulu, lalu dibela sepanjang artikel.
 - **Section tematik** dengan judul substantif (bukan "Methods"/"Results"), menyusun tahap-tahap argumen.
-- **"Metode" = pendekatan interpretif** yang dinarasikan dalam prosa (mis. close reading, analisis wacana, historiografi, kritik teoretis) — bukan sub-bab prosedur; kadang implisit dalam cara bukti diperlakukan.
+- **"Metode" = pendekatan interpretif** yang dinarasikan dalam prosa (mis. close reading, analisis wacana, historiografi, kritik teoretis), bukan sub-bab prosedur; kadang implisit dalam cara bukti diperlakukan.
 - **Bukti = teks primer, arsip, artefak, karya**; dianalisis melalui kutipan dan interpretasi rinci.
 - Kerangka teoretis (mis. teori kritis, poststrukturalisme) sering jadi lensa eksplisit.
 
 ## Yang dinarasikan
 - **Pendahuluan**: konteks + pertanyaan/masalah interpretif + tesis + peta argumen (roadmap).
 - **Tubuh**: tiap section memajukan satu tahap argumen; bukti tekstual dianalisis, bukan sekadar dikutip; libatkan perdebatan sarjana lain (setara "literature review" tapi terjalin).
-- **Kesimpulan**: perluas signifikansi — mengapa argumen ini penting bagi bidang/wacana lebih luas.
+- **Kesimpulan**: perluas signifikansi: mengapa argumen ini penting bagi bidang/wacana lebih luas.
 
 ## Bahasa
 - Orang pertama lazim ("I argue that...").

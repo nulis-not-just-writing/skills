@@ -47,7 +47,7 @@ panel bersusun dengan sumbu-x identik, atau indeks berbasis 100 pada periode
 acuan.
 
 **Skala log untuk pertumbuhan.** Bila datanya tumbuh eksponensial, sumbu log
-membuat laju pertumbuhan yang sama terlihat sebagai kemiringan yang sama —
+membuat laju pertumbuhan yang sama terlihat sebagai kemiringan yang sama,
 itulah yang biasanya ingin dibandingkan. Beri tick terbaca manusia (1k, 10k).
 
 **Mata uang, satuan, dan periode di label sumbu**, termasuk apakah miliar/triliun
@@ -68,7 +68,7 @@ dihitung dengan trapesium pada kurva yang tergambar, sehingga keduanya tidak
 mungkin berbeda.
 
 **Waterfall harus berjumlah benar.** Awal + Σ komponen = akhir. Bila ada
-komponen "lain-lain" yang besar, itu tanda dekomposisinya belum selesai — jangan
+komponen "lain-lain" yang besar, itu tanda dekomposisinya belum selesai; jangan
 sembunyikan sebagai residual.
 
 ## Jebakan yang sering lolos
@@ -78,11 +78,11 @@ sembunyikan sebagai residual.
   rendah pasca-krisis) tanpa catatan.
 - Deret yang menggabungkan metodologi statistik berbeda (perubahan tahun dasar
   BPS, revisi definisi) tanpa penanda titik sambungan.
-- Proyeksi digambar dengan gaya garis yang sama dengan data historis — bedakan
+- Proyeksi digambar dengan gaya garis yang sama dengan data historis; bedakan
   (putus-putus + pita ketidakpastian) dan beri garis vertikal di batas data.
 - Pie chart pangsa pasar tujuh pemain.
-- Rerata pendapatan pada distribusi yang menceng — laporkan median, dan bila
-  memakai rerata, katakan alasannya.
+- Rata-rata pendapatan pada distribusi yang menceng; laporkan median, dan bila
+  memakai rata-rata, katakan alasannya.
 - Sampel yang hanya berisi perusahaan yang bertahan (survivorship bias) tanpa
   disebut.
 
@@ -107,7 +107,7 @@ check_overlaps(fig, "fig3"); save_figure(fig, "fig3_waterfall_laba")
 ```
 
 Rotasi label sumbu-x dipilih otomatis lewat pengukuran (0/30/45/60/90°) sampai
-label tidak bertabrakan — tidak perlu diatur manual.
+label tidak bertabrakan, tidak perlu diatur manual.
 
 Event study:
 
@@ -127,5 +127,5 @@ Ketimpangan:
 fig, ax = new_figure(width="single", height_ratio=1.0)
 gini = lorenz_curve(ax, pendapatan_rt, label="Pendapatan rumah tangga 2025")
 ax.legend(loc="upper left", bbox_to_anchor=(0, 0.82))
-# `gini` inilah angka yang dikutip di teks — bukan diketik ulang
+# `gini` inilah angka yang dikutip di teks, bukan diketik ulang
 ```

@@ -1,4 +1,4 @@
-"""vizkit — perkakas figur untuk skill `visualisasi-data`.
+"""vizkit: perkakas figur untuk skill `visualisasi-data`.
 
 Matplotlib murni. Tidak ada dependensi wajib selain numpy + matplotlib.
 Fungsi yang memerlukan paket tambahan menyebutkannya di docstring dan gagal
@@ -33,7 +33,7 @@ __all__ = [
     "surface_pair", "parallel_coordinates", "scatter3d",
     "wright_map", "event_study", "waterfall", "lorenz_curve",
     "pls_path_diagram", "SMARTPLS_CONSTRUCT", "SMARTPLS_INDICATOR",
-    "panel_letter", "panel_grid", "panel_crops", "check_layout",
+    "panel_letter", "panel_grid", "panel_crops", "save_panel_crops", "check_layout",
     "check_overlaps", "cvd_check",
 ]
 
@@ -124,7 +124,7 @@ def save_figure(fig, stem, outdir="figures", formats=("pdf", "png"), dpi=300,
         paths.append(p)
 
     # bbox_inches="tight" memangkas ruang kosong, sehingga lebar FISIK berkas
-    # bisa menyusut dari figsize yang dirancang — figur lalu diperbesar penerbit
+    # bisa menyusut dari figsize yang dirancang, figur lalu diperbesar penerbit
     # dan ukuran font efektif ikut berubah. Penyusutan besar dilaporkan di sini,
     # bukan dibiarkan muncul sebagai "resolusi kurang" di figcheck.
     png = next((q for q in paths if q.endswith(".png")), None)
@@ -151,7 +151,7 @@ def palette(n=None, names=None):
     """Palet kategorikal aman buta warna (Okabe-Ito).
 
     Beri `names` untuk mendapat dict {nama: warna} yang bisa dipakai ulang di
-    seluruh figur naskah — inilah cara mengikat warna ke entitas (aturan 4.1).
+    seluruh figur naskah; inilah cara mengikat warna ke entitas (aturan 4.1).
     """
     if names is not None:
         return {k: _OKABE_ITO[i % len(_OKABE_ITO)] for i, k in enumerate(names)}
@@ -189,7 +189,7 @@ def spread_lines(ax, x, mat, color, alpha=0.28, lw=0.5, **kw):
 
 
 def mean_line(ax, x, mat, color, label=None, lw=1.4, marker="o", **kw):
-    """Rerata antar-ulangan di atas sebaran. Pasangan wajib `spread_lines`."""
+    """Rata-rata antar-ulangan di atas sebaran. Pasangan wajib `spread_lines`."""
     mat = np.asarray(mat)
     return ax.plot(x, mat.mean(0), color=color, lw=lw, marker=marker,
                    label=label, zorder=3, **kw)
@@ -197,9 +197,9 @@ def mean_line(ax, x, mat, color, label=None, lw=1.4, marker="o", **kw):
 
 def points_with_mean(ax, xpos, values, color, jitter=0.07, mean_width=0.28,
                      size=10, seed=0, **kw):
-    """Titik individual + palang rerata pada satu slot kategori.
+    """Titik individual + palang rata-rata pada satu slot kategori.
 
-    Bentuk yang benar untuk n kecil (aturan 2.1) — menggantikan bar rerata.
+    Bentuk yang benar untuk n kecil (aturan 2.1), menggantikan bar rata-rata.
     """
     v = np.asarray(values, dtype=float)
     rng = np.random.default_rng(seed)
@@ -218,7 +218,7 @@ def sig_stars(p, thresholds=((1e-3, "***"), (1e-2, "**"), (5e-2, "*"))):
     Berikan p yang SUDAH dikoreksi bila ada perbandingan ganda.
     """
     if p is None or (isinstance(p, float) and math.isnan(p)):
-        return "—"
+        return "n/a"
     for thr, s in thresholds:
         if p < thr:
             return s
@@ -347,7 +347,7 @@ def electrode_xy(names, prefer_mne=False, strict=True):
 
     Sumbernya tabel bawaan yang diturunkan dari montase standar_1020; set
     prefer_mne=True untuk membacanya langsung dari MNE bila terpasang.
-    Nama yang tidak dikenal memicu KeyError (strict=True) — ini disengaja:
+    Nama yang tidak dikenal memicu KeyError (strict=True); ini disengaja:
     salah ketik nama kanal yang diam-diam dilewati menghasilkan topografi yang
     salah tanpa peringatan.
     """
@@ -425,7 +425,7 @@ def topomap(ax, channels, values, vmin=None, vmax=None, cmap="RdBu_r",
     values = np.asarray(values, dtype=float)
     xy = electrode_xy(channels, prefer_mne=prefer_mne)
     if len(xy) != len(values):
-        raise ValueError(f"{len(xy)} kanal vs {len(values)} nilai — tidak cocok")
+        raise ValueError(f"{len(xy)} kanal vs {len(values)} nilai, tidak cocok")
     if len(xy) < 4:
         raise ValueError("topomap butuh >= 4 kanal; untuk kanal sedikit "
                          "gunakan montage_glyph atau plot per-kanal")
@@ -433,8 +433,8 @@ def topomap(ax, channels, values, vmin=None, vmax=None, cmap="RdBu_r",
     g = np.linspace(-radius, radius, res)
     gx, gy = np.meshgrid(g, g)
     # Interpolasi hanya di dalam convex hull elektroda; sisanya diisi tetangga
-    # terdekat lalu dihaluskan ringan. Tidak ada titik jangkar buatan di tepi —
-    # jangkar bernilai rerata menciptakan gradien palsu ke arah batas kepala.
+    # terdekat lalu dihaluskan ringan. Tidak ada titik jangkar buatan di tepi;
+    # jangkar bernilai rata-rata menciptakan gradien palsu ke arah batas kepala.
     zi = griddata(xy, values, (gx, gy), method="cubic")
     near = griddata(xy, values, (gx, gy), method="nearest")
     zi = np.where(np.isnan(zi), near, zi)
@@ -497,7 +497,7 @@ def montage_glyph(ax, all_channels, active, hue="#0072B2", radius=1.0,
 
 # Tata letak ubin 38 provinsi Indonesia (kolom, baris); kolom naik ke timur,
 # baris naik ke selatan. Ini SKEMA yang menjaga urutan relatif barat-timur dan
-# utara-selatan, bukan peta bergeoreferensi — pakai bila shapefile tidak
+# utara-selatan, bukan peta bergeoreferensi; pakai bila shapefile tidak
 # tersedia atau bila keterbacaan wilayah kecil (DKI, DIY) lebih penting
 # daripada bentuk. Sebut "peta ubin (skematik)" di caption.
 ID_PROVINSI_TILES = {
@@ -548,14 +548,14 @@ def tile_map(ax, tiles, values=None, labels=None, cmap="magma_r",
              text_threshold=0.55, gap=0.08, abbrev=4, fontsize=None):
     """Peta ubin: satu kotak per wilayah, posisi relatif dijaga.
 
-    tiles  : {nama_wilayah: (kolom, baris)} — mis. ID_PROVINSI_TILES
+    tiles  : {nama_wilayah: (kolom, baris)}, mis. ID_PROVINSI_TILES
     values : {nama_wilayah: nilai}; wilayah tanpa nilai diberi warna + arsir
              "tidak ada data" (kotak kosong tanpa keterangan terbaca sebagai
-             nilai terendah — aturan geospasial)
+             nilai terendah; aturan geospasial)
     labels : {nama: teks} untuk menimpa singkatan otomatis
 
     Keunggulan atas choropleth: wilayah kecil (DKI, DIY) tidak hilang, dan
-    tidak butuh shapefile. Kelemahannya bentuk dan jarak hilang — karena itu
+    tidak butuh shapefile. Kelemahannya bentuk dan jarak hilang, karena itu
     WAJIB disebut skematik di caption.
     """
     fontsize = fontsize or mpl.rcParams["xtick.labelsize"]
@@ -626,7 +626,7 @@ def likert_diverging(ax, items, counts, categories, neutral_index=None,
     """Diverging stacked bar untuk item ordinal (Likert).
 
     counts : (n_item, n_kategori), urut dari paling tidak setuju ke paling
-             setuju. Digambar sebagai PROPORSI, bukan rerata — rerata Likert
+             setuju. Digambar sebagai PROPORSI, bukan rata-rata; rata-rata Likert
              menyembunyikan distribusi bimodal, yang artinya berlawanan dengan
              distribusi menumpuk di tengah.
     neutral_index / split_neutral : netral dibelah di titik nol (default) atau
@@ -689,8 +689,8 @@ def forest_plot(ax, labels, est, lo, hi, weights=None, summary=None,
                 fontsize=None):
     """Forest plot: satu baris per studi, kotak sebanding bobot, diamond ringkas.
 
-    log_scale=True untuk rasio (OR/RR/HR) — 0,5 dan 2,0 harus berjarak sama
-    dari 1,0. Untuk beda rerata pakai log_scale=False dan null_value=0.
+    log_scale=True untuk rasio (OR/RR/HR); 0,5 dan 2,0 harus berjarak sama
+    dari 1,0. Untuk beda rata-rata pakai log_scale=False dan null_value=0.
     """
     fontsize = fontsize or mpl.rcParams["legend.fontsize"]
     est, lo, hi = map(lambda a: np.asarray(a, float), (est, lo, hi))
@@ -765,7 +765,7 @@ def dot_whisker(ax, labels, est, lo, hi, null_value=0.0, color="#0072B2",
     if ref_note:
         # Bukan di atas panel (y=1.02 adalah slot judul: catatan acuan yang
         # panjang selalu bertumpuk dengan judul), dan bukan di sudut mana pun
-        # secara buta — sudut kanan-bawah biasanya ditempati baris terakhir.
+        # secara buta, sudut kanan-bawah biasanya ditempati baris terakhir.
         # Ruang di BAWAH sumbu-x dijamin kosong, jadi catatan diletakkan di
         # sana dan tingginya dibayar dengan margin bawah.
         ax.text(0.0, -0.14, ref_note, transform=ax.transAxes, ha="left",
@@ -897,7 +897,7 @@ def surface_pair(fig, X, Y, Z, xlabel, ylabel, zlabel, cmap="viridis",
 
     Kenapa berpasangan, bukan 3D saja: permukaan 3D menyampaikan BENTUK
     (kelengkungan, punggungan, interaksi, pelana) tapi buruk untuk MEMBACA
-    NILAI — sudut pandang menyembunyikan bagian belakang, perspektif membuat
+    NILAI: sudut pandang menyembunyikan bagian belakang, perspektif membuat
     tinggi yang sama tampak berbeda, dan pembaca tidak bisa mengambil angka
     dari sumbu z yang miring. Kontur 2D melakukan kebalikannya. Satu panel
     saja selalu membuang salah satunya; menggambar keduanya memakai ruang yang
@@ -918,7 +918,7 @@ def surface_pair(fig, X, Y, Z, xlabel, ylabel, zlabel, cmap="viridis",
     X, Y, Z = np.asarray(X), np.asarray(Y), np.asarray(Z)
     if not (X.shape == Y.shape == Z.shape):
         raise ValueError(f"X{X.shape}, Y{Y.shape}, Z{Z.shape} harus sebentuk "
-                         "— pakai np.meshgrid")
+                         "(pakai np.meshgrid)")
 
     if vcenter is not None:
         vmax = float(np.nanmax(np.abs(Z - vcenter)))
@@ -926,8 +926,8 @@ def surface_pair(fig, X, Y, Z, xlabel, ylabel, zlabel, cmap="viridis",
     else:
         norm = mpl.colors.Normalize(float(np.nanmin(Z)), float(np.nanmax(Z)))
 
-    # constrained_layout tidak dapat menghitung ukuran axes 3D — label sumbunya
-    # miring dan panjangnya bergantung sudut pandang — lalu menciutkan panel ke
+    # constrained_layout tidak dapat menghitung ukuran axes 3D, label sumbunya
+    # miring dan panjangnya bergantung sudut pandang, lalu menciutkan panel ke
     # nol sambil melempar UserWarning. Layout engine dimatikan dan kedua panel
     # ditempatkan eksplisit; hasilnya deterministik dan tidak bergantung versi
     # matplotlib.
@@ -973,7 +973,7 @@ def surface_pair(fig, X, Y, Z, xlabel, ylabel, zlabel, cmap="viridis",
                     edgecolor="0.15", lw=0.6, zorder=5,
                     label="titik teramati")
         # Legenda di bawah panel: sudut mana pun di dalam bidang kontur pasti
-        # menimpa data — bidangnya terisi penuh menurut definisi.
+        # menimpa data, bidangnya terisi penuh menurut definisi.
         ax2.legend(loc="upper left", bbox_to_anchor=(0, -0.16), frameon=False,
                    fontsize=fontsize, handletextpad=0.3)
 
@@ -1032,7 +1032,7 @@ def parallel_coordinates(ax, labels, criteria, values, focal=None,
     Bentuk kanonik MCDM (TOPSIS/AHP/PROMETHEE/SAW) dan sapuan hyperparameter.
     Menggantikan tabel skor panjang dan bar peringkat: pembaca melihat sekaligus
     alternatif mana yang unggul di kriteria mana, dan di mana terjadi
-    TRADE-OFF — garis yang bersilangan antar dua sumbu adalah trade-off, dan
+    TRADE-OFF: garis yang bersilangan antar dua sumbu adalah trade-off, dan
     itu justru temuan yang dicari analisis MCDM.
 
     values : (n_alternatif, n_kriteria)
@@ -1061,7 +1061,7 @@ def parallel_coordinates(ax, labels, criteria, values, focal=None,
     foc = list(dict.fromkeys(focal or []))
     fset = set(foc)
     # Setiap alternatif fokal mendapat HUE SENDIRI. Menggambar semua garis fokal
-    # dengan satu warna membuatnya mustahil ditelusuri melewati persilangan —
+    # dengan satu warna membuatnya mustahil ditelusuri melewati persilangan;
     # dan persilangan justru bagian yang ingin dibaca (aturan 4.1). Warna
     # diambil dari palet aman buta warna.
     fcol = {lab: palette()[i % 8] for i, lab in enumerate(foc)} if foc else {}
@@ -1103,7 +1103,7 @@ def parallel_coordinates(ax, labels, criteria, values, focal=None,
     ax.set_ylabel("Ternormalisasi (atas = lebih baik)" if normalize else "Nilai")
     if not all(hb):
         ax.text(1.0, -0.34, "↓ = kriteria biaya (nilai kecil lebih baik), sumbu "
-                            "dibalik · angka di bawah nama = rentang nilai mentah",
+                            "dibalik; angka di bawah nama = rentang nilai mentah",
                 transform=ax.transAxes, ha="right", va="top",
                 fontsize=fontsize * 0.9, color=MUTE)
     return N
@@ -1114,7 +1114,7 @@ def scatter3d(ax, x, y, z, color="#0072B2", size=12, floor=True, stems=False,
     """Sebar titik 3D dengan isyarat kedalaman.
 
     Pakai HANYA bila datanya memang hidup di ruang tiga dimensi (koordinat
-    fisik, tiga tujuan Pareto yang setara) — bukan untuk memaksakan variabel
+    fisik, tiga tujuan Pareto yang setara), bukan untuk memaksakan variabel
     ketiga yang lebih baik jadi warna atau ukuran di plot 2D.
 
     Isyarat kedalaman wajib, karena tanpanya posisi 3D dari layar 2D bersifat
@@ -1179,7 +1179,7 @@ def wright_map(ax_person, ax_item, abilities, item_labels, difficulties,
     """Peta Wright (item-person map) Rasch: kemampuan peserta dan tingkat
     kesulitan butir pada SATU skala logit yang sama.
 
-    Inilah figur yang menjawab pertanyaan yang tidak bisa dijawab oleh rerata
+    Inilah figur yang menjawab pertanyaan yang tidak bisa dijawab oleh rata-rata
     skor: apakah instrumennya **menjangkau** peserta yang diukur. Butir yang
     menumpuk di logit 0 sementara peserta tersebar di +2 berarti tes terlalu
     mudah untuk kelompok itu, dan kesenjangan (gap) pada skala menandakan
@@ -1190,7 +1190,7 @@ def wright_map(ax_person, ax_item, abilities, item_labels, difficulties,
     difficulties: tingkat kesulitan tiap butir (logit)
     se          : galat baku tiap butir -> digambar sebagai bar horizontal
 
-    Kembalikan dict: jangkauan, rerata, dan kesenjangan terbesar pada skala.
+    Kembalikan dict: jangkauan, rata-rata, dan kesenjangan terbesar pada skala.
     """
     fontsize = fontsize or mpl.rcParams["ytick.labelsize"]
     ab = np.asarray(abilities, dtype=float)
@@ -1252,12 +1252,12 @@ def event_study(ax, periods, coefs, lo, hi, ref_period=-1, treat_at=-0.5,
 
     Bentuk kanonik desain difference-in-differences dinamis dan interrupted
     time series. Nilainya bukan sekadar menampilkan efek: koefisien PRA-perlakuan
-    adalah **uji asumsi tren paralel** yang bisa dinilai pembaca dengan mata —
+    adalah **uji asumsi tren paralel** yang bisa dinilai pembaca dengan mata;
     koefisien pra yang berbeda dari nol secara sistematis meruntuhkan
     identifikasi, dan menyembunyikannya adalah kelalaian yang serius.
 
     ref_period : periode acuan yang dinormalkan ke nol (biasanya -1). Digambar
-        sebagai titik kosong berlabel, bukan dihilangkan — pembaca harus tahu
+        sebagai titik kosong berlabel, bukan dihilangkan; pembaca harus tahu
         terhadap apa koefisien lain diukur.
     """
     fontsize = fontsize or mpl.rcParams["legend.fontsize"]
@@ -1283,7 +1283,7 @@ def event_study(ax, periods, coefs, lo, hi, ref_period=-1, treat_at=-0.5,
 
     # Penanda rezim dijangkarkan ke UJUNG panel, bukan ke garis perlakuan.
     # Menempatkannya relatif garis butuh mengukur lebar teks, dan pengukuran itu
-    # keliru begitu constrained_layout mengubah lebar axes sesudahnya — label
+    # keliru begitu constrained_layout mengubah lebar axes sesudahnya, label
     # yang lolos saat panel berdiri sendiri menabrak spine di figur multi-panel.
     # Garis perlakuan yang memisahkan kedua rezim, jadi label di ujung sudah
     # cukup tidak ambigu. Koordinat axes juga menjaga label tetap di bawah spine
@@ -1309,7 +1309,7 @@ def waterfall(ax, labels, deltas, start=0.0, start_label="Awal",
               connector=True, fontsize=None):
     """Diagram air terjun: jembatan dari nilai awal ke akhir lewat kontribusi.
 
-    Substrat "dekomposisi perubahan" — laba tahun lalu ke tahun ini, varians
+    Substrat "dekomposisi perubahan"; laba tahun lalu ke tahun ini, varians
     anggaran, perubahan pangsa pasar, dekomposisi pertumbuhan. Menggantikan
     tabel selisih: pembaca langsung melihat komponen mana yang menaikkan dan
     mana yang menggerus, beserta besarannya relatif satu sama lain.
@@ -1331,7 +1331,7 @@ def waterfall(ax, labels, deltas, start=0.0, start_label="Awal",
     # Label nilai ditaruh di ATAS batang untuk kontribusi positif dan di BAWAH
     # untuk kontribusi negatif. Menaruh semuanya di atas membuat label batang
     # naik dan batang turun yang bersebelahan bertabrakan di ketinggian yang
-    # hampir sama — dan posisi label sekaligus jadi isyarat arah kedua.
+    # hampir sama, dan posisi label sekaligus jadi isyarat arah kedua.
     run = start
     for i, (lab, v) in enumerate(zip(labels, d), start=1):
         naik = v >= 0
@@ -1363,7 +1363,7 @@ def waterfall(ax, labels, deltas, start=0.0, start_label="Awal",
                            rotation_mode="anchor" if rot else None)
         # Digambar dua kali: constrained_layout menggeser axes pada draw
         # pertama, posisi label baru stabil pada draw kedua. Disyaratkan CELAH
-        # minimum, bukan sekadar tidak bertumpang — layout masih menata ulang
+        # minimum, bukan sekadar tidak bertumpang, layout masih menata ulang
         # sedikit pada draw berikutnya, sehingga rotasi yang lolos dengan margin
         # nol tetap bertabrakan di figur akhir.
         fig_.canvas.draw()
@@ -1429,9 +1429,9 @@ def rose_plot(ax, directions, magnitudes=None, bins=16, color="#0072B2",
     lalu lintas, IGD), bulan dalam setahun (fenologi, wabah musiman), fase
     siklus, sudut sendi, arah pandang.
 
-    Alasan bentuk ini wajib untuk data berarah: rerata aritmetik dari 350° dan
-    10° adalah 180° — arah yang berlawanan dengan keduanya. show_mean=True
-    menggambar vektor rerata SIRKULAR beserta panjang resultan R (0 = sebaran
+    Alasan bentuk ini wajib untuk data berarah: rata-rata aritmetik dari 350° dan
+    10° adalah 180°, arah yang berlawanan dengan keduanya. show_mean=True
+    menggambar vektor rata-rata SIRKULAR beserta panjang resultan R (0 = sebaran
     seragam, 1 = terkonsentrasi sempurna); laporkan R, bukan simpangan baku
     biasa.
 
@@ -1484,8 +1484,8 @@ def rose_plot(ax, directions, magnitudes=None, bins=16, color="#0072B2",
         mean_unit = mean_theta / (2 * np.pi) * period + (1 if units == "month" else 0)
         stats = {"mean_direction": float(mean_unit), "R": float(R),
                  "n": int(len(theta))}
-        ax.set_title(f"rerata sirkular {label_fmt.format(mean_unit)} · "
-                     f"R = {R:.2f} · n = {len(theta)}", fontsize=fontsize,
+        ax.set_title(f"rata-rata sirkular {label_fmt.format(mean_unit)}, "
+                     f"R = {R:.2f}, n = {len(theta)}", fontsize=fontsize,
                      color=MUTE, loc="left")
     # Pada sumbu polar, set_ylabel jatuh di tepi kiri dan rutin menabrak label
     # sudut. Label radial ditulis sebagai anotasi di luar lingkaran, di bawah.
@@ -1505,7 +1505,7 @@ def slope_plot(ax, labels, before, after, tick_labels=("Sebelum", "Sesudah"),
     unit yang sama dua kali: pra-pascates pendidikan, sebelum-sesudah
     intervensi, dua musim panen, dua rezim kebijakan, dua rilis perangkat
     lunak. Menggantikan dua bar chart berdampingan, yang membuang informasi
-    PASANGAN — bar hanya menampilkan dua rerata dan menyembunyikan bahwa
+    PASANGAN: bar hanya menampilkan dua rata-rata dan menyembunyikan bahwa
     sebagian unit justru bergerak berlawanan arah.
 
     Warna mengkodekan arah perubahan; unit yang berubah di bawah flat_tol
@@ -1573,7 +1573,7 @@ def ridgeline(ax, groups, data, color="#0072B2", overlap=0.55, bw=None,
     per dekade, harga per wilayah, panjang tuturan per penutur.
 
     data: list array (satu per kelompok, panjang boleh berbeda). Kelompok
-    digambar dari bawah ke atas mengikuti urutan `groups` — urutkan menurut
+    digambar dari bawah ke atas mengikuti urutan `groups`; urutkan menurut
     variabel yang bermakna (waktu, dosis, peringkat), bukan abjad.
     """
     from scipy.stats import gaussian_kde
@@ -1619,11 +1619,11 @@ def bubble_matrix(ax, rows, cols, counts, values=None, cmap="viridis",
 
     Substrat "peta cakupan", berguna jauh di luar scoping review: metode ×
     luaran, spesies × habitat, bahan × proses, kebijakan × sektor, kohor ×
-    instrumen. SEL KOSONG adalah temuan — ditandai lingkaran arsir bernama,
+    instrumen. SEL KOSONG adalah temuan; ditandai lingkaran arsir bernama,
     bukan dibiarkan putih (putih terbaca sebagai nol yang terukur).
 
     counts : (n_rows, n_cols) jumlah pengamatan/studi -> ukuran gelembung
-    values : (n_rows, n_cols) kuantitas kedua (mis. mutu rerata) -> warna
+    values : (n_rows, n_cols) kuantitas kedua (mis. mutu rata-rata) -> warna
     """
     fontsize = fontsize or mpl.rcParams["xtick.labelsize"]
     counts = np.asarray(counts, float)
@@ -1734,8 +1734,8 @@ def pls_path_diagram(ax, constructs, paths, indicators=None, r2=None,
     positions  : {nama: (x, y)} 0-1; bila None, disusun otomatis kiri->kanan
                  menurut kedalaman topologis (eksogen di kiri, endogen di kanan)
 
-    style : "journal" (bawaan) — kotak putih bergaris hue, mengikuti aturan
-                figur naskah; atau "smartpls" — lingkaran biru + persegi
+    style : "journal" (bawaan); kotak putih bergaris hue, mengikuti aturan
+                figur naskah; atau "smartpls"; lingkaran biru + persegi
                 indikator kuning, meniru tampilan SmartPLS agar pembaca yang
                 terbiasa dengan perangkat itu langsung mengenalinya. Keduanya
                 digambar ulang dari angka estimasi, jadi resolusinya benar dan
@@ -1789,7 +1789,7 @@ def pls_path_diagram(ax, constructs, paths, indicators=None, r2=None,
         # Rantai lurus (satu konstruk per kolom) diselang-seling naik-turun.
         # Bila semua kotak sejajar pada satu garis horizontal, jalur yang
         # melompati kolom menembus kotak di antaranya dan labelnya jatuh di
-        # dalam kotak — persis kasus model TAM/UTAUT yang berbentuk rantai.
+        # dalam kotak; persis kasus model TAM/UTAUT yang berbentuk rantai.
         rantai = all(len(ks) == 1 for ks in kolom.values()) and maxd >= 2
         positions = {}
         for d, ks in kolom.items():
@@ -1811,7 +1811,7 @@ def pls_path_diagram(ax, constructs, paths, indicators=None, r2=None,
         box_w = min(box_w, jarak * 0.66)
     if smart and len(xs_uniq) > 1:
         # Lingkaran gaya SmartPLS memuai mengikuti teksnya (di bawah), sehingga
-        # kolom perlu direnggangkan lebih dulu — kalau tidak, lingkaran
+        # kolom perlu direnggangkan lebih dulu; kalau tidak, lingkaran
         # bertetangga saling bersentuhan dan label jalur jatuh di tepinya.
         pusat = sum(xs_uniq) / len(xs_uniq)
         positions = {k: (pusat + (px - pusat) * 1.34, py)
@@ -1835,7 +1835,7 @@ def pls_path_diagram(ax, constructs, paths, indicators=None, r2=None,
         box_h = box_w      # jangkauan panah simetris untuk bentuk lingkaran
 
         # Setelah diameter membesar, kolom terluar bisa melewati tepi axes.
-        # Posisi dirapatkan ke pusat secukupnya agar setiap lingkaran muat —
+        # Posisi dirapatkan ke pusat secukupnya agar setiap lingkaran muat;
         # tanpa ini lingkaran pertama/terakhir terpotong spine.
         xs2 = sorted({round(px, 4) for px, _ in positions.values()})
         lo_x, hi_x = xs2[0] - box_w / 2, xs2[-1] + box_w / 2
@@ -1990,13 +1990,13 @@ def panel_grid(specs, width="double", row_heights_mm=None, ncol=12,
     """Bangun figur multi-panel dari kerangka panel, lalu bubuhi huruf panel.
 
     specs : list dict, satu per panel, dengan kunci:
-        letter  — huruf panel ("a", "b", ...)
-        row     — indeks baris (0-based)
-        col     — kolom awal pada grid `ncol` kolom (0-based)
-        colspan — lebar dalam kolom grid (bawaan: sisa baris)
-        rowspan — tinggi dalam baris (bawaan 1)
-        projection — opsional, mis. "3d" atau "polar"
-    row_heights_mm : tinggi setiap baris dalam mm. Wajib — tinggi baris adalah
+        letter : huruf panel ("a", "b", ...)
+        row    : indeks baris (0-based)
+        col    : kolom awal pada grid `ncol` kolom (0-based)
+        colspan: lebar dalam kolom grid (bawaan: sisa baris)
+        rowspan: tinggi dalam baris (bawaan 1)
+        projection: opsional, mis. "3d" atau "polar"
+    row_heights_mm : tinggi setiap baris dalam mm. Wajib; tinggi baris adalah
         keputusan desain (panel skema lebih pendek daripada panel data), bukan
         sesuatu yang pantas ditebak seragam.
 
@@ -2005,7 +2005,7 @@ def panel_grid(specs, width="double", row_heights_mm=None, ncol=12,
 
     Mengembalikan (fig, axes) dengan `axes` dict huruf -> Axes.
 
-    Aturan urutan panel (aturan-figur 7.1-7.2): panel **a** adalah kail —
+    Aturan urutan panel (aturan-figur 7.1-7.2): panel **a** adalah kail:
     skema/hero yang mengasumsikan pembaca tanpa konteks; panel **b** memikul
     klaim figur, yaitu grafik yang sendirian membuat kalimat klaim benar;
     sisanya bukti, diurutkan menurut seberapa kuat ia menopang b.
@@ -2063,7 +2063,7 @@ def check_layout(fig, name="figur"):
     """Pastikan constrained_layout benar-benar diterapkan setelah menggambar.
 
     Bila tinggi baris tidak cukup untuk label dan judul panelnya, matplotlib
-    menciutkan axes ke nol dan hanya memberi UserWarning — mudah terlewat,
+    menciutkan axes ke nol dan hanya memberi UserWarning, mudah terlewat,
     padahal figurnya rusak. Panggil ini SETELAH semua panel digambar dan
     SEBELUM `save_figure`; ia mengembalikan True bila tata letak sehat dan
     melempar ValueError yang menyebut baris tersempit bila tidak.
@@ -2080,7 +2080,7 @@ def check_layout(fig, name="figur"):
             petunjuk = (" Baris tersempit (indeks, mm): "
                         + ", ".join(f"({i}, {h:g})" for i, h in sempit) + ".")
         raise ValueError(
-            f"[{name}] tata letak gagal: axes menciut ke nol — tinggi baris "
+            f"[{name}] tata letak gagal: axes menciut ke nol, tinggi baris "
             f"tidak cukup untuk label dan judul panelnya.{petunjuk} "
             "Naikkan row_heights_mm, atau kurangi dekorasi panel.")
     return True
@@ -2094,8 +2094,8 @@ def panel_crops(fig, pad_px=6):
     lalu potong dan LIHAT tiap panel:
 
         paths = save_figure(fig, "fig2")
-        for huruf, box in panel_crops(fig).items():
-            host.view_image(paths[-1], crop=box)
+        for p in save_panel_crops(fig, paths[-1]):
+            ...   # buka tiap PNG potongan (di Claude Code: tool Read) dan lihat
 
     Kotak diambil dari tight bbox tiap axes (termasuk label dan judulnya),
     dinormalkan terhadap ukuran kanvas.
@@ -2118,17 +2118,42 @@ def panel_crops(fig, pad_px=6):
         x0 = max((bb.x0 - pad_px) / W, 0.0)
         x1 = min((bb.x1 + pad_px) / W, 1.0)
         # Koordinat crop dihitung dari ATAS gambar (konvensi pustaka gambar),
-        # sedangkan bbox matplotlib dari bawah — karena itu dibalik.
+        # sedangkan bbox matplotlib dari bawah, karena itu dibalik.
         y0 = max(1.0 - (bb.y1 + pad_px) / H, 0.0)
         y1 = min(1.0 - (bb.y0 - pad_px) / H, 1.0)
         out[nama] = (x0, y0, x1, y1)
     return out
 
 
+def save_panel_crops(fig, png_path, outdir=None, pad_px=6):
+    """Tulis potongan PNG per panel dari berkas PNG figur, untuk cek perseptual.
+
+    Kembalikan daftar path potongan (`<stem>_crop_<panel>.png`). Setiap berkas
+    dibuka dan DILIHAT satu per satu; skrip tidak menilai isinya. Hanya memakai
+    matplotlib, tanpa dependensi tambahan.
+    """
+    import os
+    import matplotlib.image as mpimg
+    img = mpimg.imread(png_path)
+    h, w = img.shape[:2]
+    outdir = outdir or os.path.dirname(png_path) or "."
+    stem = os.path.splitext(os.path.basename(png_path))[0]
+    paths = []
+    for nama, (x0, y0, x1, y1) in panel_crops(fig, pad_px=pad_px).items():
+        r0, r1 = int(round(y0 * h)), int(round(y1 * h))
+        c0, c1 = int(round(x0 * w)), int(round(x1 * w))
+        if r1 <= r0 or c1 <= c0:
+            continue
+        out = os.path.join(outdir, f"{stem}_crop_{nama}.png")
+        mpimg.imsave(out, img[r0:r1, c0:c1])
+        paths.append(out)
+    return paths
+
+
 def check_overlaps(fig, name="figure", verbose=True):
     """Cek geometris: teks bertumpang, teks menabrak spine, teks keluar kanvas.
 
-    Kembalikan dict temuan. Ini BUKAN pengganti melihat gambarnya — label
+    Kembalikan dict temuan. Ini BUKAN pengganti melihat gambarnya; label
     berkontras rendah, penunjuk yang menyilang, dan warna yang tertukar hanya
     tertangkap mata (aturan 9.2).
     """
@@ -2175,7 +2200,7 @@ def check_overlaps(fig, name="figure", verbose=True):
     # AMAN bila savefig memakai bbox_inches="tight" (kanvas diperluas saat
     # menyimpan). Konsekuensinya berbeda, jadi dilaporkan sebagai dua kategori:
     # dengan tight, meluber hanya berarti lebar fisik figur bertambah dari yang
-    # dirancang — figcheck.py yang menangkap dampaknya pada dpi efektif.
+    # dirancang, figcheck.py yang menangkap dampaknya pada dpi efektif.
     pad = 0.5
     fb = fig.bbox
     lubar = [t.get_text() for t, bt in texts
@@ -2195,7 +2220,7 @@ def check_overlaps(fig, name="figure", verbose=True):
                     print(f"[{name}] {k}: {v[:8]}{' …' if len(v) > 8 else ''}")
         if tight and lubar:
             print(f"[{name}] catatan: {len(lubar)} teks melewati kanvas tapi "
-                  f"aman karena savefig bbox='tight' — kanvas melebar saat "
+                  f"aman karena savefig bbox='tight', kanvas melebar saat "
                   f"disimpan, jadi periksa lebar akhirnya dengan figcheck.py")
     return res
 

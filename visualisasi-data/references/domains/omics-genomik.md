@@ -1,4 +1,4 @@
-# Omics — genomik, transkriptomik, proteomik, mikrobiom, filogeni
+# Omics: genomik, transkriptomik, proteomik, mikrobiom, filogeni
 
 Substrat bidang ini: **koordinat genom**, **ruang embedding sel**, **pohon**,
 dan **matriks fitur × sampel**. Skala datanya besar, sehingga aturan utamanya
@@ -13,7 +13,7 @@ adalah memilih apa yang **tidak** digambar.
 | Gen dengan efek + signifikansi | Volcano plot | Ambang FC dan FDR digambar, gen kunci dilabeli |
 | Ekspresi gen × sampel | Heatmap z-score per baris | Dendrogram bila clustering itu hasilnya |
 | Sel individual | UMAP/t-SNE + label klaster | Tanpa tick; klaster dilabeli langsung |
-| Ekspresi gen penanda per klaster | Dot plot (ukuran = % sel, warna = rerata) | Bukan heatmap datar |
+| Ekspresi gen penanda per klaster | Dot plot (ukuran = % sel, warna = rata-rata) | Bukan heatmap datar |
 | Komposisi taksonomi per sampel | Stacked bar relatif + urutan bermakna | Batasi ke top-k + "lainnya" |
 | Jarak antar komunitas | Ordinasi PCoA/NMDS + elips | Sertakan PERMANOVA R² dan p |
 | Kekayaan/keragaman alfa | Box + titik per sampel | Sebutkan kedalaman rarefaksi |
@@ -25,7 +25,7 @@ adalah memilih apa yang **tidak** digambar.
 
 **Manhattan plot memakai koordinat fisik**, bukan indeks SNP berurutan; jarak
 antar-titik membawa makna LD. Garis ambang genome-wide (5×10⁻⁸) digambar dan
-dinyatakan. Sertakan QQ plot dengan λ_GC — Manhattan tanpa QQ mengundang
+dinyatakan. Sertakan QQ plot dengan λ_GC; Manhattan tanpa QQ mengundang
 pertanyaan stratifikasi populasi.
 
 **Volcano: kedua ambang digambar**, dan yang dilabeli hanya gen yang benar-benar
@@ -54,13 +54,13 @@ Enrichment tanpa background eksplisit tidak dapat direproduksi.
 ## Jebakan yang sering lolos
 
 - Heatmap dengan clustering baris tapi tanpa menyebut metrik jarak dan metode
-  linkage — hasilnya berubah drastis antar pilihan.
+  linkage, hasilnya berubah drastis antar pilihan.
 - Volcano dengan sumbu-x fold change linear (harus log2, agar naik dan turun
   simetris).
 - Dot plot enrichment yang diurutkan menurut p, sehingga jalur redundant
   (parent-child GO term) memenuhi panel. Ringkas dulu dengan REVIGO atau
   serupa.
-- Sumbu UMAP dengan tick dan label numerik — tidak bermakna, hapus.
+- Sumbu UMAP dengan tick dan label numerik, tidak bermakna, hapus.
 - Colormap pelangi pada heatmap.
 
 ## Resep

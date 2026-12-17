@@ -1,4 +1,4 @@
-# Neurofisiologi — EEG, MEG, fNIRS, ERP, BCI
+# Neurofisiologi: EEG, MEG, fNIRS, ERP, BCI
 
 Substrat domain ini adalah **kepala**, **sumbu waktu terkunci-stimulus**, dan
 **bidang waktu-frekuensi**. Hampir semua kesalahan visual di bidang ini berasal
@@ -44,12 +44,12 @@ koreksi.
 
 **Sumbu waktu ERP: nol = onset, dan katakan onset apa.** Sertakan periode
 baseline di dalam rentang plot, beri garis vertikal di 0. Konvensi polaritas
-(negatif ke atas) masih dipakai sebagian lab — bila dipakai, **tulis di sumbu**,
+(negatif ke atas) masih dipakai sebagian lab; bila dipakai, **tulis di sumbu**,
 jangan biarkan pembaca menebak.
 
 **Band frekuensi: slot lebar sama dengan rentang Hz di label.** Sumbu log
 frekuensi sungguhan membuat delta (0,5–4 Hz) jadi blok terlebar dan alfa
-(8–13 Hz) salah satu tersempit — menarik mata ke band yang justru tidak
+(8–13 Hz) salah satu tersempit; menarik mata ke band yang justru tidak
 diinterpretasi. Pakai slot sama lebar, tulis "Theta (4–8 Hz)" di ticknya.
 
 **Band yang tidak diinterpretasi digambar arsir tanpa isian** dan dianotasi
@@ -60,7 +60,7 @@ Hadir, tapi terlihat bukan bagian dari argumen.
 digambar menjadi bola benang. Beri ambang (nilai atau top-k setelah koreksi),
 nyatakan ambangnya di caption, dan tebal garis mengkodekan kekuatan.
 
-**Jumlah trial setelah artifact rejection wajib dilaporkan** — di caption atau
+**Jumlah trial setelah artifact rejection wajib dilaporkan**: di caption atau
 panel. Perbedaan jumlah trial antar kondisi adalah confound yang bisa dilihat
 reviewer dari figur.
 
@@ -71,7 +71,7 @@ reviewer dari figur.
   elektrodanya**, dan untuk montase jarang pertimbangkan kontur kasar.
 - Interpolasi menjalar ke luar batas kepala. Gunakan masking lingkaran (sudah
   ditangani `topomap`).
-- Rerata grand-average tanpa sebaran antar-subjek. EEG bervariasi besar antar
+- Rata-rata grand-average tanpa sebaran antar-subjek. EEG bervariasi besar antar
   individu; gambar tiap subjek tipis di belakang, atau pita CI.
 - Kurva decoding tanpa garis chance, atau chance diasumsikan 50% padahal kelas
   tidak seimbang.

@@ -16,8 +16,8 @@ Untuk konvensi kuesioner/Likert dan model regresi umum, lihat juga
 | Peserta **dan** butir pada satu skala | **Peta Wright** (`wright_map`) | Rasch/IRT; menjawab apakah tes menjangkau peserta |
 | Butir: kesulitan × daya beda | Scatter dengan zona penerimaan | Butir bermasalah dilabeli langsung |
 | Peluang jawab benar vs kemampuan | Kurva karakteristik butir (ICC) | Satu kurva per butir, atau kurva informasi tes |
-| Skor pra dan pasca per peserta | Slope plot (`slope_plot`) | Bukan dua bar rerata |
-| Skor lintas beberapa waktu | Spaghetti + rerata model | Menampilkan variasi lintasan |
+| Skor pra dan pasca per peserta | Slope plot (`slope_plot`) | Bukan dua bar rata-rata |
+| Skor lintas beberapa waktu | Spaghetti + rata-rata model | Menampilkan variasi lintasan |
 | Peserta bersarang dalam kelas/sekolah | Caterpillar plot efek acak + CI | Bukti sebaran antar-sekolah, bukan satu ICC |
 | Distribusi skor antar kelas/sekolah | Ridgeline (`ridgeline`) | Bimodalitas terlihat, box plot menyembunyikan |
 | Sebaran nilai vs ambang KKM | Histogram + garis ambang | Perhatikan penumpukan tepat di ambang |
@@ -34,10 +34,10 @@ Untuk konvensi kuesioner/Likert dan model regresi umum, lihat juga
 **Skor mentah bukan skala interval.** Selisih 5 poin di rentang tengah tidak
 sama dengan 5 poin di ujung atas. Bila studi memakai Rasch/IRT, gambarkan pada
 skala logit dan katakan demikian; bila memakai skor mentah, jangan menghitung
-selisih rerata seolah interval tanpa menyebut batasannya.
+selisih rata-rata seolah interval tanpa menyebut batasannya.
 
 **Peta Wright wajib melaporkan kesenjangan dan penjangkauan.** Dua hal yang
-dicari pembaca: (a) apakah sebaran butir menutupi sebaran peserta — butir
+dicari pembaca: (a) apakah sebaran butir menutupi sebaran peserta; butir
 menumpuk di logit 0 sementara peserta di +2 berarti tes terlalu mudah; (b)
 adakah celah pada skala tanpa butir, yaitu rentang kemampuan yang tak terukur.
 `wright_map` mengembalikan keduanya sebagai angka, jadi caption dapat memakai
@@ -51,14 +51,14 @@ siswa.
 **Ukuran efek, bukan hanya p.** Cohen's d atau Hedges' g dengan CI; untuk
 pra-pascates gunakan d yang memperhitungkan korelasi berpasangan dan nyatakan
 mana yang dipakai. Selisih signifikan pada n = 300 bisa berukuran efek
-sepele — dan figur yang hanya menampilkan bintang menyembunyikannya.
+sepele, dan figur yang hanya menampilkan bintang menyembunyikannya.
 
 **Normalized gain punya batas.** Bila memakai N-gain Hake, ingat nilainya tidak
 stabil untuk pretest sangat tinggi (penyebut mengecil). Tampilkan sebaran
-individualnya, bukan hanya rerata kelas.
+individualnya, bukan hanya rata-rata kelas.
 
 **Drop-out digambar, bukan dihapus diam-diam.** Peserta yang tidak mengikuti
-pascates membuat rerata pascates naik seolah membaik. Laporkan jumlahnya dan
+pascates membuat rata-rata pascates naik seolah membaik. Laporkan jumlahnya dan
 apakah analisisnya intention-to-treat atau complete-case.
 
 **Anonimitas peserta.** Jangan menampilkan nama, NIS, atau kombinasi atribut
@@ -67,15 +67,15 @@ konsisten (P01, S03).
 
 ## Jebakan yang sering lolos
 
-- Bar rerata pretest-posttest dua batang dengan error bar SEM: menyembunyikan
+- Bar rata-rata pretest-posttest dua batang dengan error bar SEM: menyembunyikan
   bahwa sebagian siswa justru menurun. Pakai slope plot.
 - Sumbu skor 0–100 dipotong mulai 60 agar selisih tampak besar.
-- Rerata kelas dibandingkan seolah unit independen padahal jumlah kelasnya
+- Rata-rata kelas dibandingkan seolah unit independen padahal jumlah kelasnya
   empat.
 - Nilai dengan dua desimal dari rubrik berskala 1–4.
-- Grafik "peningkatan" yang sebenarnya regresi ke rerata (kelompok dipilih
+- Grafik "peningkatan" yang sebenarnya regresi ke rata-rata (kelompok dipilih
   karena skor awal rendah).
-- Peta Wright tanpa arah skala yang jelas — tulis di sumbu mana ujung "lebih
+- Peta Wright tanpa arah skala yang jelas; tulis di sumbu mana ujung "lebih
   mampu" dan mana "lebih sulit".
 
 ## Resep
@@ -96,13 +96,13 @@ st = wright_map(ax_p, ax_i,
                 item_labels=kode_butir,
                 difficulties=beta,            # kesulitan butir (logit)
                 se=se_butir)
-print(st)   # selisih rerata & kesenjangan terbesar -> pakai di caption
-ax_p.set_title("Butir terkonsentrasi di bawah rerata kemampuan peserta")
+print(st)   # selisih rata-rata & kesenjangan terbesar -> pakai di caption
+ax_p.set_title("Butir terkonsentrasi di bawah rata-rata kemampuan peserta")
 check_overlaps(fig, "fig2")
 save_figure(fig, "fig2_peta_wright")
 ```
 
-Pra-pascates per peserta (bukan bar rerata):
+Pra-pascates per peserta (bukan bar rata-rata):
 
 ```python
 fig, ax = new_figure(width="single", height_ratio=1.1)

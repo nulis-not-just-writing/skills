@@ -43,7 +43,7 @@ kurang. Tunjukkan di mana informasi itu berada **dan** apa yang Anda ubah agar l
 terlihat.
 
 **Analisis tambahan.** Kerjakan bila datanya ada. Laporkan hasilnya apa adanya termasuk
-bila melemahkan temuan — reviewer yang menemukan Anda menyembunyikan hasil analisis yang
+bila melemahkan temuan; reviewer yang menemukan Anda menyembunyikan hasil analisis yang
 ia minta akan merekomendasikan penolakan.
 
 **Data/eksperimen baru.** Lihat bagian negosiasi di bawah.
@@ -78,7 +78,7 @@ Bandingkan dengan yang merusak: *"We strongly disagree. This is beyond the scope
 present study."* Kalimat itu tidak memberi editor satu pun alasan untuk memihak Anda.
 
 **Rasio yang sehat:** tolak sekitar sepersepuluh butir atau kurang. Bila lebih dari itu,
-periksa ulang — kemungkinan besar Anda menolak hal yang sebenarnya bisa dikerjakan
+periksa ulang; kemungkinan besar Anda menolak hal yang sebenarnya bisa dikerjakan
 murah, atau naskahnya memang belum siap untuk jurnal ini.
 
 ## Permintaan data atau eksperimen baru
@@ -114,7 +114,7 @@ salah satu reviewer merasa diabaikan.
 
 Reviewer dan editor membandingkan naskah bertanda. Setiap perubahan yang tidak berasal
 dari satu pun komentar akan terlihat, dan perubahan tak berpenjelasan menimbulkan
-pertanyaan yang tidak perlu — pada kasus terburuk, kecurigaan bahwa Anda diam-diam
+pertanyaan yang tidak perlu; pada kasus terburuk, kecurigaan bahwa Anda diam-diam
 memperbaiki hal yang belum sempat mereka temukan.
 
 Karena itu: **jangan memoles ulang bagian yang tidak dikomentari.** Godaan ini besar,
@@ -143,7 +143,7 @@ sesuatu yang jauh lebih buruk daripada kekeliruan aritmetika.
   rupanya belum cukup jelas". Isinya sama, akibatnya berbeda.
 - **Buang "obviously", "clearly", "as we already stated".** Semuanya berarti "Anda
   kurang teliti membaca".
-- **Jangan mengeluh** soal lamanya review, soal reviewer, atau soal proses — kepada
+- **Jangan mengeluh** soal lamanya review, soal reviewer, atau soal proses, kepada
   editor sekalipun.
 - **Jangan sarkasme.** Tidak ada satu pun yang berhasil.
 - **Jangan mengancam menarik naskah** kecuali Anda memang akan melakukannya.
@@ -151,7 +151,7 @@ sesuatu yang jauh lebih buruk daripada kekeliruan aritmetika.
 
 ## Format berkas surat
 
-- Kutipan komentar reviewer dibedakan secara visual dari jawaban Anda — huruf miring,
+- Kutipan komentar reviewer dibedakan secara visual dari jawaban Anda: huruf miring,
   blok kutipan, atau warna berbeda. Editor memindai; jangan paksa ia membedakan sendiri.
 - Urutan butir **mengikuti urutan reviewer**, bukan prioritas Anda.
 - Pakai penomoran reviewer sendiri, bukan ID internal docket Anda.

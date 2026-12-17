@@ -1,6 +1,6 @@
 # Social Sciences
 
-Rumah asli model CARS dan APA JARS. Ketiga paradigma (kuantitatif, kualitatif, mixed) hidup di sini — **selalu tentukan jenis riset** dan baca file research-types yang sesuai.
+Rumah asli model CARS dan APA JARS. Ketiga paradigma (kuantitatif, kualitatif, mixed) hidup di sini, jadi **selalu tentukan jenis riset** dan baca file research-types yang sesuai.
 
 ## Ciri struktur
 - IMRaD dengan **Literature Review sebagai section tersendiri** yang memuat **kerangka teoretis** eksplisit.

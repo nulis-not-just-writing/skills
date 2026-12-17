@@ -12,7 +12,7 @@ menegakkan: "pertahankan suara penulis" dan "JANGAN mengubah angka sendiri, lapo
 untuk dikonfirmasi penulis". Penyuntingan anti-AI bersifat mengurangi: buang penandanya,
 pertahankan kalimat penulisnya. Tapi model yang diminta "buat ini terdengar manusiawi"
 juga akan menulis ulang paragraf yang sebenarnya tidak bermasalah, dan hasilnya cukup
-lancar sehingga kehilangannya tak terlihat saat ditinjau — suara penulis lenyap dan tak
+lancar sehingga kehilangannya tak terlihat saat ditinjau; suara penulis lenyap dan tak
 seorang pun bisa menunjuk kalimat tempat ia hilang.
 
 Penyuntingan pola-demi-pola menyentuh sebagian kecil kata; penulisan ulang menyeluruh
@@ -22,19 +22,19 @@ memercayai bahwa penyuntingannya sudah menahan diri.
 Vonis:
   ANGKA_BERGESER   (Mayor) jumlah kemunculan sebuah token angka berubah.
   SITASI_HILANG    (Mayor) sitasi yang ada sebelum penyuntingan tidak ada sesudahnya.
-  JEJAK_SUNTING_BESAR (Minor) lebih dari --warn-pct kata berubah — baca ulang diff-nya.
+  JEJAK_SUNTING_BESAR (Minor) lebih dari --warn-pct kata berubah; baca ulang diff-nya.
 
 MENGAPA DUA YANG PERTAMA MENGIKAT DAN YANG KETIGA TIDAK
 Dua yang pertama adalah janji eksplisit SKILL.md, jadi pelanggarannya tak ambigu.
 Persentase jejak tidak punya dasar sekuat itu. Diukur pada fixture versi asal, sapuan
-anti-AI yang BENAR pada satu Discussion yang menggelembung mengubah 61% token kata —
+anti-AI yang BENAR pada satu Discussion yang menggelembung mengubah 61% token kata;
 karena mengganti paragraf limitasi dan simpulan yang formulaik memang menulis ulang
 paragraf utuh. Ambang keras akan menggagalkan justru penyuntingan yang diminta. Jadi
 persentasenya dilaporkan supaya manusia bisa menyadari angka yang janggal; ia bukan
 bukti penyuntingan berlebihan dengan sendirinya, dan defaultnya sengaja longgar.
 
 Dibatasi agar positif palsunya rendah:
-  * Perbandingan pada token KATA, bukan karakter — perbaikan tanda baca saja
+  * Perbandingan pada token KATA, bukan karakter; perbaikan tanda baca saja
     (em-dash -> kurung, curly quote -> lurus) nyaris tidak menggerakkan angkanya.
   * Penanda sitasi dibuang sebelum ekstraksi angka, jadi nomor rujukan diperiksa
     sekali sebagai sitasi dan tidak lagi sebagai angka.
@@ -139,13 +139,13 @@ def main(argv=None) -> int:
             "pesan": (f"{berubah_pct}% token kata berubah (ambang penasihat {args.warn_pct}%). "
                       "Sapuan anti-AI yang menyeluruh bisa sah mencapai angka ini ketika paragraf "
                       "limitasi atau simpulan yang formulaik memang harus diganti; baca ulang diff-nya "
-                      "dan pastikan argumen penulis — bukan sekadar pilihan katanya — selamat."),
+                      "dan pastikan argumen penulis, bukan sekadar pilihan katanya, selamat."),
         })
     if selisih_angka:
         vonis.append({
             "vonis": "ANGKA_BERGESER", "tingkat": "Mayor", "token": selisih_angka[:40],
             "pesan": (f"{len(selisih_angka)} token angka berubah jumlah kemunculannya. "
-                      "Penyuntingan tidak boleh pernah mengubah angka — laporkan ke penulis, "
+                      "Penyuntingan tidak boleh pernah mengubah angka; laporkan ke penulis, "
                       "jangan perbaiki sendiri."),
         })
     if selisih_sitasi:
@@ -168,7 +168,7 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(amplop, indent=2, ensure_ascii=False))
     else:
-        print(f"\nFIDELITAS SUNTINGAN — {args.sebelum.name} -> {args.sesudah.name}")
+        print(f"\nFIDELITAS SUNTINGAN: {args.sebelum.name} -> {args.sesudah.name}")
         print("=" * 62)
         print(f"  {berubah_pct}% kata berubah ({len(_kata(a_raw))} -> {len(_kata(b_raw))} kata)")
         for v in vonis:

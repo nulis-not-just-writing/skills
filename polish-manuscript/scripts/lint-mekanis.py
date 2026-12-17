@@ -2,12 +2,12 @@
 """
 Lint mekanis naskah: memeriksa konvensi yang bisa diperiksa mesin (dimensi 7).
 
-Diadaptasi dari lint_consistency.py milik medsci-skills (MIT, Aperivue) — lihat
+Diadaptasi dari lint_consistency.py milik medsci-skills (MIT, Aperivue); lihat
 NOTICE.md di akar repo. Perubahan dari versi asal:
   - keluaran dalam bahasa Indonesia, mengikuti gaya laporan sweep.py
   - membaca .tex langsung (nomor baris tetap cocok dengan sumber), .docx lewat pandoc
   - kosakata medis diganti kosakata lintas bidang (pendidikan, sosial, teknik)
-  - tambahan cek 9: desimal koma — galat khas penulis Indonesia yang menulis
+  - tambahan cek 9: desimal koma; galat khas penulis Indonesia yang menulis
     naskah berbahasa Inggris ("p = 0,05" alih-alih "p = 0.05")
 
 Yang diperiksa:
@@ -21,9 +21,10 @@ Yang diperiksa:
   7. Satuan       - tidak ada spasi antara nilai dan satuan (5mg)
   8. Pemisah ribuan - judul tabel/gambar memakai pemisah berbeda dari badan naskah
   9. Desimal koma - koma dipakai sebagai pemisah desimal di naskah Inggris
+ 10. Em-dash     - setiap em-dash (U+2014; di .tex juga `---`) di dalam prosa
 
 Script ini TIDAK PERNAH menulis ulang teks, mengubah angka, menyunting sitasi, atau
-menilai isi ilmiah — hanya melaporkan. Urutan keluarannya stabil (deterministik),
+menilai isi ilmiah, hanya melaporkan. Urutan keluarannya stabil (deterministik),
 jadi bisa dipakai sebagai pemeriksa regresi.
 
 Pemakaian:
@@ -54,7 +55,7 @@ ABBR_WHITELIST = {
 
 # Keluarga ejaan US <-> UK: bentuk kanonik "us" -> regex yang cocok dengan varian UK.
 #
-# CATATAN PRESISI (dari versi asal, dipertahankan) — jangan "sederhanakan" empat
+# CATATAN PRESISI (dari versi asal, dipertahankan); jangan "sederhanakan" empat
 # yang pertama kembali menjadi `\w*`. Keluarga -ise/-ize bertabrakan dengan kata yang
 # IDENTIK di kedua dialek, dan pencocokan sufiks yang rakus menghitungnya sebagai
 # bukti UK:
@@ -148,9 +149,9 @@ PVAL_RE = re.compile(r"(?<![A-Za-z])([Pp])\s*([=<>])\s*(0?\.\d+|\d+\.\d+|\.\d+)"
 SMALL_NUM_RE = re.compile(r"(?<![\w.=<>+\-/])([1-9])\s+([a-z]{3,})")
 
 # Digit yang MENAMAI sesuatu bukan kuantitas terhitung, dan mengejanya justru salah.
-# "type 2 diabetes" bukan "type two diabetes" — begitu pula Grade 3, Tahap 4, Item 7,
+# "type 2 diabetes" bukan "type two diabetes"; begitu pula Grade 3, Tahap 4, Item 7,
 # Tabel 2, Gambar 1. Aturan ini semula menyala pada semuanya. Jadi kata penanda di
-# depannya — bukan digitnya — yang menentukan.
+# depannya, bukan digitnya, yang menentukan.
 #
 # Sengaja dikunci pada kata SEBELUMNYA, bukan pada yang mengikuti: "8 participants" dan
 # "3 themes" adalah hitungan dan tetap harus ditandai, padahal dari sisi kanan bentuknya
@@ -189,7 +190,7 @@ def baca_baris(path):
     """Kembalikan (daftar_baris, catatan_sumber).
 
     .md/.txt/.tex dibaca langsung supaya nomor baris tetap cocok dengan berkas sumber
-    yang akan disunting penulis. Untuk .tex, komentar dan matematika diganti spasi —
+    yang akan disunting penulis. Untuk .tex, komentar dan matematika diganti spasi;
     panjang barisnya dipertahankan agar nomor baris tidak bergeser.
     .docx dan kawan-kawannya lewat pandoc; nomor barisnya milik hasil konversi.
     """
@@ -210,7 +211,7 @@ def baca_baris(path):
     except subprocess.CalledProcessError as e:
         sys.exit(f"Error: pandoc gagal membaca {path}\n{e.stderr.strip()}")
     md = re.sub(r"\\([\[\]()*_$<>\"'.,\-~^@%&{}|!?:;+=/])", r"\1", out.stdout)
-    return md.splitlines(), "lewat pandoc — NOMOR BARIS milik hasil konversi, bukan berkas sumber"
+    return md.splitlines(), "lewat pandoc; NOMOR BARIS milik hasil konversi, bukan berkas sumber"
 
 
 def _bersihkan_tex(baris):
@@ -282,7 +283,7 @@ def cek_ejaan(lines):
 
 
 def cek_rentang_angka(lines):
-    return [(i, f'"{m.group(0)}" — pakai en-dash untuk rentang angka ({m.group(1)}–{m.group(2)})')
+    return [(i, f'"{m.group(0)}": pakai en-dash untuk rentang angka ({m.group(1)}–{m.group(2)})')
             for i, line in enumerate(lines, 1) for m in NUM_RANGE_RE.finditer(line)]
 
 
@@ -307,9 +308,9 @@ def cek_nilai_p(lines):
         except ValueError:
             num = None
         if num is not None and num == 0:
-            out.append((i, f'"{raw}" — nilai p tidak mungkin tepat 0; laporkan sebagai {letter} < .001'))
+            out.append((i, f'"{raw}": nilai p tidak mungkin tepat 0; laporkan sebagai {letter} < .001'))
         if letter != dominan:
-            out.append((i, f'"{raw}" — kapitalisasi tidak konsisten (naskah memakai "{dominan}")'))
+            out.append((i, f'"{raw}": kapitalisasi tidak konsisten (naskah memakai "{dominan}")'))
     return out, dominan
 
 
@@ -336,12 +337,12 @@ def cek_angka_kecil(lines):
                 continue
             if DESIGNATOR_RE.search(line[: m.start(1)]):
                 continue
-            out.append((i, f'"{m.group(1)} {word}" — eja angka satu digit di dalam prosa'))
+            out.append((i, f'"{m.group(1)} {word}": eja angka satu digit di dalam prosa'))
     return out
 
 
 def cek_satuan(lines):
-    return [(i, f'"{m.group(0)}" — beri spasi antara nilai dan satuan ({m.group(1)} {m.group(2)})')
+    return [(i, f'"{m.group(0)}": beri spasi antara nilai dan satuan ({m.group(1)} {m.group(2)})')
             for i, line in enumerate(lines, 1) for m in UNIT_RE.finditer(line)]
 
 
@@ -368,7 +369,7 @@ def cek_pemisah_ribuan(lines):
 
 
 def cek_desimal_koma(lines):
-    """Koma sebagai pemisah desimal — galat khas penulis Indonesia yang menulis
+    """Koma sebagai pemisah desimal; galat khas penulis Indonesia yang menulis
     naskah berbahasa Inggris. Hanya menyala pada 1-2 digit di belakang koma;
     pemisah ribuan yang sah selalu tepat 3 digit, jadi tidak tertangkap di sini."""
     out = []
@@ -376,9 +377,31 @@ def cek_desimal_koma(lines):
         for m in DECIMAL_COMMA_RE.finditer(line):
             konteks = line[max(0, m.start() - 24): m.start()]
             statistik = bool(STAT_CONTEXT_RE.search(konteks))
-            catatan = " — konteks statistik, hampir pasti galat" if statistik else ""
-            out.append((i, f'"{m.group(0)}" — koma dipakai sebagai pemisah desimal; '
+            catatan = ", konteks statistik, hampir pasti galat" if statistik else ""
+            out.append((i, f'"{m.group(0)}": koma dipakai sebagai pemisah desimal; '
                            f'naskah berbahasa Inggris memakai titik ({m.group(1)}.{m.group(2)}){catatan}'))
+    return out
+
+
+EM_DASH_RE = re.compile("\u2014")
+TEX_EM_DASH_RE = re.compile(r"(?<!-)---(?!-)")
+
+
+def cek_em_dash(lines, tex=False):
+    """Em-dash di prosa naskah: target nol (ai-stylometry-flags.md §4a). Setiap
+    kemunculan dilaporkan; dua pengecualian yang sah (judul karya yang disitasi
+    verbatim, gaya rumah jurnal yang mewajibkannya) diputuskan dengan membaca."""
+    out = []
+    for i, line in enumerate(lines, 1):
+        n = len(EM_DASH_RE.findall(line))
+        if tex:
+            n += len(TEX_EM_DASH_RE.findall(line))
+        if n:
+            potongan = line.strip()
+            if len(potongan) > 70:
+                potongan = potongan[:67] + "..."
+            out.append((i, f'{n} em-dash: "{potongan}". Ganti dengan koma, tanda kurung, '
+                           f'atau pecah kalimatnya, kecuali di judul karya yang disitasi verbatim'))
     return out
 
 
@@ -395,12 +418,13 @@ KATEGORI = [
     ("7. Satuan", "satuan"),
     ("8. Pemisah ribuan (judul vs badan)", "pemisah_ribuan"),
     ("9. Desimal koma", "desimal_koma"),
+    ("10. Em-dash dalam prosa", "em_dash"),
 ]
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Lint mekanis naskah — konvensi yang bisa diperiksa mesin (dimensi 7).")
+        description="Lint mekanis naskah: konvensi yang bisa diperiksa mesin (dimensi 7).")
     ap.add_argument("path", help="Naskah (.tex/.md/.txt/.docx/...)")
     ap.add_argument("--strict", action="store_true", help="exit 1 bila ada temuan")
     ap.add_argument("--json", action="store_true", help="keluarkan JSON mentah")
@@ -424,6 +448,7 @@ def main(argv=None):
         "satuan": cek_satuan(lines),
         "pemisah_ribuan": cek_pemisah_ribuan(lines),
         "desimal_koma": cek_desimal_koma(lines),
+        "em_dash": cek_em_dash(lines, tex=path.suffix.lower() == ".tex"),
     }
     total = sum(len(v) for v in hasil.values())
 
@@ -436,7 +461,7 @@ def main(argv=None):
                        for k, v in hasil.items()},
         }, indent=2, ensure_ascii=False))
     else:
-        print(f"\nLINT MEKANIS — {path.name}")
+        print(f"\nLINT MEKANIS: {path.name}")
         print("=" * 62)
         print(f"  sumber baris: {sumber}")
         if dominan_ejaan:
@@ -456,7 +481,7 @@ def main(argv=None):
         print("\n" + "-" * 62)
         print(f"Total {total} temuan di {sum(1 for v in hasil.values() if v)} kategori.")
         print("Temuan di atas mekanis, bukan penilaian. Konvensi jurnal target menang")
-        print("bila berbeda — periksa author guidelines sebelum menerapkan.")
+        print("bila berbeda; periksa author guidelines sebelum menerapkan.")
 
     return 1 if (args.strict and total) else 0
 

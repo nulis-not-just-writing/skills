@@ -1,4 +1,4 @@
-# Lingkungan dan Geosains — hidrologi, iklim, tanah, oseanografi, geologi
+# Lingkungan dan Geosains: hidrologi, iklim, tanah, oseanografi, geologi
 
 Substrat bidang ini: **kedalaman/ketinggian**, **waktu bersiklus**, **penampang
 melintang**, dan **peta**. Dua konvensi yang paling sering dilanggar orang luar
@@ -33,13 +33,13 @@ atmosfer, sebaliknya.
 baseline tidak punya arti, dan angkanya berubah bila baselinenya berubah.
 Colormap divergen berpusat nol.
 
-**Data berarah pakai statistik sirkular.** Rerata aritmetik dari 350° dan 10°
-adalah 180°, yang salah arah. Gunakan wind rose atau rerata vektor.
+**Data berarah pakai statistik sirkular.** Rata-rata aritmetik dari 350° dan 10°
+adalah 180°, yang salah arah. Gunakan wind rose atau rata-rata vektor.
 
-**Siklus musiman ditampilkan sebelum tren.** Rerata tahunan dari data yang
+**Siklus musiman ditampilkan sebelum tren.** Rata-rata tahunan dari data yang
 puncaknya bergeser musim menyembunyikan justru mekanismenya.
 
-**Periode ulang digambar pada sumbu probabilitas** (Gumbel/log), bukan linear —
+**Periode ulang digambar pada sumbu probabilitas** (Gumbel/log), bukan linear;
 inilah yang membuat garis frekuensi banjir dapat diekstrapolasi secara visual.
 Sertakan pita ketidakpastian; ekstrapolasi 100 tahun dari 30 tahun rekaman punya
 CI yang lebar dan itu harus terlihat.

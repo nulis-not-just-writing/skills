@@ -1,8 +1,8 @@
-# revisi — after the editor's decision
+# revisi: after the editor's decision
 
 *[Baca dalam bahasa Indonesia](id/revisi.md)*
 
-**v1.3.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.3.0.zip)
+**v1.4.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/revisi-1.4.0.zip)
 
 Handles the revision after an editorial decision: breaking reviewer comments into trackable items,
 deciding which to act on and which to decline, writing the response letter, and checking it is
@@ -30,7 +30,7 @@ one reviewer with the stronger argument. What is weighed is the argument.
 **Symmetry of the burden of proof** applies: the burden for declining is exactly as heavy as the
 burden for accepting. "It is a lot of work" is not a reason; neither is "I felt awkward saying no".
 
-And **register is independent of severity** — declining a major request does not call for more
+And **register is independent of severity**: declining a major request does not call for more
 pleading language, and accepting a minor one does not license a dismissive tone.
 
 ### The most expensive failure at this stage
@@ -39,7 +39,15 @@ pleading language, and accepting a minor one does not license a dismissive tone.
 for them in the manuscript and will not find them. Claims are written only for changes that exist.
 
 The companion rule matters just as much: the editor must be able to **find** the change. Give a
-page, a line, or a section name — not "this has been corrected".
+page, a line, or a section name, not "this has been corrected".
+
+**What changed in 1.4.0.** A revision does only what was asked. Every action traces back to a
+verbatim reviewer quote; where a reviewer offers alternatives the lighter one is taken; untouched
+baseline text is not re-verified or re-polished; and the previous submission's template is copied
+exactly. Each round lives in its own folder (`Review_R2/`), with earlier rounds read-only. Deadlines
+and team capacity are the author's business, so the skill no longer proposes extensions. Two new
+phases are covered: after acceptance (only what the acceptance letter asks) and proofs (substantive
+corrections only, every composition query answered).
 
 ## When to use it
 
@@ -64,7 +72,7 @@ language, and accepting a minor one does not license dismissiveness.
 ## When a reviewer demands the RQ change
 
 That is **structural** work, not text revision. Go back to `nulis` in audit mode before the
-response letter is written — answering a structural comment with a patched paragraph shows.
+response letter is written; answering a structural comment with a patched paragraph shows.
 
 ---
 

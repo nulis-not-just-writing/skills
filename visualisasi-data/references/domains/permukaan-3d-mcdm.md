@@ -10,7 +10,7 @@ Ditambah bagian kedua untuk MCDM secara umum, yang strukturnya berbeda:
 
 ---
 
-## Bagian A — Dua input kontinu → satu luaran
+## Bagian A: Dua input kontinu → satu luaran
 
 ### Bentuk kanonik
 
@@ -27,7 +27,7 @@ Ditambah bagian kedua untuk MCDM secara umum, yang strukturnya berbeda:
 
 Ini aturan utama bagian ini, dan alasannya perseptual bukan selera:
 
-- Permukaan 3D menyampaikan **bentuk** dengan baik — kelengkungan, punggungan,
+- Permukaan 3D menyampaikan **bentuk** dengan baik: kelengkungan, punggungan,
   pelana, ada-tidaknya interaksi antar input.
 - Permukaan 3D **buruk untuk membaca nilai**: sudut pandang menyembunyikan
   bagian belakang, perspektif membuat dua tinggi yang sama tampak berbeda, dan
@@ -42,13 +42,13 @@ dengan satu permukaan 3D besar.
 ### Aturan wajib
 
 **Catat sudut pandang** (`elev`, `azim`). Sudut pandang mengubah kesimpulan yang
-bisa ditarik pembaca — punggungan bisa tersembunyi di balik puncak. `surface_pair`
+bisa ditarik pembaca, punggungan bisa tersembunyi di balik puncak. `surface_pair`
 mencantumkannya otomatis sebagai judul kecil. Bila memilih sudut non-default,
 sebutkan alasannya di caption.
 
 **Gambar titik yang benar-benar diamati** (`data_points=`) bila permukaannya
 hasil model, interpolasi, atau sistem aturan. Tanpa itu pembaca tidak bisa
-membedakan wilayah yang didukung data dari ekstrapolasi — dan permukaan halus
+membedakan wilayah yang didukung data dari ekstrapolasi, dan permukaan halus
 selalu *terlihat* seperti didukung data di seluruh bidangnya. Ini kesalahan
 paling sering pada figur RSM: permukaan kuadratik mulus dari 13 titik
 Box-Behnken, digambar tanpa satu pun titik itu terlihat.
@@ -56,7 +56,7 @@ Box-Behnken, digambar tanpa satu pun titik itu terlihat.
 **Sumbu-z tidak boleh melewati rentang yang mungkin.** Akurasi tidak bisa
 negatif, proporsi tidak bisa > 1, skor kompetensi tidak bisa di luar skalanya.
 Bila model kuadratik mengekstrapolasi ke luar rentang sah, potong permukaannya
-(mask) atau nyatakan batas validitas — jangan gambar nilai yang mustahil.
+(mask) atau nyatakan batas validitas; jangan gambar nilai yang mustahil.
 
 **Hindari sumbu log pada panel 3D.** Tick minor log berdesakan dan tidak
 terbaca pada proyeksi miring. Bila salah satu input berskala log (learning rate,
@@ -71,7 +71,7 @@ bertanda relatif suatu acuan.
 
 **Optimum ditandai di kedua panel** dengan nilainya. `surface_pair(optimum="max")`
 menandai otomatis dan mengembalikan `(x, y, z)`-nya, sehingga angka di caption
-dan di teks dapat diambil dari nilai yang sama — bukan diketik ulang.
+dan di teks dapat diambil dari nilai yang sama, bukan diketik ulang.
 
 ### Jebakan yang sering lolos
 
@@ -80,10 +80,10 @@ dan di teks dapat diambil dari nilai yang sama — bukan diketik ulang.
   mendukung narasi tersembunyi di belakang.
 - Sumbu-z tanpa satuan, atau "Nilai" sebagai label.
 - Permukaan fuzzy digambar seolah hasil pengukuran; ia adalah **luaran sistem
-  aturan** — labeli demikian.
+  aturan**, labeli demikian.
 - Wireframe rapat pada grid 100×100 yang menjadi bidang hitam saat dicetak;
   pakai `rstride`/`cstride` atau grid lebih kasar.
-- Dua permukaan ditumpuk dalam satu axes 3D — nyaris selalu tidak terbaca; pakai
+- Dua permukaan ditumpuk dalam satu axes 3D; nyaris selalu tidak terbaca; pakai
   dua panel atau permukaan selisih.
 
 ### Resep
@@ -109,15 +109,15 @@ save_figure(fig, "fig4_permukaan_kompetensi", dpi=330)
 ```
 
 `surface_pair` menonaktifkan `constrained_layout` dan menempatkan kedua panel
-secara eksplisit — matplotlib tidak dapat menghitung ukuran axes 3D dan akan
+secara eksplisit; matplotlib tidak dapat menghitung ukuran axes 3D dan akan
 menciutkannya ke nol. Buat figure-nya **tanpa** `constrained_layout=True`.
 
 ---
 
-## Bagian B — MCDM: banyak alternatif × banyak kriteria
+## Bagian B: MCDM: banyak alternatif × banyak kriteria
 
 Struktur ini berbeda dan lebih sering salah digambar. Skor TOPSIS/AHP/SAW/
-PROMETHEE rutin disajikan sebagai tabel panjang atau bar peringkat — keduanya
+PROMETHEE rutin disajikan sebagai tabel panjang atau bar peringkat; keduanya
 menyembunyikan hal yang justru dicari analisis MCDM: **di mana trade-off-nya**.
 
 ### Bentuk kanonik
@@ -131,7 +131,7 @@ menyembunyikan hal yang justru dicari analisis MCDM: **di mana trade-off-nya**.
 | Perbandingan berpasangan (AHP) | Heatmap matriks + CR | Consistency Ratio wajib dilaporkan |
 | Dominasi antar alternatif | Scatter dua kriteria + front Pareto | Alternatif terdominasi ditandai |
 | Kesepakatan beberapa metode MCDM | Bump chart peringkat antar metode | Peringkat sering berbeda antar metode |
-| Bobot dari beberapa pakar | Titik per pakar + rerata | Bukan hanya rerata bobot |
+| Bobot dari beberapa pakar | Titik per pakar + rata-rata | Bukan hanya rata-rata bobot |
 
 ### Aturan wajib
 
@@ -140,7 +140,7 @@ baik" harus berlaku di semua sumbu. `parallel_coordinates(higher_better=[...])`
 membalik kriteria biaya dan menandainya `↓` pada label.
 
 **Rentang mentah tiap sumbu ditampilkan.** Koordinat paralel ternormalisasi tanpa
-rentang membuat pembaca tidak bisa memulihkan nilai aslinya — dan normalisasi
+rentang membuat pembaca tidak bisa memulihkan nilai aslinya, dan normalisasi
 min-maks membuat selisih 0,3 poin tampak sama besar dengan selisih 30 poin bila
 rentangnya sempit. Helper mencantumkannya di label tick.
 
@@ -158,7 +158,7 @@ urutan kriteria diubah, dan sumbu radial sulit dibaca. Bila konvensi jurnal
 target menuntutnya, gambar bentuk yang benar sebagai figur utama, **beri tahu
 user** bahwa konvensi bidangnya berbeda, dan biarkan dia yang memutuskan.
 
-**Skala normalisasi disebutkan** (min-maks, vektor, atau linear sum) — hasil
+**Skala normalisasi disebutkan** (min-maks, vektor, atau linear sum); hasil
 peringkat berbeda antar pilihan, dan itu bagian dari metode.
 
 ### Jebakan yang sering lolos
@@ -167,7 +167,7 @@ peringkat berbeda antar pilihan, dan itu bagian dari metode.
   metode berbobot subjektif.
 - Alternatif diurutkan menurut abjad/kode, bukan menurut peringkat.
 - Consistency Ratio AHP tidak dilaporkan (ambang lazim CR < 0,1).
-- Koordinat paralel dengan 40 alternatif tanpa penonjolan — jadi bola benang.
+- Koordinat paralel dengan 40 alternatif tanpa penonjolan, jadi bola benang.
   Pakai `focal=` untuk menonjolkan yang dibahas, sisanya abu-abu.
 - Peringkat dari beberapa metode MCDM ditampilkan sebagai tabel, padahal
   perbedaannya justru layak dibahas.
@@ -192,6 +192,6 @@ save_figure(fig, "fig3_mcdm_profil")
 ```
 
 Untuk sensitivitas dua bobot sekaligus, hitung skor pada grid `(w1, w2)` lalu
-pakai `surface_pair` dari Bagian A — atau, bila yang menarik adalah **alternatif
+pakai `surface_pair` dari Bagian A, atau, bila yang menarik adalah **alternatif
 mana yang menang** di tiap kombinasi bobot, gambar peta wilayah kemenangan
 (`ax.contourf` dengan indeks pemenang dan colormap kategorikal).

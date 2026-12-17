@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deteksi redundansi antar-section dan ketergantungan antar-section — penopang dimensi 1 dan 6.
+Deteksi redundansi antar-section dan ketergantungan antar-section, penopang dimensi 1 dan 6.
 
 MENGAPA INI ADA
 Dua cacat lolos dari kedua skill dalam rantai ini, dan keduanya baru tertangkap mata
@@ -22,7 +22,7 @@ APA YANG DIPERIKSA, DAN MENGAPA BEGITU
   * RUJUKAN_MAJU. Section yang merujuk section SESUDAHNYA. Ini satu-satunya arah
     rujukan yang tak ambigu salahnya: Methods yang harus menunjuk Results untuk
     membenarkan keputusannya sendiri berarti Methods tidak berdiri sendiri. Rujukan
-    mundur ("seperti dilaporkan di atas") tidak dihakimi — itu navigasi wajar.
+    mundur ("seperti dilaporkan di atas") tidak dihakimi; itu navigasi wajar.
   * FRASA_LINTAS_SECTION. Rangkaian >= --ngram kata yang muncul di lebih dari satu
     section. Pengulangan DI DALAM satu section sering disengaja (frasa tematik yang
     diulang untuk penekanan) dan karena itu tidak dihakimi; pengulangan ANTAR-section
@@ -134,7 +134,7 @@ def peran(judul: str) -> str | None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Deteksi redundansi antar-section dan rujukan maju — dimensi 1 dan 6.")
+        description="Deteksi redundansi antar-section dan rujukan maju, dimensi 1 dan 6.")
     ap.add_argument("path", help="Naskah (.tex/.md/.txt/.docx)")
     ap.add_argument("--ngram", type=int, default=8, help="panjang frasa yang dianggap berulang (default 8)")
     ap.add_argument("--json", action="store_true", help="cetak JSON ke stdout")
@@ -241,7 +241,7 @@ def main(argv=None) -> int:
         if args.out: args.out.write_text(teks, encoding="utf-8")
         if args.json: print(teks)
     else:
-        print(f"REDUNDANSI & KETERGANTUNGAN SECTION — {path.name}")
+        print(f"REDUNDANSI & KETERGANTUNGAN SECTION: {path.name}")
         print("=" * 62)
         print(f"  section terdeteksi ..... {stat['jumlah_section']}")
         print(f"  rujukan silang ......... {stat['rujukan_silang']}  "

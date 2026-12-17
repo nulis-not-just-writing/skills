@@ -1,13 +1,13 @@
-# NOTICE — karya pihak ketiga di dalam skill `submit`
+# NOTICE: karya pihak ketiga di dalam skill `submit`
 
 Skill ini memuat karya pihak ketiga. Pemberitahuan di bawah wajib ikut pada setiap salinan
 dan distribusi ulang.
 
-## Disalin apa adanya — MIT
+## Disalin apa adanya: MIT
 
-- Sumber: `Aperivue/medsci-skills` — https://github.com/Aperivue/medsci-skills
+- Sumber: `Aperivue/medsci-skills`, https://github.com/Aperivue/medsci-skills
 - Pemegang hak: Aperivue (https://aperivue.com), 2026
-- Lisensi: **MIT** — mengizinkan pemakaian, modifikasi, dan distribusi ulang dengan
+- Lisensi: **MIT**; mengizinkan pemakaian, modifikasi, dan distribusi ulang dengan
   mempertahankan pemberitahuan hak cipta
 
 Seluruh berkas di `scripts/hulu/` tidak diubah sama sekali, supaya pembaruan dari hulu dapat

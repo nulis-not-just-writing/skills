@@ -3,8 +3,8 @@
 Struktur venue-driven, sering **bukan IMRaD murni**: Introduction → Background/Motivation → Design/Approach → Implementation → **Evaluation** → Related Work (menjelang akhir) → Conclusion. Untuk paper eksperimental sistem, "Evaluation" menggantikan "Results".
 
 ## Ciri khas per section
-- **Introduction**: tutup dengan **daftar kontribusi eksplisit** — "The contributions of this paper are: (1)..., (2)..., (3)...". Klaim harus terukur dan terverifikasi di Evaluation.
-- **Related Work di belakang**: fungsinya **diferensiasi**, bukan review — satu paragraf per keluarga pendekatan, tiap paragraf ditutup "unlike these, our approach...". Boleh di depan bila bidangnya menuntut konteks lebih dulu.
+- **Introduction**: tutup dengan **daftar kontribusi eksplisit**: "The contributions of this paper are: (1)..., (2)..., (3)...". Klaim harus terukur dan terverifikasi di Evaluation.
+- **Related Work di belakang**: fungsinya **diferensiasi**, bukan review. Satu paragraf per keluarga pendekatan, tiap paragraf ditutup "unlike these, our approach...". Boleh di depan bila bidangnya menuntut konteks lebih dulu.
 - **Design/Approach**: keputusan arsitektural + rasional + trade-off; sertakan diagram sistem.
 - **Evaluation**: analog Results+sebagian Discussion. Rumuskan **research/evaluation questions** ("RQ1: How much does X reduce latency?"), sebutkan baseline, metrik, testbed/dataset, lalu jawab per RQ dengan angka + figur. Reproducibility: rilis kode/artefak (banyak venue punya Artifact Evaluation).
 

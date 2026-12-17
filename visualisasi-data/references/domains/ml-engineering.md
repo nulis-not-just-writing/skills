@@ -15,7 +15,7 @@ belajar**, **jalur pipeline**, dan **ruang hyperparameter**.
 | Performa per epoch | Kurva train/val + tanda early stopping | Keduanya, jangan train saja |
 | Hasil pencarian hyperparameter | Coordinate/parallel-coordinates plot | Bukan tabel grid |
 | Kontribusi fitur | SHAP beeswarm / permutation importance + CI | Bukan bar importance polos |
-| Latensi/throughput | Distribusi + persentil p50/p95/p99 | Rerata latensi menyembunyikan ekor |
+| Latensi/throughput | Distribusi + persentil p50/p95/p99 | Rata-rata latensi menyembunyikan ekor |
 | Arsitektur / alur data | Diagram blok berlabel | Kata dan glif sama dengan panel data |
 | Perbandingan pada banyak dataset | Critical-difference diagram | Setelah uji Friedman–Nemenyi |
 | Kegagalan model | Galeri contoh salah klasifikasi | Kualitatif, sangat meyakinkan |
@@ -24,8 +24,8 @@ belajar**, **jalur pipeline**, dan **ruang hyperparameter**.
 
 **Multi-seed adalah tulang punggung, bukan pelengkap.** Satu angka akurasi dari
 satu seed tidak dapat dinilai. Jalankan minimal 3–5 seed, gambar tiap seed di
-belakang rerata (`spread_lines` + `mean_line`) atau sebagai titik per seed
-dengan bar rerata. Selisih 0,4 poin antara dua metode yang variabilitas
+belakang rata-rata (`spread_lines` + `mean_line`) atau sebagai titik per seed
+dengan bar rata-rata. Selisih 0,4 poin antara dua metode yang variabilitas
 antar-seed-nya 1,2 poin bukan temuan.
 
 **Bar akurasi tanpa sumbu nol yang benar adalah manipulasi.** Bila memotong
@@ -45,7 +45,7 @@ pekat.
 dilatih 10× lebih lama bukan perbandingan. Cantumkan di panel atau caption:
 jumlah parameter, epoch, atau GPU-hour.
 
-**Latensi dilaporkan sebagai distribusi.** p50/p95/p99, bukan rerata. Untuk
+**Latensi dilaporkan sebagai distribusi.** p50/p95/p99, bukan rata-rata. Untuk
 sistem interaktif, ekornyalah yang dirasakan pengguna.
 
 **Confusion matrix dinormalisasi per baris** (recall per kelas) dan nilainya

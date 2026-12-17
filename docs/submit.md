@@ -1,10 +1,10 @@
-# submit — the pre-submission gate
+# submit: the pre-submission gate
 
 *[Baca dalam bahasa Indonesia](id/submit.md)*
 
-**v1.5.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/submit-1.5.0.zip)
+**v1.6.0** · [download zip](https://github.com/nulis-not-just-writing/skills/raw/main/dist/submit-1.6.0.zip)
 
-Sweeps a manuscript for **desk rejection** risk — rejection by the editor before it ever reaches a
+Sweeps a manuscript for **desk rejection** risk: rejection by the editor before it ever reaches a
 reviewer, in roughly a ten-minute read, affecting 40–70% of submissions at reputable journals.
 
 Most of the criteria **have nothing to do with scientific quality**. Good manuscripts are returned
@@ -17,11 +17,11 @@ routinely because the scope missed or an ethics statement was left blank.
 > *"I want to send this to [journal name]. Here are its author guidelines. Check it."*
 
 The skill runs **in order, from cheapest and most lethal first**. Journal scope before hyphens.
-The moment a fatal finding appears, it **stops and reports** — because polishing sentences in a
+The moment a fatal finding appears, it **stops and reports**, because polishing sentences in a
 manuscript aimed at the wrong journal is work that will be thrown away entirely.
 
 What you must have ready: **the target journal's author guidelines URL**. Without it roughly half
-the risk cannot be assessed, and the skill will say so rather than guess — word limits and required
+the risk cannot be assessed, and the skill will say so rather than guess; word limits and required
 statements differ between journals from the same publisher.
 
 ### 2. It came back without review and you do not know why
@@ -36,15 +36,23 @@ Three statuses that other tools usually merge, and the difference matters:
 
 | Status | Meaning | What to do |
 |---|---|---|
-| `VERIFIED` | matches the index | — |
+| `VERIFIED` | matches the index | - |
 | `MISMATCH` | DOI is right, authors or year are off | the work is real; the bibliography entry is wrong |
 | `UNVERIFIED` | not found in any index | **a strong sign of a fabricated citation** |
 
 And one check rarely found elsewhere: `check_claim_fidelity.py` asks **whether the source actually
-says that** — verbatim quotations absent from the source, concept attributions where not one of
+says that**; verbatim quotations absent from the source, concept attributions where not one of
 the words appears, cardinal claims ("reports three strategies") whose number is never stated.
 
 If the source's full text is unavailable, **that script stays silent**. It never guesses.
+
+**What changed in 1.6.0.** T0 now opens the `.docx` itself: creator metadata left by tools such as
+python-docx, old figures still embedded in `word/media/`, pandoc conversion artefacts, and supplement
+files whose labels do not match the manuscript. Once the journal is fixed, its author guidelines are
+applied directly rather than offered as options, and the submission form wins where it disagrees with
+the written guidelines. Every ORCID iD is checked against its ISO 7064 check digit and the registry.
+The AI-disclosure item checks only that a required statement exists where the journal wants it; its
+content is the author's business and is never questioned.
 
 ## When to use it
 
@@ -57,8 +65,8 @@ If the source's full text is unavailable, **that script stays silent**. It never
 
 The difference from `polish-manuscript` and `nulis` is not just the checklist but the **shape**:
 
-- Those two are *improvement passes* — linear, exhaustive, weighing all dimensions equally
-- This one is a **gate** — sequential, cheapest and most lethal first. **One fatal finding makes
+- Those two are *improvement passes*: linear, exhaustive, weighing all dimensions equally
+- This one is a **gate**, sequential, cheapest and most lethal first. **One fatal finding makes
   the rest irrelevant: stop, report, do not carry on sweeping.**
 
 No point polishing hyphens in a manuscript aimed at the wrong journal.
@@ -66,12 +74,12 @@ No point polishing hyphens in a manuscript aimed at the wrong journal.
 ## What you must prepare
 
 1. The manuscript (`.docx`/`.tex`/`.md`)
-2. **Target journal + its author guidelines URL** — non-negotiable; without it roughly half the
+2. **Target journal + its author guidelines URL**: non-negotiable; without it roughly half the
    risk cannot be assessed
 3. Review model: double-blind or single-blind? Was it ever a preprint?
 4. Names and affiliations of all authors
 
-The author guidelines are **actually read**, not inferred from publisher habit — word limits and
+The author guidelines are **actually read**, not inferred from publisher habit; word limits and
 required statements differ between journals from the same publisher.
 
 ## Five scripts
@@ -79,7 +87,7 @@ required statements differ between journals from the same publisher.
 | Script | Checks |
 |---|---|
 | `sweep.py` | consistency **within** the manuscript: word count, seven required statements, two-way citation cross-check, anonymity leaks, orphan figures, leftover TODOs/tracked changes |
-| `verify_refs.py` | references **against the outside world** — CrossRef, OpenAlex, PubMed |
+| `verify_refs.py` | references **against the outside world**, CrossRef, OpenAlex, PubMed |
 | `check_claim_fidelity.py` | **does the source actually say that?** |
 | `prisma_cascade_check.py` | PRISMA cascade arithmetic |
 | `check_prisma_figure.py` | manuscript versus PRISMA figure |

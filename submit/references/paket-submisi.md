@@ -10,18 +10,18 @@ Satu halaman, ditujukan kepada Editor-in-Chief dengan **nama aslinya** (cari; me
 
 Lima paragraf:
 
-1. **Apa yang disubmit** — judul, jenis artikel, dan nama jurnal (pastikan benar; salah
+1. **Apa yang disubmit**: judul, jenis artikel, dan nama jurnal (pastikan benar; salah
    nama jurnal di cover letter adalah kesalahan yang sering terjadi dan langsung
    terbaca sebagai submisi daur ulang).
-2. **Masalah dan temuan** — dua sampai tiga kalimat. Sertakan **angka temuan utama**,
+2. **Masalah dan temuan**: dua sampai tiga kalimat. Sertakan **angka temuan utama**,
    bukan janji.
-3. **Kenapa jurnal ini** — kaitkan dengan scope jurnal dan sebut satu-dua artikel
+3. **Kenapa jurnal ini**: kaitkan dengan scope jurnal dan sebut satu-dua artikel
    mereka yang naskah ini lanjutkan. Paragraf inilah yang membedakan cover letter yang
    dibaca dari yang dilewati.
-4. **Pernyataan wajib** — naskah orisinal, belum pernah diterbitkan, tidak sedang
+4. **Pernyataan wajib**: naskah orisinal, belum pernah diterbitkan, tidak sedang
    dipertimbangkan jurnal lain, semua penulis menyetujui submisi. Sebutkan di sini bila
    ada preprint atau artikel lain dari dataset yang sama.
-5. **Corresponding author** — nama, afiliasi, email, ORCID.
+5. **Corresponding author**: nama, afiliasi, email, ORCID.
 
 Yang tidak boleh ada: mengulang abstrak, melebih-lebihkan ("groundbreaking"), memohon,
 atau menyebut penolakan dari jurnal sebelumnya.
@@ -43,7 +43,7 @@ serahkan ke skill `paper-narrative`.
 ## Konsistensi lintas berkas
 
 Sistem submisi menyimpan judul, daftar penulis, dan abstrak **terpisah** dari berkas
-naskah — dan editorial office membandingkannya. Beda satu nama atau satu kata judul
+naskah, dan editorial office membandingkannya. Beda satu nama atau satu kata judul
 biasanya dikembalikan sebelum editor melihat naskahnya:
 
 - [ ] **Judul** identik di sistem submisi, halaman judul, naskah, dan cover letter
@@ -57,15 +57,15 @@ Selebihnya di `references/konsistensi.md` (K6).
 
 ## Daftar periksa akhir
 
-- [ ] **Similarity check sudah dijalankan sendiri** lewat Turnitin/iThenticate — skill
+- [ ] **Similarity check sudah dijalankan sendiri** lewat Turnitin/iThenticate; skill
       ini tidak bisa mengukurnya, jadi ini murni pekerjaan Anda. Banyak kampus
       menyediakannya gratis. Ambang lazim: total <15–20%, dan <5% dari satu sumber
       tunggal. Jalankan sebelum submit, bukan sesudah ditegur editor
-- [ ] Semua penulis punya **ORCID** terpasang — makin banyak jurnal mewajibkan
+- [ ] Semua penulis punya **ORCID** terpasang; makin banyak jurnal mewajibkan
 - [ ] Urutan penulis sudah final dan disetujui semua pihak
 - [ ] Corresponding author ditetapkan, email institusional (bukan gmail bila memungkinkan)
 - [ ] Author Contributions ditulis dalam taksonomi **CRediT** bila jurnal memakainya
-- [ ] Saran reviewer disiapkan bila diminta — biasanya 3–5 nama, tanpa konflik
+- [ ] Saran reviewer disiapkan bila diminta, biasanya 3–5 nama, tanpa konflik
       kepentingan (bukan rekan satu institusi, bukan kolaborator 5 tahun terakhir),
       lengkap dengan afiliasi dan email
 - [ ] Reviewer yang dikecualikan, bila jurnal memfasilitasi
